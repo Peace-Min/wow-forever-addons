@@ -1,0 +1,8 @@
+{
+  "gameRoot": "D:/World of Warcraft/_forever_",
+  "addonsPath": "D:/World of Warcraft/_forever_/Interface/AddOns",
+  "character": "ExampleCharacter",
+  "characterSavedVariables": "D:/World of Warcraft/_forever_/WTF/Account/ACCOUNT/REALM/CHARACTER/SavedVariables",
+  "questieToc": "D:/World of Warcraft/_forever_/Interface/AddOns/QuestieDB/QuestieDB_Forever.toc",
+  "staleAfterMinutes": 15
+}

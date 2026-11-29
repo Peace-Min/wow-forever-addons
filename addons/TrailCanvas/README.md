@@ -1,0 +1,40 @@
+# TrailCanvas
+
+WoW Forever에서 **현재 캐릭터 위치 → 찍은 도착지**의 직선을 그리고, 지도에서 선 자체를 드래그해 직접 경로를 편집하는 애드온입니다. 한국어 UI를 제공합니다. OpenMap을 우선 호환 대상으로 구현했습니다.
+
+**0.1.0-beta.13: SPF 도보 엔진 내장, 자동 QA 통과.** 목적지 지정 후 **추천 경로** 또는 `/tc recommend`를 누르면 내장 지형·도로 자료로 도보 경로를 계산합니다. SPF 별도 설치는 필요 없습니다. 기본은 직선·직접 편집이며 TomTom이 있으면 실제 TomTom 입체 화살표를 사용합니다. 실클라이언트 UI·통행성·성능은 미검증입니다. [내장형 기획·개발·QA](wiki/Embedded-Routing.md).
+
+## 사용
+
+beta.6는 **Questie 목록의 TomTom 목표 설정 클릭**을 받아 편집 가능한 경로를 만듭니다. 지도 클릭 키와 목록 키는 각각 TrailCanvas와 Questie에서 설정합니다. `/tc questie on|off`로 연동을 바꿀 수 있습니다. [연동 기획·구현·QA](wiki/Questie-Integration.md).
+
+beta.5부터 설치된 **TomTom의 공개 API**로 실제 TomTom 입체 화살표를 사용합니다. 기본 상단 카드는 숨기고 다음 경유지/복귀 지점과 거리만 표시합니다. `/tc guide auto|compact|card`로 전환합니다. 이 연동의 실제 게임 표시는 아직 미검증입니다.
+
+1. `TrailCanvas` 폴더를 게임의 `Interface/AddOns`에 넣습니다. 새 폴더를 게임이 발견하려면 재접속 또는 정상 재시작이 필요할 수 있습니다.
+2. M으로 OpenMap 지도를 열고 Ctrl+좌클릭 또는 Ctrl+우클릭으로 도착지만 지정합니다.
+3. 금색 선을 잡아 끌어 꺾임을 만듭니다. 만들어진 점을 다시 끌어 이동하고, 중간점을 우클릭하면 삭제합니다.
+4. 미니맵과 안내창이 같은 경로를 사용합니다. 직접 캐릭터를 이동합니다.
+
+[위키](wiki/Home.md) · [사용법](wiki/User-Guide.md) · [기획](wiki/Design.md) · [구조와 OpenMap 호환](wiki/Architecture.md) · [QA 결과](wiki/QA.md) · [빌드와 배포](wiki/Release.md)
+
+## 개발
+
+```powershell
+npm ci --ignore-scripts
+npm test
+npm run check
+powershell -NoProfile -File tools/package.ps1
+powershell -NoProfile -File tools/install.ps1
+```
+
+실행 애드온에는 npm 도구가 들어가지 않습니다. SPF 1.50.4 원본 모듈·지형·도로 자료를 포함한 결합 배포는 GPL-3.0-or-later이며 자체 코드의 기존 MIT 허용은 LICENSE-MIT로 유지합니다. 대응 source ZIP을 함께 제공합니다. 지도 그림은 포함하지 않습니다. CurseForge에는 아직 게시하지 않았습니다.
+
+
+
+
+
+
+
+
+
+

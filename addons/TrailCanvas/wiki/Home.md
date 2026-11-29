@@ -1,0 +1,41 @@
+# TrailCanvas 위키
+
+현재 버전: **0.1.0-beta.13**, 2026-11-29. 추천 경로의 조절점은 커서 근처 하나만 표시하며 목적지·화살표 아래에 현재 이동속도 기준 남은 시간을 표시합니다. SPF 별도 설치는 필요 없습니다.
+
+현재 위치에서 도착지로 직선을 만든 뒤 사용자가 선을 편집하고, 그 경로로 지도·미니맵·화면 안내를 연결합니다. **OpenMap 호환을 우선합니다.**
+
+| 단계 | 결과 | 근거 |
+|---|---|---|
+| 기획 | 확정 | [Design](Design.md), 사용자가 승인한 직선·직접 편집 사양 |
+| 개발 | 베타 구현 | `addon/TrailCanvas` 원본 Lua, 한국어 UI |
+| 자동 QA | 통과 | [QA](QA.md), 84개 모의 동작 + 16개 내장 엔진 시험 + 1,500개 기하 계산 사례 |
+| 실클라이언트 QA | 미검증 | 사용자 요청으로 컴퓨터 유즈 중단; 게임 UI 조작을 하지 않음 |
+| WIKI | 작성 | 사용·구조·검증·배포 문서 |
+| 로컬 설치 | 파일 복사·해시 검증 완료 | AddOns/TrailCanvas만 갱신, 게임 활성화는 미검증 |
+| CurseForge 공개 | 미게시 | 로컬 ZIP 제공 단계 |
+
+- [사용법과 명령어](User-Guide.md)
+- [OpenMap 전투용 캔버스 수정](OpenMap-Combat-Canvas.md)
+- [내장 추천 경로 기획·개발·QA](Embedded-Routing.md)
+- [SPF 계산 모듈 내장 사전 검토](Embedded-Routing-Feasibility.md)
+- [현재 선 추종 사양·/way 연결](Polyline-and-Way.md)
+- [경로 복귀 판정 수정과 QA](Route-Recovery.md)
+- [SPF 추천 경로·전투 중 지도 입력](Recommended-and-Combat.md)
+- [화살표 우클릭 메뉴·드래그 이동](Arrow-Controls.md)
+- [Questie 목록 클릭 연동 기획·개발·QA](Questie-Integration.md)
+- [기획과 수용 기준](Design.md)
+- [구조와 OpenMap 계약](Architecture.md)
+- [QA 결과와 미검증 범위](QA.md)
+- [설치·빌드·배포](Release.md)
+
+실게임 테스트를 사용자에게 떠넘기지 않습니다. 현재 자동 검증 결과를 제공하며, 실제 화면·클라이언트 3D 표식은 검증되기 전까지 통과로 표시하지 않습니다. 사용자 PC를 UI로 조작하는 도구는 사용하지 않습니다.
+
+
+
+
+
+
+
+
+
+

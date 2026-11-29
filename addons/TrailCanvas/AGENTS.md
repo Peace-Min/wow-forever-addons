@@ -1,0 +1,17 @@
+# TrailCanvas
+
+Build the approved WoW Forever addon: destination-only Ctrl-click; origin is current player position; initial route is exactly two points; edit the line itself; minimap and native in-game waypoint consume that same edited polyline. Never add automatic terrain routing or a required dependency on another navigation addon.
+
+User-authorized exception on 2026-11-29: provide an explicit Recommended action calling the optional SPF PlanRoute API and using its returned walking polyline. Do not add our own mountain/collision classifier or automatically overwrite manual edits. Keep manual straight-line creation as the default. Allow manual map input during combat when accessible coordinates exist; keep native waypoint writes deferred and respect SPF's own combat refusal.
+
+Clarification on 2026-11-29: bends are editing handles, NOT mandatory waypoints. Follow the nearest location on the entire polyline with arc-length lookahead. Do not require control-point arrival or visited-point progress. Only the final destination has an arrival condition. Intercept TomTom/way-origin destinations via its callbacks, without taking unrelated addon destinations or replacing TomTom's command parser.
+
+User-authorized exception: embed the GPL-3.0-or-later SPF 1.50.4 walking engine and terrain/road data privately, with original sources, hashes, notices and GPL combined distribution. No installed SPF dependency; explicit recommendation only. Do not add independent terrain verification or mandatory bend arrivals.
+
+Keep pure geometry/model separate from WoW adapters and frames. Use Lua 5.1-compatible syntax. No automation of player movement, combat or quest acceptance. Do not ship client map art. Project wiki lives in `wiki/` alongside source and QA evidence.
+
+The user explicitly prohibited computer-use tools on 2026-11-29. Do not use GUI automation or substitute another input technology. Perform local source, model, packaging and installation checks; mark actual client UI/rendering checks unverified.
+
+Run `npm test`, `npm run check`, and `tools/package.ps1` before releasing a build. Distinguish mock tests from actual in-game checks. Record unresolved integration failures rather than labelling them passed. Installation targets only this addon's folder; do not edit unrelated addon files or overwrite personal SavedVariables.
+
+Updates must target /reload, without routine reconnects. Keep Core/Main.lua as the stable generated runtime entry so previously cached TOCs also execute the new code. Edit src/Main.lua or individual source modules and run npm run build; never edit the generated bundle. Do not claim engine caches or brand-new addon discovery can be controlled by Lua. No in-game downloader or remote code execution.

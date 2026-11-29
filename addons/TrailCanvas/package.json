@@ -1,0 +1,7 @@
+{
+  "name": "trailcanvas-dev",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {"build":"node tools/build.cjs", "pretest":"node tools/build.cjs", "test": "node tools/test.cjs", "precheck":"node tools/build.cjs", "check": "node tools/check.cjs"},
+  "devDependencies": {"fengari-node-cli": "0.1.0", "luaparse": "0.3.1"}
+}

@@ -1,0 +1,9 @@
+## Interface: 16001
+## Title: Forever Character Context
+## Notes: Local character, quest, inventory and equipment snapshots for Codex.
+## Notes-koKR: 캐릭터·퀘스트·가방·장비 정보를 로컬 파일에 기록합니다. /fcc
+## Author: Local
+## Version: 0.1.1
+## SavedVariablesPerCharacter: ForeverCharacterContextDB
+
+Context.lua

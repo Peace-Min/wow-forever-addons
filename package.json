@@ -1,0 +1,19 @@
+{
+  "name": "wow-forever-addons",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Personal WoW Forever addon workshop: planning, implementation, QA and wiki",
+  "workspaces": ["addons/*"],
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "check": "npm run check --workspaces --if-present && node tools/public-audit.cjs",
+    "verify": "npm test && npm run check",
+    "doctor": "node tools/doctor.cjs",
+    "new:addon": "node tools/new-addon.cjs",
+    "character": "node tools/character-context/scripts/character.cjs",
+    "qdb": "node tools/character-context/scripts/qdb.cjs"
+  },
+  "devDependencies": {"fengari-node-cli": "0.1.0", "luaparse": "0.3.1"}
+}

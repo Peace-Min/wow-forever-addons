@@ -1,0 +1,25 @@
+# Third party notices
+
+The combined distribution is GPL-3.0-or-later (LICENSE). Original TrailCanvas code and geometric artwork retain their MIT permission in LICENSE-MIT; that permission does not relicense the bundled SPF engine as MIT.
+
+## Embedded Shortest Path Forever walking subset
+
+Upstream: https://github.com/cjber/shortest-path-forever . Pinned release: 1.50.4. Nav source client: 1.60.1.71139. Original authors and contributors retain their copyrights.
+
+Vendor/SPFWalking contains byte-identical upstream Nav, RoadCells, RoadEdges, PathCeiling, PathGrid, Path, PathJobs and Floor sources, plus the original LICENSE and THIRD_PARTY.md. MANIFEST.json records original SHA256s and load order. Retain these notices. Upstream notices include Polestar by Fitz (GPL-3.0-or-later) for road inputs and adapted search scheduling, TrinityCore tooling and client-derived navigation data; Blizzard's EULA applies to original client files.
+
+Changes: build wrappers bind unmodified sources to a private namespace and lexical Nav table. TrailCanvas adds coordinate conversion, a roads-only 1.5 off-road cost preference, floor sampling, cancellation and editable-route application. No upstream UI, art, journey planner, transport tables, addon registration or external service is loaded. No installed SPF addon is needed; no NPC threat avoidance is included.
+
+Core/Main.lua contains the generated runtime. The matching TrailCanvas-0.1.0-beta.13-source.zip supplies the preferred modular source, vendor import/build/package scripts, tests and wiki. Rebuild with npm ci --ignore-scripts and npm run build; normal builds do not need SPF installed or a download. tools/vendor-spf.cjs is a maintainer import step only.
+
+## Other integrations
+World map art and standard interface backgrounds are referenced from the game and are not redistributed.
+The arrow, destination and editing-handle textures in Media are original geometric artwork under this project's MIT license. Rebuild them using tools/make-icons.cjs in the source project.
+Blizzard game assets and APIs remain the property of Blizzard Entertainment.
+
+Optional OpenMap compatibility calls its public API without copying its implementation or shipping it.
+Integration contract: installed OpenMap/API.lua major 1 / version 5 and a guarded read-only internal own-canvas adapter.
+Shortest Path Forever is not a dependency. TomTom is an optional runtime integration through its documented manual Crazy Arrow APIs. TomTom's renderer and assets remain in the separately installed TomTom addon; none of its code or data is bundled.
+
+Fengari and luaparse are development-only tools, pinned in package-lock.json. They are excluded from the addon ZIP.
+The visual design prototypes use a user-provided screenshot; that screenshot is excluded from this distribution.

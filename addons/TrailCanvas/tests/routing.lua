@@ -1,0 +1,117 @@
+local Mock=assert(loadfile('tests/wow_mock.lua'))()
+local queue={}
+local now=0
+C_Timer={After=function(seconds,fn) queue[#queue+1]={at=now+seconds,fn=fn} end}
+C_EncodingUtil={DecodeBase64=NativeDecode,DecompressString=NativeInflate}
+Enum={CompressionMethod={Zlib=1}}
+debugprofilestop=NativeClock
+function UnitOnTaxi() return false end
+function geterrorhandler() return function(message) error(message) end end
+local foreign={sentinel=true};ShortestPathForeverPathData=foreign
+ShortestPathForever={sentinel=true,API={PlanRoute=function() error('External SPF must never be called') end}}
+local NS={};assert(loadfile('addon/TrailCanvas/Core/Main.lua'))('TrailCanvas',NS)
+local E=NS.EmbeddedRouting
+local passed=0
+local function test(name,fn) fn();passed=passed+1;print('PASS '..name) end
+local function drain()
+    local count=0
+    while #queue>0 do
+        local item=table.remove(queue,1)
+        if item.at<=now+1 then item.fn();count=count+1 end
+        assert(count<20000,'scheduler did not settle')
+    end
+    return count
+end
+test('private embedded data preserves external SPF globals and contains all three navigation maps',function()
+    assert(ShortestPathForeverPathData==foreign and foreign[1]==nil and ShortestPathForever.sentinel)
+    assert(E.NavData[0] and E.NavData[1] and E.NavData[2991] and E.Path.HasData(1) and E.Available())
+end)
+-- Real world coordinates: Gadgetzan, Crossroads, Stormwind and Ironforge. Short walks keep CI bounded.
+local cases={
+    {name='Gadgetzan to eastern road',map=1,x=-7175,y=-3785,dx=225,dy=-965},
+    {name='Crossroads',map=1,x=-450,y=-2650,dx=90,dy=-30},
+    {name='Stormwind',map=0,x=-8833,y=628,dx=65,dy=15},
+    {name='Ironforge',map=0,x=-4918,y=-940,dx=45,dy=40},
+}
+local realPoints
+for _,c in ipairs(cases) do
+    test('real terrain walking search: '..c.name,function()
+        local points,cost
+        E.Path.Find(c.map,{x=c.x,y=c.y},{x=c.x+c.dx,y=c.y+c.dy},function(p,r) points,cost=p,r end,false,E.profile,false)
+        local frames=drain()
+        assert(points and #points>=2,c.name..' failed: '..tostring(cost))
+        assert(type(cost)=='number' and cost>0)
+        for _,p in ipairs(points) do assert(p.map==c.map and NS.Geometry.Finite(p.x) and NS.Geometry.Finite(p.y)) end
+        print(string.format('ROUTE %s points=%d cost=%.1f slices=%d',c.name,#points,cost,frames))
+        realPoints=points
+    end)
+end
+test('real decoded route converts to editable world geometry without changing the points',function()
+    local converted=assert(NS.Recommended.Convert({backend='embedded',instance=0,worldPoints=realPoints},0))
+    assert(#converted==#realPoints)
+    for i,p in ipairs(converted) do assert(p.x==realPoints[i].x and p.y==realPoints[i].y) end
+end)
+test('unknown navigation map reports nodata rather than a fabricated straight line',function()
+    local reason;E.Path.Find(999999,{x=0,y=0},{x=20,y=20},function(_,r) reason=r end,false,E.profile,false)
+    drain();assert(reason=='nodata')
+end)
+test('cancelled real walking search never delivers an answer',function()
+    local called=false
+    local job=E.Path.Find(1,{x=-7175,y=-3785},{x=-7105,y=-3765},function() called=true end,false,E.profile,false)
+    E.Path.Cancel(job);drain();assert(not called and job.cancelled)
+end)
+test('search yields through combat and resumes only after the registered combat-end event',function()
+    local called=false;Mock.combat=true
+    E.Path.Find(1,{x=-7175,y=-3785},{x=-7105,y=-3765},function(p) called=p~=nil end,false,E.profile,false)
+    drain();assert(not called)
+    Mock.combat=false
+    for _,f in ipairs(Mock.frames) do if f.PLAYER_REGEN_ENABLED and f.scripts.OnEvent then
+        f.UnregisterEvent=function(self,event) self[event]=nil end;f.scripts.OnEvent(f,'PLAYER_REGEN_ENABLED')
+    end end
+    drain();assert(called)
+end)
+test('floor sampling uses lazy terrain decoding without the client placeholder height',function()
+    E.Floor.Sample(1,-7175,-3785);drain();E.Floor.Sample(1,-7175,-3785)
+    local height=E.Floor.Height(1,-7175,-3785)
+    assert(height==nil or height~=0)
+end)
+test('roads-only preference profile uses baked road data without NPC threat or transport modules',function()
+    assert(E.RoadCells and E.RoadEdges and E.RoadNodeCoverage)
+    assert(E.profile.roads and E.profile.roadFactor==1.5 and E.profile.Point(1,0,0)==1)
+    assert(not E.profile.Charged(1,0,0,10,10) and not E.Journey and not E.API.StartJourney)
+end)
+local originalFrom,originalTo=NS.Coordinates.FromMap,NS.Coordinates.ToMap
+local target={x=-7105,y=-3765}
+NS.Coordinates.FromMap=function() return target,1 end
+NS.Coordinates.ToMap=function() return .5,.5 end
+Mock.player={x=-7175,y=-3785,z=0};Mock.instance=1
+test('embedded recommendation runs end to end with SPF absent and remains undoable and editable',function()
+    ShortestPathForever=nil;NS.Init();NS.SetDestination(target,1,1446)
+    assert(#NS.model.route.points==2 and NS.Recommended.Request())
+    drain();assert(NS.model.route.planner=='SPF' and NS.model.route.navVersion=='SPF-1.50.4' and not NS.Recommended.pending)
+    NS.Undo();assert(#NS.model.route.points==2 and NS.model.route.planner==nil)
+    NS.Redo();assert(NS.model.route.planner=='SPF')
+    assert(NS.model:BeginDrag(2,{x=-7120,y=-3770}));NS.model:FinishDrag(true)
+end)
+test('adapter does not pass the placeholder character z to the terrain engine',function()
+    local cancel=assert(E.API.PlanRoute('test','player',{map=1446,x=.5,y=.5},function() end))
+    local z=E.lastJob.from.z
+    assert(z==nil or z~=0);cancel();drain()
+end)
+test('adapter cancellation stops a native terrain request before its callback',function()
+    local called=false
+    local cancel=assert(E.API.PlanRoute('test','player',{map=1446,x=.5,y=.5},function() called=true end))
+    cancel();drain();assert(not called)
+end)
+test('missing game decompression support refuses recommendation and preserves the existing path',function()
+    local revision=NS.model.revision;local saved=C_EncodingUtil;C_EncodingUtil=nil
+    assert(not NS.Recommended.Request() and NS.model.revision==revision);C_EncodingUtil=saved
+end)
+test('new embedded requests are refused during combat without changing the route',function()
+    Mock.combat=true;local revision=NS.model.revision
+    assert(not NS.Recommended.Request() and NS.model.revision==revision)
+    Mock.combat=false
+end)
+NS.Coordinates.FromMap,NS.Coordinates.ToMap=originalFrom,originalTo
+assert(#NS.errors==0,'runtime errors recorded')
+print(string.format('ROUTING RESULT: %d tests passed',passed))

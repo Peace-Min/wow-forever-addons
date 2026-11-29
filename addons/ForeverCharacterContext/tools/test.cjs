@@ -1,0 +1,14 @@
+const {spawnSync}=require('node:child_process');
+const assert=require('node:assert/strict');
+const output=spawnSync(process.execPath,[require.resolve('fengari-node-cli/src/lua-cli.js'),'tests/capture.lua'],{encoding:'utf8'});
+if(output.error||output.status!==0||(output.stderr||'').trim()||!output.stdout.includes('PASS: inventory slots'))throw Error(output.stderr||'Capture smoke test failed');
+const line=output.stdout.split(/\r?\n/).find(l=>l.startsWith('SNAPSHOT:'));
+const snapshot=JSON.parse(line.slice(9));
+assert.equal(snapshot.quests[0].objectives[0].numFulfilled,3);
+assert.equal(snapshot.bags[1].items.reduce((n,i)=>n+i.count,0),754);
+assert.equal(snapshot.equipment.find(i=>i.slot===16).itemID,123);
+const {luaString,stringField,decodeFDJ}=require('../../../tools/character-context/scripts/character.cjs');
+assert.equal(luaString(JSON.stringify('한글 😀 "quoted"\nline')),'한글 😀 "quoted"\nline');
+assert.equal(stringField('["snapshotJson"] = '+JSON.stringify(JSON.stringify(snapshot)),'snapshotJson'),JSON.stringify(snapshot));
+assert.throws(()=>decodeFDJ('FDJ3.invalid.0'));
+console.log('FCC PASS: synthetic capture, slots, objectives, equipment, bank, encounter, missing API, failure isolation, UTF-8/JSON reader and damaged FDJ rejection. No live data read.');

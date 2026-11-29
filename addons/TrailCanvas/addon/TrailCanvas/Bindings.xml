@@ -1,0 +1,10 @@
+<Bindings>
+    <Binding name="TRAILCANVAS_MAP" header="TRAILCANVAS" category="ADDONS">TrailCanvas.Input.Action("MAP")</Binding>
+    <Binding name="TRAILCANVAS_DESTINATION" category="ADDONS">TrailCanvas.Input.Action("DESTINATION")</Binding>
+    <Binding name="TRAILCANVAS_TOGGLE" category="ADDONS">TrailCanvas.Input.Action("TOGGLE")</Binding>
+    <Binding name="TRAILCANVAS_UNDO" category="ADDONS">TrailCanvas.Input.Action("UNDO")</Binding>
+    <Binding name="TRAILCANVAS_REDO" category="ADDONS">TrailCanvas.Input.Action("REDO")</Binding>
+    <Binding name="TRAILCANVAS_SAVE" category="ADDONS">TrailCanvas.Input.Action("SAVE")</Binding>
+    <Binding name="TRAILCANVAS_CLEAR" category="ADDONS">TrailCanvas.Input.Action("CLEAR")</Binding>
+    <Binding name="TRAILCANVAS_SETTINGS" category="ADDONS">TrailCanvas.Input.Action("SETTINGS")</Binding>
+</Bindings>

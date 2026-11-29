@@ -1,0 +1,447 @@
+{
+  "upstream": "https://github.com/cjber/shortest-path-forever",
+  "version": "1.50.4",
+  "license": "GPL-3.0-or-later",
+  "nav": [
+    "Nav/Nav0.lua",
+    "Nav/Nav0_1.lua",
+    "Nav/Nav0_2.lua",
+    "Nav/Nav0_3.lua",
+    "Nav/Nav0_4.lua",
+    "Nav/Nav0_5.lua",
+    "Nav/Nav0_6.lua",
+    "Nav/Nav0_7.lua",
+    "Nav/Nav0_8.lua",
+    "Nav/Nav0_9.lua",
+    "Nav/Nav0_10.lua",
+    "Nav/Nav0_11.lua",
+    "Nav/Nav0_12.lua",
+    "Nav/Nav0_13.lua",
+    "Nav/Nav0_14.lua",
+    "Nav/Nav0_15.lua",
+    "Nav/Nav0_16.lua",
+    "Nav/Nav0_17.lua",
+    "Nav/Nav0_18.lua",
+    "Nav/Nav0_19.lua",
+    "Nav/Nav0_20.lua",
+    "Nav/Nav0_21.lua",
+    "Nav/Nav0_22.lua",
+    "Nav/Nav0_23.lua",
+    "Nav/Nav0_24.lua",
+    "Nav/Nav0_25.lua",
+    "Nav/Nav0_26.lua",
+    "Nav/Nav1.lua",
+    "Nav/Nav1_1.lua",
+    "Nav/Nav1_2.lua",
+    "Nav/Nav1_3.lua",
+    "Nav/Nav1_4.lua",
+    "Nav/Nav1_5.lua",
+    "Nav/Nav1_6.lua",
+    "Nav/Nav1_7.lua",
+    "Nav/Nav1_8.lua",
+    "Nav/Nav1_9.lua",
+    "Nav/Nav1_10.lua",
+    "Nav/Nav1_11.lua",
+    "Nav/Nav1_12.lua",
+    "Nav/Nav1_13.lua",
+    "Nav/Nav1_14.lua",
+    "Nav/Nav1_15.lua",
+    "Nav/Nav1_16.lua",
+    "Nav/Nav1_17.lua",
+    "Nav/Nav1_18.lua",
+    "Nav/Nav1_19.lua",
+    "Nav/Nav1_20.lua",
+    "Nav/Nav1_21.lua",
+    "Nav/Nav1_22.lua",
+    "Nav/Nav1_23.lua",
+    "Nav/Nav1_24.lua",
+    "Nav/Nav1_25.lua",
+    "Nav/Nav1_26.lua",
+    "Nav/Nav1_27.lua",
+    "Nav/Nav1_28.lua",
+    "Nav/Nav1_29.lua",
+    "Nav/Nav1_30.lua",
+    "Nav/Nav1_31.lua",
+    "Nav/Nav1_32.lua",
+    "Nav/Nav1_33.lua",
+    "Nav/Nav2991.lua",
+    "Nav/Nav2991_1.lua"
+  ],
+  "modules": [
+    "Data/RoadCells.lua",
+    "Data/RoadEdges.lua",
+    "Routing/PathCeiling.lua",
+    "Routing/PathGrid.lua",
+    "Routing/Path.lua",
+    "Routing/PathJobs.lua",
+    "Routing/Floor.lua"
+  ],
+  "adaptation": "Byte-identical sources; build wraps them in a private namespace and lexical private Nav table. No upstream UI, journey, transport or globals loaded.",
+  "files": [
+    {
+      "path": "LICENSE",
+      "bytes": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "path": "THIRD_PARTY.md",
+      "bytes": 30462,
+      "sha256": "f7878e5c4a1df55b34ee31aea4c9437e4f6e05610deb8637aca20eb9563e7773"
+    },
+    {
+      "path": "Nav/Nav.xml",
+      "bytes": 1984,
+      "sha256": "b9f047d663c2569556a69f33072b7ee8ad07bfe1721b285f2c380681748f884f"
+    },
+    {
+      "path": "Nav/Nav0.lua",
+      "bytes": 4470,
+      "sha256": "99d468285e04655aa8891a9d46caf85953a2e68e1740ecc9f1e39ba647e7e0a3"
+    },
+    {
+      "path": "Nav/Nav0_1.lua",
+      "bytes": 523588,
+      "sha256": "a222fe1841b06fa4bd62b13db97bb595bd40089f10c5bf25c9956c00d3a7f2b9"
+    },
+    {
+      "path": "Nav/Nav0_2.lua",
+      "bytes": 513594,
+      "sha256": "b5c2ad1a2d01ea4e3633b1344e5b3eefa2c24f8938765694c07400efa809bbf0"
+    },
+    {
+      "path": "Nav/Nav0_3.lua",
+      "bytes": 524560,
+      "sha256": "dd829baab223c088d9190b31ebb5b1f6e8edfbbeea6e871db091be79be9844fc"
+    },
+    {
+      "path": "Nav/Nav0_4.lua",
+      "bytes": 502913,
+      "sha256": "cd5c1f73aa783c09553a605f2b1294da83a899d0765250c074c30d6800d4633a"
+    },
+    {
+      "path": "Nav/Nav0_5.lua",
+      "bytes": 522858,
+      "sha256": "d8d4ee25dd9a2248f64801302ce1ba777876d2609e993a7ea140eab609b7a748"
+    },
+    {
+      "path": "Nav/Nav0_6.lua",
+      "bytes": 523350,
+      "sha256": "bd810486a775e0556734729793a38bc1bc432d917b1236bddde2a2f46eaf009b"
+    },
+    {
+      "path": "Nav/Nav0_7.lua",
+      "bytes": 500047,
+      "sha256": "c6ce8862109da982a2424f4727d3a06f678a2d1f5e1d9516a8b26f4bdf7cf682"
+    },
+    {
+      "path": "Nav/Nav0_8.lua",
+      "bytes": 520060,
+      "sha256": "f886e58f156658179ff23f7c261ba6e52399d49f980d4abb808fcce4d8fbed3d"
+    },
+    {
+      "path": "Nav/Nav0_9.lua",
+      "bytes": 524312,
+      "sha256": "33a48de12e29487fff1deabcbf151232621da2e188adc8714d5f076d1d193f94"
+    },
+    {
+      "path": "Nav/Nav0_10.lua",
+      "bytes": 523747,
+      "sha256": "83e805ef7d6e1faf827dbc7b1d5eea157b95419228989cd38307a3795d3d04c6"
+    },
+    {
+      "path": "Nav/Nav0_11.lua",
+      "bytes": 508283,
+      "sha256": "478cccfafe3f9ab1d7e75e1ba72c3a9ae17278a094eec690f65deefb0d82b419"
+    },
+    {
+      "path": "Nav/Nav0_12.lua",
+      "bytes": 517029,
+      "sha256": "21d5f88e708031412af3d6a71c917240ba488b852874de341f36a1eccd92218d"
+    },
+    {
+      "path": "Nav/Nav0_13.lua",
+      "bytes": 508746,
+      "sha256": "d5c03bd2f0e7961a9ea0ea6796efb2a64b546171a49878a2612b094bfed79adc"
+    },
+    {
+      "path": "Nav/Nav0_14.lua",
+      "bytes": 505688,
+      "sha256": "6842fcec62e1daff60ec835f11bdb97a0f76c201f40451c9b5ff1b5218ce7340"
+    },
+    {
+      "path": "Nav/Nav0_15.lua",
+      "bytes": 504221,
+      "sha256": "53f9ea0a8e014d2a450dded786e1605370a4e804718ca5f153aef63e726ddda1"
+    },
+    {
+      "path": "Nav/Nav0_16.lua",
+      "bytes": 516974,
+      "sha256": "2b6f9ca7ff87bfbafc9e2d38cf6506f574b11ccfac62177ea19e5db60909d94d"
+    },
+    {
+      "path": "Nav/Nav0_17.lua",
+      "bytes": 513107,
+      "sha256": "fc106c06974f9f723cf6c4f77fee0ececa63867060735d077ba54d01b537c767"
+    },
+    {
+      "path": "Nav/Nav0_18.lua",
+      "bytes": 523967,
+      "sha256": "6cdae790730e2d3f8abe33ec941e329e463d51e1c9f41652cd41b9f2cb95e706"
+    },
+    {
+      "path": "Nav/Nav0_19.lua",
+      "bytes": 493303,
+      "sha256": "3d3ff63f288a3c37ae4ef66fe1715afad8d346366dc63b18efe4f617bfc37de1"
+    },
+    {
+      "path": "Nav/Nav0_20.lua",
+      "bytes": 509956,
+      "sha256": "75dd4beb9d3537e44195f2a54c0da90018c2850e5b173dd3ca13517f70334ef9"
+    },
+    {
+      "path": "Nav/Nav0_21.lua",
+      "bytes": 523924,
+      "sha256": "be87615e43e4c669df8376850e557d24b7afd03c8c73873ba5fea7c4f363e57c"
+    },
+    {
+      "path": "Nav/Nav0_22.lua",
+      "bytes": 522767,
+      "sha256": "bc2df8804f7402530823cba22c01e7a8e740b4468a88727278b39091ff0119e6"
+    },
+    {
+      "path": "Nav/Nav0_23.lua",
+      "bytes": 499734,
+      "sha256": "52177d2161234d52d61e17cac35fa913705b4a03c24c193254d6bb5407693af1"
+    },
+    {
+      "path": "Nav/Nav0_24.lua",
+      "bytes": 523740,
+      "sha256": "7dd4ccc071d5e6fe97011071e00cb31bdfb6c8ac8c2672e0262bedcd9c1d4a4f"
+    },
+    {
+      "path": "Nav/Nav0_25.lua",
+      "bytes": 519007,
+      "sha256": "991913a09e7f1d34833a46e6e0adc745a6e712138e0c8135038eb0ec954f854b"
+    },
+    {
+      "path": "Nav/Nav0_26.lua",
+      "bytes": 403878,
+      "sha256": "64b2183542ef87ecce6d12000bc9cb5c63420a65ad9c9771bcda1807f6503907"
+    },
+    {
+      "path": "Nav/Nav1.lua",
+      "bytes": 4460,
+      "sha256": "0c50a5eff1a0f7e527599e3cfbfc77b2bf0804024671eeb9c10631a2357905c9"
+    },
+    {
+      "path": "Nav/Nav1_1.lua",
+      "bytes": 510331,
+      "sha256": "c9af43e9622bad6474db6d0abeeff32143f20b7dc39f3b730ef18a0c17fcbf5d"
+    },
+    {
+      "path": "Nav/Nav1_2.lua",
+      "bytes": 524334,
+      "sha256": "5d0fb49708ef876e547efeeb5fc2014877bcd2d29da33396ee36eedce103cc2f"
+    },
+    {
+      "path": "Nav/Nav1_3.lua",
+      "bytes": 511643,
+      "sha256": "956df1db8cff230b9ea980ca9521f7a0e890ab282ab309ea4ef1c806a29be3cf"
+    },
+    {
+      "path": "Nav/Nav1_4.lua",
+      "bytes": 523721,
+      "sha256": "0eec225202e977cec29ae0acc1fcf5991a032c3d133fd3c2347e9c7b4e9ec756"
+    },
+    {
+      "path": "Nav/Nav1_5.lua",
+      "bytes": 520613,
+      "sha256": "62626c3343e2d67280e6a308c35bc91cf54d870cfb4776108ad69057b352e7b6"
+    },
+    {
+      "path": "Nav/Nav1_6.lua",
+      "bytes": 522609,
+      "sha256": "4c98c9e2facd8f73e2fc60305da43d61f0be166616da484ced44bb1eb8a6d5ef"
+    },
+    {
+      "path": "Nav/Nav1_7.lua",
+      "bytes": 522518,
+      "sha256": "33e326b85cded9c71b40410aeb6e4455aff698a6d47b1dd404633ca8155da510"
+    },
+    {
+      "path": "Nav/Nav1_8.lua",
+      "bytes": 516121,
+      "sha256": "55ee74d6b9d7e1a0f1d6859f2c8c5016b30bf9103e68bb359b8306a824429121"
+    },
+    {
+      "path": "Nav/Nav1_9.lua",
+      "bytes": 507526,
+      "sha256": "93bafff513bd91270b1c868f4381b7bb54670bf364b9a59706abe836ed8d3b00"
+    },
+    {
+      "path": "Nav/Nav1_10.lua",
+      "bytes": 513838,
+      "sha256": "48c457379ad6d8783f87d3750730986bcbfd2bab1c12a23472b34f0680df2c86"
+    },
+    {
+      "path": "Nav/Nav1_11.lua",
+      "bytes": 522966,
+      "sha256": "697bf6d11f6604d82080152a829a1f910530cd907bcf3ad9d36aab4f183338a2"
+    },
+    {
+      "path": "Nav/Nav1_12.lua",
+      "bytes": 512564,
+      "sha256": "356d8774d4546ec9807a70eafc5b81f8c584112863d79c38404a7c26c80d9dd7"
+    },
+    {
+      "path": "Nav/Nav1_13.lua",
+      "bytes": 523605,
+      "sha256": "ef0d1c5870f0991cdfec98b3d8666e13d5cb2002fea8fc8d2011ca125d071de8"
+    },
+    {
+      "path": "Nav/Nav1_14.lua",
+      "bytes": 503812,
+      "sha256": "f0b2a50110394bcb27e966d6c5ee12f90e7e47285fcba57e37afe340dcbf9215"
+    },
+    {
+      "path": "Nav/Nav1_15.lua",
+      "bytes": 523912,
+      "sha256": "ea698feaa4b317879cb2fe49773f29aba132a4ab88a73c8724133f2b2139864f"
+    },
+    {
+      "path": "Nav/Nav1_16.lua",
+      "bytes": 521990,
+      "sha256": "8f648da3fa9729497800257f60899df5516358ebea8c7dd9231726421bb68404"
+    },
+    {
+      "path": "Nav/Nav1_17.lua",
+      "bytes": 506334,
+      "sha256": "8a66a9892c97c082f00df4d0fd22a162cbcb02ca394055cd96e58685276e8954"
+    },
+    {
+      "path": "Nav/Nav1_18.lua",
+      "bytes": 516922,
+      "sha256": "6c0ae6cfdb932ae2b981d5053e9244e9e21920d10634b8598baf040fe4cb9c68"
+    },
+    {
+      "path": "Nav/Nav1_19.lua",
+      "bytes": 521548,
+      "sha256": "434e1e4d82d92ecbb32c7578393b05b42d73b1eb17cdb83cfefe1537be9fc15c"
+    },
+    {
+      "path": "Nav/Nav1_20.lua",
+      "bytes": 522612,
+      "sha256": "6860de2d9dcedb170e5d4684c13acaf7d35f5448b33b22c309886cfcfda8d872"
+    },
+    {
+      "path": "Nav/Nav1_21.lua",
+      "bytes": 523080,
+      "sha256": "de63f705c383bb671f739ef4b6d686a5b7f04fa998fcfc47cd79bb972573fc40"
+    },
+    {
+      "path": "Nav/Nav1_22.lua",
+      "bytes": 504602,
+      "sha256": "1613b27f22e60b5948ff45e4481116ef8354d82660643f31809b5ea399bb6788"
+    },
+    {
+      "path": "Nav/Nav1_23.lua",
+      "bytes": 514140,
+      "sha256": "be38e2c9518b0453bbddfa03a8f5b7a55a0febcfd19e9c6faacb16cfed9476c3"
+    },
+    {
+      "path": "Nav/Nav1_24.lua",
+      "bytes": 517166,
+      "sha256": "6a19811fc07b1542fbaecf203bcf15b202924b637fc859d091a7304d7e482b68"
+    },
+    {
+      "path": "Nav/Nav1_25.lua",
+      "bytes": 520378,
+      "sha256": "14e38de9d228a52145e054a88973d097e90374d310d2dd4ccbeeeef89f7c4e5a"
+    },
+    {
+      "path": "Nav/Nav1_26.lua",
+      "bytes": 522888,
+      "sha256": "3d7e248dc92ef8f5252e8d4110a5a9d132d13b2af108459c90b59c2a121067ee"
+    },
+    {
+      "path": "Nav/Nav1_27.lua",
+      "bytes": 517298,
+      "sha256": "fc8a21229e9b4e0ca94e6f7f276e03978a0e5db6c53870805dc87df0f8ae5fba"
+    },
+    {
+      "path": "Nav/Nav1_28.lua",
+      "bytes": 524572,
+      "sha256": "be63190c3e8813861f50897a0af9cf931a19f38ee0ea0bd535727a1807e8cacb"
+    },
+    {
+      "path": "Nav/Nav1_29.lua",
+      "bytes": 501852,
+      "sha256": "62399a611315230701d2d4a9c295453c7d84e4ea1533070e39a7e62a3c2bc4bf"
+    },
+    {
+      "path": "Nav/Nav1_30.lua",
+      "bytes": 524758,
+      "sha256": "0723b06a8d8a464e1caebd3efed0de2d1fa4c4f393d525b1040cb3d7ed6cd222"
+    },
+    {
+      "path": "Nav/Nav1_31.lua",
+      "bytes": 502588,
+      "sha256": "82610bdb2fbeea720097c2484d713234a9a3fa60303087ad7eefb9de682e8798"
+    },
+    {
+      "path": "Nav/Nav1_32.lua",
+      "bytes": 519474,
+      "sha256": "fc8f2f729fb5a47f3baec7a9de9fd60af4efcc0b258308ba1cfa4b37e521982f"
+    },
+    {
+      "path": "Nav/Nav1_33.lua",
+      "bytes": 84528,
+      "sha256": "6ae79b309bdfb3f2129ca7b244de9ab21da01f342dac23615700c5581a1dfdea"
+    },
+    {
+      "path": "Nav/Nav2991.lua",
+      "bytes": 4460,
+      "sha256": "fdd6f4c0c86d3d8b11ed2ba1ab1c025644a8dd76952e62b48348855d0fd5c6d9"
+    },
+    {
+      "path": "Nav/Nav2991_1.lua",
+      "bytes": 470601,
+      "sha256": "5a6f118e6ddc28325d831dcdd04943feaa12384836cba83129f4e176f34a858d"
+    },
+    {
+      "path": "Data/RoadCells.lua",
+      "bytes": 444014,
+      "sha256": "1a90a669097f6575b0773b01f84eb0a364bc3784cb9e9269b276a2f3bfdd925e"
+    },
+    {
+      "path": "Data/RoadEdges.lua",
+      "bytes": 3362039,
+      "sha256": "ead9d4a93dc206c209f94646b673e1134856ff44663169038cdc26a3a56511b5"
+    },
+    {
+      "path": "Routing/PathCeiling.lua",
+      "bytes": 2161,
+      "sha256": "ca8d325650c61480430817777df6a3f748d93c22b45ceb5e2d04a4852288fd10"
+    },
+    {
+      "path": "Routing/PathGrid.lua",
+      "bytes": 103411,
+      "sha256": "c3a8be0bbccce31841b43967d0d190723e5c9c88ff33080013138ecadbb7de06"
+    },
+    {
+      "path": "Routing/Path.lua",
+      "bytes": 80759,
+      "sha256": "4886de313793f3eedeab35da59a199bd68aade0e92ffc796f1c2452b1aa9d865"
+    },
+    {
+      "path": "Routing/PathJobs.lua",
+      "bytes": 14298,
+      "sha256": "b0b234279cff123932e21e05797c9b2dc17a0158bee11901a588005c0f2257ca"
+    },
+    {
+      "path": "Routing/Floor.lua",
+      "bytes": 14860,
+      "sha256": "f082322f45dc5cee5b9de1d889613abb44643ccc2cbe022393c20a357cb69816"
+    }
+  ]
+}

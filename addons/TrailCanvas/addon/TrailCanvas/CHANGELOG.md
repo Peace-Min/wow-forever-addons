@@ -1,0 +1,98 @@
+# 0.1.0-beta.13
+
+- Preserve full recommended-route geometry while showing only the destination and a single hovered or actively dragged edit handle. Select the nearest dense handle instead of the first match.
+- Show remaining time below the TomTom arrow, compact/card guidance and map destination. Estimate from full remaining path plus off-route recovery distance, divided by actual current GetUnitSpeed; show a stopped/unknown status when appropriate.
+- Verify dense 200-point rendering, drag cleanup, speed changes, recovery time, ETA formatting, pause and output anchors. Real client rendering remains unverified.
+
+# 0.1.0-beta.12
+
+- Embed SPF 1.50.4 walking engine, terrain and roads in a private namespace; no installed SPF addon or external planner API is required.
+- Keep explicit recommendations, default two-point creation, editable polylines, undo and existing OpenMap/TomTom integration. Prefer roads with a 1.5 off-road choice cost.
+- Track floor observations without treating UnitPosition z=0 as real height. Preserve frame-sliced work, cancellation and combat deferral. Reject distant snapped endpoints without adding unchecked connectors.
+- Ship GPL-3.0-or-later notices, unmodified upstream sources and hashes, existing MIT permission and corresponding source archive.
+- Verify 78 mock behavior tests, 16 real-data engine tests and 1500 geometry cases. Actual client rendering/performance remain unverified. Updates retain the stable /reload entry point.
+
+# 0.1.0-beta.11
+
+- Use OpenMap's actual own-view canvas during combat, via a guarded read-only compatibility adapter, instead of projecting onto its hidden stale native canvas.
+- Move the route overlay to an independent UIParent layer at a fixed high level, anchored/clipped to the map viewport; hide it when the map closes.
+- Avoid combat-time layer level changes. Record the selected canvas in diagnostics.
+- Verify 78 mocked tests including own-canvas transforms, hidden native canvas, pan/zoom and map visibility transitions; real combat rendering remains unverified.
+
+# 0.1.0-beta.10
+
+- Replace checkpoint/arrival progression with nearest projection over the entire edited polyline and forward arc-length lookahead. Bends are editing handles only.
+- Reserve arrival for the final destination; show remaining path length without next-waypoint labels.
+- Consume TomTom/way-origin coordinate commands through public events, independently toggleable with /tc way on|off. Leave TomTom's parser and unrelated destinations intact.
+- Verify 76 tests including the installed TomTom parser for comma and map-qualified input. Actual client results remain unverified.
+
+# 0.1.0-beta.9
+
+- Fix false recovery guidance after missing a corner's small arrival radius: reacquire the earliest nearby later corridor only when the current segment is clearly off-route.
+- Keep sequential progress at crossings and retain recovery guidance for genuine departures.
+- Add off-route exit hysteresis and follow-state diagnostics without changing route geometry.
+- Verify 68 mocked behavior tests. Actual client movement after the patch remains unverified.
+
+# 0.1.0-beta.8
+
+- Add an explicit Recommended route action using optional SPF PlanRoute results only; no independent terrain classifier.
+- Preserve existing paths on unsupported transport legs, missing geometry, errors, stale replies or oversized results. Keep returned bends intact, up to 512 points.
+- Remove blanket combat blocking from manual map destinations, line edits and destination/undo/redo keys; keep native waypoint write deferral and SPF's combat refusal.
+- Add native projection fallback, plain-vector coordinate handling and projection failure diagnostics.
+- Verify 62 mocked tests. Real combat map rendering and SPF engine integration remain unverified.
+
+# 0.1.0-beta.7
+
+- Add a TrailCanvas-owned input overlay to the controlled TomTom arrow without replacing TomTom click/drag scripts.
+- Add right-click route delete, pause/resume, map, save, position lock and reset actions; expose /tc menu.
+- Support left-drag positioning with per-character relative position persistence and scale-aware restoration.
+- Return the original TomTom anchor on normal release and avoid repositioning after foreign takeover.
+- Verify 53 mocked tests; real pointer interaction and menu rendering remain unverified.
+
+# 0.1.0-beta.6
+
+- Subscribe to TomTom public waypoint callbacks for Questie-origin goals; keep Questie code and personal bindings unchanged.
+- Convert accepted goals into editable straight routes and consume only the Questie transport UID to avoid persistent duplicate pins and resumed direct guidance.
+- Preserve manual bends on same-goal reselection; ignore foreign sources, replayed saved targets, invalid or removed goals, combat and active edits.
+- Add bridge toggle and diagnostics. Verify 48 mocked tests; real tracker input and integration rendering remain unverified.
+
+# 0.1.0-beta.5
+
+- Use the actual installed TomTom Crazy Arrow via its documented manual-control APIs by default.
+- Hide the TrailCanvas card while TomTom renders the edited route's next bend or off-route recovery point, with heading and distance only.
+- Restore TomTom control on pause, arrival, route removal or logout without adding/deleting TomTom waypoints or changing its preferences.
+- Respect an arrow already controlled by another addon. Offer a background-free fallback and explicit detailed-card mode.
+- Add guide mode selection and diagnostics. Verify 38 mocked behavior tests; live integration rendering is unverified.
+
+# 0.1.0-beta.4
+
+- Fix native waypoint position decoding: the Forever client returns plain position.x/y fields without GetXY().
+- Require waypoint read/clear APIs before acquiring ownership.
+- Correct mock API return types and cover publish, foreign ownership and restoration with plain structures.
+- Reset the current session's persisted error list on initialization. Verified 33 behavior tests.
+
+# 0.1.0-beta.3
+
+- Bundle runtime modules into the existing Core/Main.lua path so old cached TOCs can execute updated Lua without discovering added Lua files.
+- Add /tc reload and an explicit reload button; persist the route and refuse reload requests during combat.
+- Print the running version after UI initialization.
+- Verify 31 tests including standalone entry loading and saved route/settings restoration.
+- Use /reload as the normal update application flow. No in-game file downloader or remote code loader.
+
+# 0.1.0-beta.2
+
+- Add eight keyboard actions to the game's Key Bindings UI without overwriting existing keys.
+- Add /tc settings and a map toolbar settings button for the destination modifier and mouse button.
+- Support Ctrl, Alt, Shift or Ctrl+Alt with left, right or either mouse button; preserve character settings.
+- Replace the enlarged minimap arrow with original 256px artwork, plus antialiased destination and editing handles.
+- Verify 29 mocked behavior tests, bindings payloads and three RGBA textures; actual client rendering remains unverified.
+
+# 0.1.0-beta.1
+
+- Create one straight route from the current character position to a Ctrl-clicked destination.
+- Drag a route segment directly to create and move a bend. The captured origin is not editable.
+- Undo/redo, remove intermediate points, save/load named routes, and persist active routes.
+- Project the same edited world-space polyline onto the world map and minimap.
+- Follow ordered segments using an in-game user waypoint, with a separate on-screen arrow.
+- Add optional OpenMap stitched-map cursor and projection adapters, without requiring OpenMap.
+- Add local diagnostics and guard native waypoint ownership, combat edits and unavailable coordinates.

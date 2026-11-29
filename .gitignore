@@ -1,0 +1,17 @@
+node_modules/
+**/node_modules/
+**/dist/
+**/backups/
+.local/
+artifacts/
+config/local.json
+config/*.local.json
+tools/character-context/data/
+**/SavedVariables/
+**/WTF/
+**/*.lua.bak
+**/*.luac
+**/qa/screenshots/
+addons/TrailCanvas/addon/TrailCanvas/Core/Main.lua
+*.log
+.DS_Store
