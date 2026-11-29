@@ -16,6 +16,7 @@ SPF 원형은 고정 manifest·라이선스·입력 파일을 유지합니다. .
 - 공통 package: TrailCanvas 실행 ZIP 98항목, ForeverCharacterContext 실행 ZIP 3항목, 대응 소스 ZIP 생성·최상위 폴더 확인.
 - 새 애드온 생성기를 별도 로컬 시험 폴더에 실행하고 TOC·Lua·라이선스 검사를 통과.
 - 개인 local.json·artifact·generated Main은 Git 추적에서 제외됨을 확인.
+- 격리된 가상 AddOns에서 공통 설치기를 두 번 실행해 최초 설치·기존 폴더 백업·해시 검증과 다른 애드온/가상 SavedVariables 보존을 확인. 실제 게임 폴더에는 설치하지 않음.
 
 개인 경로가 담길 수 있는 원시 출력은 .local에 보관하며 공개하지 않습니다. 이 요약은 실제 게임 렌더링·프레임 시간·모든 지형 통행성 검증을 뜻하지 않습니다. 원본 파서의 선택 로딩에는 Fengari가 제공하지 않는 io.open 대신 loadfile을 사용하도록 수정하고 엄격 모드 시험을 다시 통과했습니다. 깨끗한 Git 체크아웃에서도 벤더 원형 해시와 빌드가 통과했습니다.
 
