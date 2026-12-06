@@ -1,5 +1,7 @@
 # TrailCanvas
 
+2026-12-06 beta.16 override: no arrow popup menus. Left click deletes; right click directly requests a new terrain route from the current player to the same goal. Preserve drag suppression, cancellation and settings access. Old /tc menu is a compatibility alias for recalculation.
+
 2026-12-06 beta.15 override: register native addon options; pin SPF 1.53.2 / Nav 71309 with Band/floor observation. Keep original vendor hashes and document the checked build-time Path adaptation plus TerrainPath refined-grid adapter. Preserve terrain bends; no unchecked connectors or fake straight-line fallback for failed automatic routes. Accept movement along the result corridor, replan twice when away, and support up to 8192 points. See wiki/Terrain-and-Settings.md.
 
 2026-12-06 user override: new CLI/map destinations automatically request the embedded roads-preferred route by default. Defer until out of combat; preserve edited/repeated goals and cancel stale jobs. /tc routing manual restores opt-in behavior. Arrow left click deletes the route, right click opens the menu; dragging must not delete. This supersedes older explicit-recommendation-only instructions below.

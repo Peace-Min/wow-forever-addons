@@ -62,5 +62,5 @@ function U.Draw(player,follow)
         local angle=math.atan2 and math.atan2(dy,dx) or math.atan(dy,dx)
         U.arrow:SetRotation(angle-facing)
     end
-    U.native:SetText(NS.Navigation.reason or "Shift+드래그: 이동  ·  우클릭: 정지")
+    U.native:SetText(NS.Navigation.reason or "좌클릭: 삭제  ·  우클릭: 다시 계산")
 end

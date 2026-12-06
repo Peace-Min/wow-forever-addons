@@ -1,3 +1,9 @@
+# 0.1.0-beta.16
+
+- Remove the arrow popup menu and its action list. Right click directly recomputes a road/terrain route from the current player to the same destination; left click still deletes and dragging never triggers a click action.
+- Use the same behavior in compact/card fallback. Keep detailed options in the native AddOns settings and /tc settings. /tc recalculate and the old /tc menu alias recalculate directly.
+- Verify same-goal/current-origin requests, prior-job cancellation, stale-result rejection, combat guards and click/drag behavior. Actual client UI remains unverified.
+
 # 0.1.0-beta.15
 
 - Register native AddOns settings with automatic roads/minimap/Questie/way toggles; synchronize /tc settings and CLI preferences.

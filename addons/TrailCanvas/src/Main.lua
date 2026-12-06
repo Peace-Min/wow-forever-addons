@@ -1,7 +1,7 @@
 local addonName,NS=...
 _G.TrailCanvas=NS
 local C,G=NS.Coordinates,NS.Geometry
-NS.version="0.1.0-beta.15"
+NS.version="0.1.0-beta.16"
 NS.model=NS.RouteModel.New();NS.segment=1;NS.guiding=false
 local frame=CreateFrame("Frame")
 local elapsed=0
@@ -168,7 +168,7 @@ SlashCmdList.TRAILCANVAS=function(msg)
     elseif cmd=="routing" then
         if arg~="auto" and arg~="manual" then NS.Print("/tc routing auto 또는 /tc routing manual");return end
         NS.Options.SetAuto(arg=="auto");NS.Print(arg=="auto" and "새 목적지: 도로 우선 자동 계산" or "새 목적지: 수동 직선")
-    elseif cmd=="menu" then NS.ArrowControls.ShowMenu()
+    elseif cmd=="menu" or cmd=="recalculate" then NS.ArrowControls.Recalculate()
     elseif cmd=="settings" or cmd=="keys" then NS.Input.ShowSettings()
     elseif cmd=="clear" then NS.ClearRoute()
     elseif cmd=="undo" then NS.Undo()

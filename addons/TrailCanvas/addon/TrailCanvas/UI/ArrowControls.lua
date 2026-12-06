@@ -4,11 +4,10 @@ local C,G=NS.Coordinates,NS.Geometry
 local unpack=unpack or table.unpack
 function A.Click(_,mouse)
     if A.dragged then A.dragged=false;return end
-    if mouse=="RightButton" then A.ShowMenu()
+    if mouse=="RightButton" then A.Recalculate()
     elseif mouse=="LeftButton" then
         if C.Try(InCombatLockdown) then NS.Print("전투가 끝난 뒤 경로를 삭제하세요.");return end
         if NS.model.transaction then return end
-        if A.menu then A.menu:Hide() end
         NS.ClearRoute()
     end
 end
@@ -38,46 +37,10 @@ function A.Release(restore)
     end
     A.frame=nil;A.original=nil
 end
-function A.MenuItems()
-    return {
-        {"현재 경로 삭제",function() NS.ClearRoute() end},
-        {NS.guiding and "안내 일시정지" or "안내 재개",function() NS.ToggleGuidance() end},
-        {"지도에서 경로 보기",function() SlashCmdList.TRAILCANVAS("") end},
-        {"현재 경로 저장",function() NS.SaveRoute() end},
-        {NS.db.settings.arrowLocked and "위치 잠금 해제" or "위치 잠금",function() NS.db.settings.arrowLocked=not NS.db.settings.arrowLocked end},
-        {"화살표 위치 초기화",function()
-            NS.db.settings.arrowPosition=nil
-            if A.frame then
-                if A.original and #A.original>0 then A.frame:ClearAllPoints();for _,p in ipairs(A.original) do A.frame:SetPoint(unpack(p)) end
-                else A.Place(A.frame,.5,.65) end
-            end
-        end},
-    }
-end
-function A.ShowMenu()
-    if not NS.model.route then return end
-    if not A.menu then
-        local menu=CreateFrame("Frame","TrailCanvasArrowMenu",UIParent,"BackdropTemplate");A.menu=menu
-        menu:SetSize(205,220);menu:SetFrameStrata("TOOLTIP");menu:EnableMouse(true);menu:SetClampedToScreen(true)
-        menu:SetBackdrop({bgFile="Interface\\Buttons\\WHITE8X8",edgeFile="Interface\\Buttons\\WHITE8X8",edgeSize=1})
-        menu:SetBackdropColor(.07,.06,.04,.98);menu:SetBackdropBorderColor(.75,.57,.28,1)
-        A.menuButtons={}
-        UISpecialFrames=UISpecialFrames or {};table.insert(UISpecialFrames,"TrailCanvasArrowMenu")
-    end
-    local items=A.MenuItems();items[#items+1]={"닫기",function() end}
-    for i,item in ipairs(items) do
-        local b=A.menuButtons[i]
-        if not b then b=CreateFrame("Button",nil,A.menu,"UIPanelButtonTemplate");b:SetSize(185,26);b:SetPoint("TOPLEFT",10,-10-(i-1)*29);A.menuButtons[i]=b end
-        b:SetText(item[1]);local action=item[2]
-        b:SetScript("OnClick",function()
-            A.menu:Hide()
-            if C.Try(InCombatLockdown) then NS.Print("전투가 끝난 뒤 화살표 메뉴를 사용하세요.");return end
-            if NS.model.transaction then NS.Print("경로 편집을 끝낸 뒤 메뉴를 사용하세요.");return end
-            action()
-        end)
-    end
-    local x,y=GetCursorPosition();local scale=UIParent:GetEffectiveScale()
-    A.menu:ClearAllPoints();A.menu:SetPoint("TOPLEFT",UIParent,"BOTTOMLEFT",x/scale,y/scale);A.menu:Show()
+function A.Recalculate()
+    if not NS.model.route then return false end
+    NS.Recommended.retries=0
+    return NS.Recommended.Request()
 end
 function A.Attach(frame)
     if A.frame~=frame then

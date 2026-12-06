@@ -3,7 +3,7 @@
 ## Notes: Ctrl-click a destination, then drag the route line to edit your own path.
 ## Notes-koKR: Ctrl+클릭으로 목적지를 정하고 경로선을 직접 편집합니다. /tc
 ## Author: minph
-## Version: 0.1.0-beta.15
+## Version: 0.1.0-beta.16
 ## License: GPL-3.0-or-later
 ## SavedVariablesPerCharacter: TrailCanvasDB
 ## OptionalDeps: OpenMap, TomTom
