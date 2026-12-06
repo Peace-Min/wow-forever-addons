@@ -19,6 +19,6 @@ for(const [name,size] of [['Arrow',256],['Destination',128],['Handle',64]]){
 console.log(JSON.stringify({lua51Syntax:'passed',tocFiles:files.length,bindings:entries.length,rgbaIcons:3,interface:16001,externalRuntimeDependencies:0}));
 if(/OptionalDeps:.*ShortestPathForever/.test(toc)||!toc.includes('## License: GPL-3.0-or-later'))throw Error('Invalid embedded distribution contract');
 const manifest=JSON.parse(fs.readFileSync(path.join(root,'Vendor/SPFWalking/MANIFEST.json'),'utf8'));
-if(manifest.version!=='1.50.4'||manifest.nav.length!==63)throw Error('Unexpected terrain source pin');
+if(manifest.version!=='1.53.2'||manifest.nav.length<63)throw Error('Unexpected terrain source pin');
 for(const name of ['LICENSE-MIT','Vendor/SPFWalking/LICENSE','Vendor/SPFWalking/THIRD_PARTY.md'])if(!fs.existsSync(path.join(root,name)))throw Error('Missing attribution '+name);
-console.log(JSON.stringify({embeddedWalkingEngine:'SPF 1.50.4',pinnedFiles:manifest.files.length,privateNavMaps:[0,1,2991],combinedLicense:'GPL-3.0-or-later'}));
+console.log(JSON.stringify({embeddedWalkingEngine:'SPF 1.53.2',pinnedFiles:manifest.files.length,privateNavMaps:[0,1,2991],combinedLicense:'GPL-3.0-or-later'}));

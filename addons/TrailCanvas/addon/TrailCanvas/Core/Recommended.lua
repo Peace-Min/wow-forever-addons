@@ -6,9 +6,11 @@ function P.Cancel()
     if P.cancel then pcall(P.cancel) end
     P.cancel=nil;P.pending=nil;P.queued=nil
 end
-function P.Queue()
-    if NS.db and NS.db.settings.autoRoute~=false and NS.model.route then
+function P.Queue(retry)
+    if not retry then P.retries=0 end
+    if NS.db and (retry or NS.db.settings.autoRoute~=false) and NS.model.route then
         P.queued={route=NS.model.route,revision=NS.model.revision}
+        if not NS.model.route.planner and not NS.model.route.manual then NS.model.route.routeStatus="pending" end
         P.reason="도로 우선 경로 계산 대기"
     end
 end
@@ -20,6 +22,8 @@ function P.Update()
     P.queued=nil;P.Request()
 end
 function P.Fail(reason)
+    P.retries=0
+    if NS.model and NS.model.route and not NS.model.route.planner and not NS.model.route.manual then NS.model.route.routeStatus="failed" end
     local messages={combat="추천 계산은 전투가 끝난 뒤 사용할 수 있습니다. 기존 경로는 유지됩니다.",loading="내장 지형 자료 로딩 중입니다.",unavailable="내장 도보 엔진에 필요한 클라이언트 API를 사용할 수 없습니다.",unreachable="내장 엔진이 도보 경로를 찾지 못했습니다.",outside="같은 대륙의 도보 경로만 추천할 수 있습니다.",offmesh="출발지 또는 목적지의 도보 지형을 찾지 못했습니다.",error="내장 도보 경로 계산 오류입니다.",nodata="이 지역의 내장 지형 자료가 없습니다."}
     P.reason=messages[reason] or reason or "추천 경로를 받지 못했습니다."
     NS.Print(P.reason);return false
@@ -31,7 +35,7 @@ function P.Convert(result,instance)
         for _,p in ipairs(result.worldPoints) do
             if type(p)~="table" or not G.Finite(p.x) or not G.Finite(p.y) or p.map~=instance then return nil,"내장 경로 좌표를 확인할 수 없습니다." end
             if #points==0 or G.Distance(points[#points],p)>.01 then points[#points+1]={x=p.x,y=p.y} end
-            if #points>NS.RouteModel.MAX_POINTS then return nil,"추천 경로의 점이 너무 많아 적용하지 않았습니다." end
+            if #points>NS.RouteModel.MAX_POINTS then return nil,"추천 경로가 8192점을 초과해 적용하지 않았습니다." end
         end
         if #points<2 then return nil,"유효한 도보 경로가 없습니다." end
         return points
@@ -74,13 +78,23 @@ function P.Request()
         local points,invalid=P.Convert(result,instance)
         if not points then P.Fail(invalid);return end
         local current,world=C.Player()
-        if not current or world~=instance or G.Distance(current,player)>20 then P.Fail("계산 중 캐릭터 위치가 바뀌었습니다. 다시 계산하세요.");return end
+        if not current or world~=instance then P.Fail("현재 대륙이 바뀌어 계산 결과를 적용하지 않았습니다.");return end
+        local _,_,gap=G.Nearest(points,current)
+        -- Movement along the computed corridor is valid, however far the old origin is.
+        -- Away from it, request a new terrain search instead of inventing a connector.
+        if gap>12 then
+            if (P.retries or 0)<2 then
+                P.retries=(P.retries or 0)+1;P.Queue(true);P.reason="이동한 위치에서 도보 경로 다시 계산";return
+            end
+            P.Fail("계산 중 경로에서 벗어났습니다. 잠시 멈춘 뒤 다시 계산하세요.");return
+        end
+        P.retries=0
         local replacement={schema=1,instance=instance,mapID=mapID,points=points,manual=false,planner="SPF",navVersion=result.navVersion,origin=route.origin,goalLabel=route.goalLabel}
         if not NS.model:Load(replacement) then P.Fail("추천 경로를 저장할 수 없습니다.");return end
         NS.guiding=true;NS.RouteChanged("SPF 추천 경로 적용")
         P.reason="내장 추천 경로 적용됨 · 도로 우선";NS.Print(P.reason)
     end)
-    if not ok then P.pending=nil;return P.Fail("error") end
+    if not ok then P.pending=nil;P.lastError=tostring(cancel);return P.Fail("error") end
     if type(cancel)~="function" then P.pending=nil;return P.Fail(reason or "error") end
     if P.pending and serial==P.serial then P.cancel=cancel end
     return true

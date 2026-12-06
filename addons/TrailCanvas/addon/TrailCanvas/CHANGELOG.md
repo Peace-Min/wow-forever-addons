@@ -1,3 +1,11 @@
+# 0.1.0-beta.15
+
+- Register native AddOns settings with automatic roads/minimap/Questie/way toggles; synchronize /tc settings and CLI preferences.
+- Update private walking inputs to SPF 1.53.2, Nav client 71309, and include floor-band observation. Keep original source hashes and document checked build-time strict-terrain adaptations.
+- Preserve refined-grid terrain bends rather than string-pulled chords; refuse unchecked connectors and links. Pending/failed automatic paths no longer display an unverified straight line or steering arrow.
+- Replace the 20-yard origin displacement rejection with result-corridor acceptance and up to two current-position replans. Raise route capacity to 8192 without truncation.
+- Add settings, movement, long-route and obstacle-detour regression tests. Actual client rendering and the user's exact terrain scene remain unverified.
+
 # 0.1.0-beta.14
 
 - Automatically queue embedded roads-preferred routing for new map, keyboard, Questie and TomTom /way /tomtomway destinations. Preserve manual edits and repeated goals; defer map-origin requests during combat. Keep /tc routing manual as an opt-out.

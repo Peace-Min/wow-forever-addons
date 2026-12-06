@@ -2,7 +2,7 @@ local _, NS = ...
 local G = NS.Geometry
 local Model = {}; Model.__index = Model
 NS.RouteModel = Model
-Model.MAX_POINTS=512
+Model.MAX_POINTS=8192
 function Model.New()
     return setmetatable({ route = nil, undo = {}, redo = {}, transaction = nil, revision = 0 }, Model)
 end

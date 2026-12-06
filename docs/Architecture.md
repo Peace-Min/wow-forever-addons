@@ -1,5 +1,7 @@
 # 공통 설계 원칙
 
+현재 TrailCanvas beta.15의 도보 엔진은 SPF 1.53.2/Nav 71309입니다. native 애드온 설정, 이동 중 재탐색과 지형 격자 경로 보존, 실패한 자동 경로의 직선 숨김은 [현재 설계](../addons/TrailCanvas/wiki/Terrain-and-Settings.md)를 따릅니다. 아래 초기 1.50.4/기본 직선 관련 설명은 사전 설계 기록입니다.
+
 ## 애드온 단위
 
 각 addons/NAME에는 package.json, AGENTS.md, addon/NAME, tests, tools, wiki를 둡니다. 게임에는 addon/NAME만 설치합니다. 공통 Node 의존성·CI·설치·포장은 루트에서 관리합니다. 생성된 파일과 원본 소스를 구분하고 root MIT가 모든 애드온에 적용된다고 가정하지 않습니다.

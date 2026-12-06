@@ -12,7 +12,7 @@ function M.Draw(player,instance,target)
     for _,l in ipairs(M.lines) do l:Hide() end
     M.target:Hide()
     local route=NS.model and NS.model.route
-    if not route or not player or instance~=route.instance or not NS.db.settings.minimap then return end
+    if not route or route.routeStatus or not player or instance~=route.instance or not NS.db.settings.minimap then return end
     local radius,facing=C.MinimapView();if not radius then return end
     local size=math.min(M.frame:GetWidth(),M.frame:GetHeight())/2-3
     if size<=0 then return end

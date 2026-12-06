@@ -37,6 +37,8 @@ function methods:EnableMouse(v) self.mouse=v end
 function methods:SetEnabled(v) self.enabled=v end
 function methods:SetText(t) self.text=t end
 function methods:GetText() return self.text end
+function methods:SetChecked(v) self.checked=v and true or false end
+function methods:GetChecked() return self.checked end
 function methods:Show() self.shown=true end
 function methods:Hide() self.shown=false end
 function methods:IsShown() return self.shown and (not self.parent or self.parent:IsShown()) end
@@ -67,6 +69,7 @@ function IsMouseButtonDown() return Mock.mouseDown end
 function InCombatLockdown() return Mock.combat end
 function GetPlayerFacing() return Mock.facing or 0 end
 function GetUnitSpeed() return Mock.speed or 0,7 end
+function UnitExists() return false end
 function GetCVar(name) return name=='rotateMinimap' and (Mock.rotated and '1' or '0') or '1' end
 function GetCVarBool() return true end
 function GetBuildInfo() return '1.60.1','test','2026-11-29',16001 end

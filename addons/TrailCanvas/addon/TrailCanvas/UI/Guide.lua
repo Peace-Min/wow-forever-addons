@@ -38,6 +38,7 @@ function U.Draw(player,follow)
     U.Init()
     local route=NS.model and NS.model.route
     if not route then NS.TomTomArrow.Release();U.frame:Hide();return end
+    if route.routeStatus then NS.TomTomArrow.Release();U.frame:Hide();return end
     if NS.TomTomArrow.Draw(player,follow) then U.frame:Hide();return end
     local card=NS.db.settings.guide=="card";U.Layout(card)
     if not card and (not player or not follow or follow.arrived) then U.frame:Hide();return end

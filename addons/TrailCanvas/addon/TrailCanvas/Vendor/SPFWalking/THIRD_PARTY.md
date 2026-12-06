@@ -34,7 +34,7 @@ as the glossary for game terms; eight frFR lines are Brainc3ll's.
 | Input | Used for | Licence |
 |---|---|---|
 | QuestieDB, if installed | Quest givers and objectives as route goals | QuestieDB carries no licence; nothing is copied |
-| TomTom, RestedXP Guides and Guidelime, if installed | Waypoints and guide steps, through their public APIs | Their own; nothing is copied |
+| TomTom, RestedXP Guides, Guidelime and OpenXP, if installed | Waypoints and guide steps, through their public APIs | Their own; nothing is copied |
 | Dugi Guides, if installed | Its current guide step, read from the viewer's own arrow tables | All rights reserved; no code, art or guide data is copied or bundled |
 | Zygor Guides, if installed | Its current waypoint, read from its pointer, and its current step's quests | All rights reserved; no code, art or guide data is copied or bundled |
 | TomTom's API, while TomTom is not installed | `Core/TomTom.lua` answers guide addons' TomTom calls, and `/way` reads its arguments as TomTom does | Our own code; only TomTom's public call names and `/way` syntax are followed |
@@ -65,6 +65,22 @@ Credit for the reports and requests behind the addon.
 
 | Who | What | Notes |
 |---|---|---|
+| [Gieryic](https://github.com/Gieryic) | Walks with Follow roads on calculate in a fraction of the time | GitHub, #1330 |
+| 97Buckeye | Walks with Follow roads on calculate in a fraction of the time | CurseForge thread 8783352, #1330 |
+| user_ly2uawd9cubkvyzq | Walks with Follow roads on calculate in a fraction of the time | CurseForge thread 8784466, #1330 |
+| Enel3008 | Walks with Follow roads on calculate in a fraction of the time | CurseForge thread 100000263 (adventure-guide-forever), #1330 |
+| pala1 | RestedXP guides keep one destination while the step stays | Discord, #1520 |
+| KonungrJoe | /path clear ends the current journey | CurseForge |
+| user_g6ekag6wehbsf49n | The report menu opens over map pins, so map marks can be cleared | CurseForge |
+| [colsephiroth](https://github.com/colsephiroth) | Journey-key clicks on Questie minimap icons plan a journey | GitHub, #1496 |
+| xalic | No Lua error hovering Questie minimap icons | Discord thread 1577993580763553812, #1498 |
+| [brentpaterson](https://github.com/brentpaterson) | Engineering teleporters in journeys | GitHub, #1484 |
+| aedionek | Mage teleports with the reagent economy on | CurseForge comment 100060598, #1501 |
+| [wfournier](https://github.com/wfournier) | Steadier routes near a quest zone's edge | GitHub, #1483 |
+| deathmvp1 | The first segment stays put while you walk | CurseForge comment 100040263, #1483 |
+| TheoTheFox | The first segment stays put while you walk | CurseForge comment 100043141, #1483 |
+| Winkles494 | Nearby services stay on your side's towns | CurseForge comment 100048101, #1499 |
+| ale1max | Less memory over a long session | CurseForge comment 100045516, #1500 |
 | GamingExports | Destinations picked in combat are queued and their line shows | CurseForge comment 100017277, #1413 |
 | fredranger | Flight times only count flights flown from end to end | Discord, #1421 |
 | static2290 | Start Journey stops while following a map pin | Discord, #1410 |
@@ -72,6 +88,8 @@ Credit for the reports and requests behind the addon.
 | static2290 | Remember Journey stops and resume the remaining route | Discord, #1412 |
 | [hailtohell](https://github.com/hailtohell) | Other addons can draw walks from your floor | GitHub, #1409 |
 | forleong | TomTom arrow handoff with the RestedXP bridge | CurseForge thread 100011835, #1390 |
+| Rhyaz | The arrow follows the focused quest, and Nearby services bring it back | CurseForge thread 100030065, #1461 |
+| Kleator1 | English zone names work in /way on other languages | CurseForge thread 100029532, #1462 |
 | xh43k | A switch for routing to the map pin | Discord, #1391 |
 | Nedula | Minimap walking route size | CurseForge thread 8778371; #1281 |
 | alexaroth | One destination pin on OpenMap | Discord; #1267 |

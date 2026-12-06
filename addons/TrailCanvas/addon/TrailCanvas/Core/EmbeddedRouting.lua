@@ -3,6 +3,16 @@ local _,NS=...
 local C,G=NS.Coordinates,NS.Geometry
 local E=NS.EmbeddedRouting
 E.API={version=2}
+function E.Initialize()
+    NS.db.terrainFloor=NS.db.terrainFloor or {};E.charDB=NS.db.terrainFloor
+    if E.started then return end
+    E.started=true
+    for _,fn in ipairs(E.initCallbacks or {}) do fn() end
+end
+function E.JourneyPosition()
+    local p,map=C.Player();if p then return p.x,p.y,nil,map end
+end
+function E.NavVersion() return "SPF-"..E.version.."/71309" end
 E.profile={key="TrailCanvas:roads:1.5",roads=true,roadFactor=1.5,
     Point=function() return 1 end,Charged=function() return false end,
     Near=function() return false end,Chord=function() return 1 end}
@@ -27,6 +37,7 @@ function E.API.PlanRoute(owner,from,goal,callback)
     if from~="player" or not player or not target or instance~=world then return nil,"outside" end
     if not E.Path.HasData(instance) then return nil,"nodata" end
     local origin={x=player.x,y=player.y,z=E.Floor.Height(instance,player.x,player.y)}
+    if E.Band then origin.band=E.Band.Measure(instance,player.x,player.y) end
     local cancelled=false
     local job=E.Path.Find(instance,origin,{x=target.x,y=target.y},function(points,cost)
         if cancelled then return end
@@ -35,8 +46,9 @@ function E.API.PlanRoute(owner,from,goal,callback)
         if #points<2 or G.Distance(points[1],player)>20 or G.Distance(points[#points],target)>12 then
             callback(nil,"선택한 위치까지 연결되는 도보 경로를 찾지 못했습니다.");return
         end
-        callback({worldPoints=points,instance=instance,navVersion="SPF-1.50.4",cost=cost,backend="embedded"})
-    end,false,E.profile,false)
+        callback({worldPoints=points,instance=instance,navVersion="SPF-"..E.version,cost=cost,backend="embedded"})
+    end,false,E.profile,true)
+    job.onError=function() if not cancelled then callback(nil,"error") end end
     E.lastJob=job
     return function() cancelled=true;E.Path.Cancel(job) end
 end

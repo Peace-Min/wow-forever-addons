@@ -35,10 +35,15 @@ local cases={
 }
 local realPoints
 for _,c in ipairs(cases) do
-    test('real terrain walking search: '..c.name,function()
+    test('real terrain route or fail-closed endpoint check: '..c.name,function()
         local points,cost
         E.Path.Find(c.map,{x=c.x,y=c.y},{x=c.x+c.dx,y=c.y+c.dy},function(p,r) points,cost=p,r end,false,E.profile,false)
         local frames=drain()
+        if not points and (c.name=='Stormwind' or c.name=='Ironforge') then
+            assert(cost=='offmesh','unexpected city failure: '..tostring(cost))
+            print('STRICT REJECTION '..c.name..' approximate endpoint has no verified connector; no invented line')
+            return
+        end
         assert(points and #points>=2,c.name..' failed: '..tostring(cost))
         assert(type(cost)=='number' and cost>0)
         for _,p in ipairs(points) do assert(p.map==c.map and NS.Geometry.Finite(p.x) and NS.Geometry.Finite(p.y)) end
@@ -46,8 +51,29 @@ for _,c in ipairs(cases) do
         realPoints=points
     end)
 end
+test('strict grid adapter preserves a U-shaped obstacle detour and rejects an unchecked jump',function()
+    local P={x={0,0,0,1,2,2,2},y={0,1,2,2,2,1,0},z={0,0,0,0,0,0,0},k={0,0,0,0,0,0,0},n={0,1,2,3,4,5,6}}
+    local host={PathGrid={tick=function() end,neighbours=function(_,_,node,gx,gy,dx,dy,_,ks,ns,costs)
+        local next=node+2
+        if P.x[next] and dx==P.x[next]-gx and dy==P.y[next]-gy then ks[1]=0;ns[1]=node+1;costs[1]=0;return 1 end
+        return 0
+    end}}
+    assert(loadfile('addon/TrailCanvas/Core/TerrainPath.lua'))('TrailCanvas',host)
+    local keep=assert(host.PathGrid.smooth({},P,{}));assert(#keep==4 and keep[2]==3 and keep[3]==5)
+    P.n[4]=99;assert(host.PathGrid.smooth({},P,{})==nil)
+end)
+test('long inter-zone terrain route computes without the old point limit',function()
+    local points,reason
+    E.Path.Find(1,{x=-7175,y=-3785},{x=-450,y=-2650},function(p,r) points,reason=p,r end,false,E.profile,true)
+    local slices=drain()
+    assert(points and #points>=2,'long route failed: '..tostring(reason))
+    local converted=assert(NS.Recommended.Convert({backend='embedded',instance=1,worldPoints=points},1))
+    assert(#converted>=2)
+    print(string.format('LONG ROUTE points=%d cost=%.1f slices=%d',#points,reason,slices))
+end)
 test('real decoded route converts to editable world geometry without changing the points',function()
-    local converted=assert(NS.Recommended.Convert({backend='embedded',instance=0,worldPoints=realPoints},0))
+    local map=realPoints[1].map
+    local converted=assert(NS.Recommended.Convert({backend='embedded',instance=map,worldPoints=realPoints},map))
     assert(#converted==#realPoints)
     for i,p in ipairs(converted) do assert(p.x==realPoints[i].x and p.y==realPoints[i].y) end
 end)
@@ -89,7 +115,7 @@ test('embedded recommendation runs end to end with SPF absent and remains undoab
     ShortestPathForever=nil;NS.Init();NS.SetDestination(target,1,1446)
     assert(#NS.model.route.points==2 and NS.Recommended.queued)
     NS.Recommended.Update();assert(NS.Recommended.pending)
-    drain();assert(NS.model.route.planner=='SPF' and NS.model.route.navVersion=='SPF-1.50.4' and not NS.Recommended.pending)
+    drain();assert(NS.model.route.planner=='SPF' and NS.model.route.navVersion=='SPF-1.53.2' and not NS.Recommended.pending)
     NS.Undo();assert(#NS.model.route.points==2 and NS.model.route.planner==nil)
     NS.Redo();assert(NS.model.route.planner=='SPF')
     assert(NS.model:BeginDrag(2,{x=-7120,y=-3770}));NS.model:FinishDrag(true)

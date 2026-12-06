@@ -673,6 +673,40 @@ test('installed tomtomway alias accepts map ID and Korean title and automaticall
     NS.ClearRoute();TomTom=originalTomTom;NS.QuestieBridge.Register();SlashCmdList.TRAILCANVAS('routing manual');NS.EmbeddedRouting.API=oldSPF
 end)
 end
+test('native addon settings register once and automatic routing toggles persist and cancel pending work',function()
+    local old=Settings;local registered=0
+    Settings={RegisterCanvasLayoutCategory=function(panel,name) ok(name=='TrailCanvas');return {ID=123,panel=panel} end,
+        RegisterAddOnCategory=function() registered=registered+1 end}
+    NS.Options.Register();NS.Options.Register();ok(registered==1 and #NS.Options.checks==4)
+    local check=NS.Options.checks[1].button;check:SetChecked(true);check.scripts.OnClick(check)
+    NS.SetDestination(point(300,-800),1,1446);ok(NS.Recommended.queued)
+    check:SetChecked(false);check.scripts.OnClick(check);ok(not NS.Recommended.queued and NS.db.settings.autoRoute==false)
+    ok(NS.model.route.manual and not NS.model.route.routeStatus)
+    NS.Input.ShowSettings();NS.Input.autoRouteButton.scripts.OnClick();ok(check:GetChecked() and NS.db.settings.autoRoute)
+    SlashCmdList.TRAILCANVAS('routing manual');ok(not check:GetChecked());NS.ClearRoute();Settings=old
+end)
+test('walking far along a calculated route no longer rejects the answer at twenty yards',function()
+    planFixture();Mock.player=point(700,-200);NS.SetDestination(point(300,-800),1,1446);ok(NS.Recommended.Request())
+    Mock.player=point(600,-500);planRequests[1].callback(walkingAnswer());ok(NS.model.route.planner=='SPF')
+    NS.ClearRoute();Mock.player=point(700,-200)
+end)
+test('moving away restarts from the current location at most twice without overwriting edits',function()
+    planFixture();NS.SetDestination(point(300,-800),1,1446);ok(NS.Recommended.Request())
+    Mock.player=point(1000,-1000);planRequests[1].callback(walkingAnswer());ok(NS.Recommended.queued)
+    NS.Recommended.Update();ok(#planRequests==2);planRequests[2].callback(walkingAnswer());NS.Recommended.Update()
+    ok(#planRequests==3);planRequests[3].callback(walkingAnswer());ok(not NS.Recommended.queued)
+    NS.ClearRoute();Mock.player=point(700,-200);NS.EmbeddedRouting.API=oldSPF
+end)
+test('long detailed routes preserve over 512 points and uncalculated routes never masquerade as terrain paths',function()
+    local points={};for i=1,700 do points[i]={map=1,x=700-i,y=-200-i} end
+    local converted=assert(NS.Recommended.Convert({backend='embedded',instance=1,worldPoints=points},1));ok(#converted==700)
+    NS.Options.SetAuto(true);NS.SetDestination(point(300,-800),1,1446);NS.WorldMap.Draw()
+    for _,line in ipairs(NS.WorldMap.lines) do ok(not line.shown) end
+    NS.Recommended.Fail('unreachable');Mock.Step(NS);ok(not NS.follow and not NS.Guide.frame:IsShown())
+    ok(NS.WorldMap.goalETA:GetText()=='도보 경로 없음')
+    NS.Options.SetAuto(false);Mock.Step(NS);ok(NS.follow and NS.WorldMap.lines[1].shown)
+    NS.ClearRoute();ok(#NS.errors==0)
+end)
 print(string.format('RESULT: %d tests passed; geometry fuzz cases: 1500; runtime errors: %d',passed,#NS.errors))
 
 

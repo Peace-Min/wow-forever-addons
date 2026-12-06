@@ -55,7 +55,7 @@ end
 function I.ShowSettings()
     if not I.frame then
         local f=CreateFrame("Frame","TrailCanvasSettings",UIParent,"BackdropTemplate");I.frame=f
-        f:SetSize(430,320);f:SetPoint("CENTER");f:SetFrameStrata("DIALOG");f:EnableMouse(true)
+        f:SetSize(430,360);f:SetPoint("CENTER");f:SetFrameStrata("DIALOG");f:EnableMouse(true)
         f:SetBackdrop({bgFile="Interface\\Buttons\\WHITE8X8",edgeFile="Interface\\Buttons\\WHITE8X8",edgeSize=1})
         f:SetBackdropColor(.08,.07,.05,.98);f:SetBackdropBorderColor(.75,.57,.28,1)
         local title=f:CreateFontString(nil,"OVERLAY","GameFontNormalLarge");title:SetPoint("TOPLEFT",20,-20);title:SetText("TrailCanvas 단축키 설정")
@@ -69,6 +69,8 @@ function I.ShowSettings()
         I.guideButton:SetScript("OnClick",function() NS.db.settings.guide=cycle({"auto","compact","card"},NS.db.settings.guide);NS.TomTomArrow.Release();I.Refresh() end)
         I.questieButton=CreateFrame("Button",nil,f,"UIPanelButtonTemplate");I.questieButton:SetSize(372,28);I.questieButton:SetPoint("TOPLEFT",20,-205)
         I.questieButton:SetScript("OnClick",function() NS.db.settings.questie=not NS.db.settings.questie;NS.QuestieBridge.pending=nil;I.Refresh() end)
+        I.autoRouteButton=CreateFrame("Button",nil,f,"UIPanelButtonTemplate");I.autoRouteButton:SetSize(372,28);I.autoRouteButton:SetPoint("TOPLEFT",20,-245)
+        I.autoRouteButton:SetScript("OnClick",function() NS.Options.SetAuto(NS.db.settings.autoRoute==false) end)
         local reload=CreateFrame("Button",nil,f,"UIPanelButtonTemplate");reload:SetSize(170,25);reload:SetPoint("BOTTOMLEFT",20,18);reload:SetText("업데이트 적용 / 리로드");reload:SetScript("OnClick",function() NS.Reload() end)
         local close=CreateFrame("Button",nil,f,"UIPanelButtonTemplate");close:SetSize(70,25);close:SetPoint("BOTTOMRIGHT",-20,18);close:SetText("닫기");close:SetScript("OnClick",function() f:Hide() end)
         UISpecialFrames=UISpecialFrames or {};table.insert(UISpecialFrames,"TrailCanvasSettings")
@@ -81,6 +83,8 @@ function I.Refresh()
         I.clickButton:SetText("마우스: "..clickLabels[NS.db.settings.click])
         I.guideButton:SetText("화면 안내: "..({auto="TomTom 입체 화살표 우선",compact="간단 화살표 + 거리",card="상세 카드"})[NS.db.settings.guide])
         I.questieButton:SetText("Questie 목록 → 경로 생성: "..(NS.db.settings.questie and "켬" or "끔"))
+        I.autoRouteButton:SetText("도로 우선 자동 계산: "..(NS.db.settings.autoRoute~=false and "켬" or "끔"))
     end
     if NS.WorldMap.help then NS.WorldMap.help:SetText(I.Hint()..": 도착지  ·  선 드래그: 편집  ·  점 우클릭: 삭제") end
+    if NS.Options then NS.Options.Refresh() end
 end

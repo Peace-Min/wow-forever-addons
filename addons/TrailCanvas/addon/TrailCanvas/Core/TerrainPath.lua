@@ -1,0 +1,27 @@
+-- TrailCanvas GPL-3.0-or-later adaptation of the SPF grid contract.
+-- Retain the refined walk's consecutive terrain steps, without string-pulled chords.
+local _,E=...
+local Grid=E.PathGrid
+E.StrictWalk=true
+Grid.smooth=function(st,P,ends)
+    local n=#P.x
+    local links={0};local keep={1}
+    local ks,ns,costs,wet={}, {}, {}, {}
+    for i=2,n do
+        Grid.tick()
+        local valid=false
+        for j=1,Grid.neighbours(st,P.k[i-1],P.n[i-1],P.x[i-1],P.y[i-1],P.x[i]-P.x[i-1],P.y[i]-P.y[i-1],true,ks,ns,costs,nil,wet) do
+            if ks[j]==P.k[i] and ns[j]==P.n[i] and (costs[j]==0 or wet[j]) then valid=true end
+        end
+        if not valid then return nil end -- never draw an unchecked fall/teleport/cluster jump
+        links[i]=0
+    end
+    -- Only merge collinear, equal-slope consecutive edges. This is the exact same line,
+    -- not a shortcut across cells that the search did not traverse.
+    for i=2,n-1 do
+        if P.x[i]-P.x[i-1]~=P.x[i+1]-P.x[i] or P.y[i]-P.y[i-1]~=P.y[i+1]-P.y[i]
+            or P.z[i]-P.z[i-1]~=P.z[i+1]-P.z[i] then keep[#keep+1]=i end
+    end
+    if n>1 then keep[#keep+1]=n end
+    return keep,true,true,links
+end

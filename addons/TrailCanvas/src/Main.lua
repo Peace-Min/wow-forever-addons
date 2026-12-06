@@ -1,7 +1,7 @@
 local addonName,NS=...
 _G.TrailCanvas=NS
 local C,G=NS.Coordinates,NS.Geometry
-NS.version="0.1.0-beta.14"
+NS.version="0.1.0-beta.15"
 NS.model=NS.RouteModel.New();NS.segment=1;NS.guiding=false
 local frame=CreateFrame("Frame")
 local elapsed=0
@@ -24,6 +24,7 @@ function NS.Persist()
     NS.db.route=G.Copy(NS.model.route);NS.db.guiding=NS.guiding;NS.db.segment=NS.segment;NS.db.version=NS.version
 end
 function NS.RouteChanged(reason,keepGuidance)
+    if NS.model.route and NS.model.route.manual then NS.model.route.routeStatus=nil end
     if not NS.model.route then NS.guiding=false;NS.Navigation.Release();NS.follow=nil
     else
         local p,instance=C.Player()
@@ -46,7 +47,9 @@ function NS.SetDestination(point,instance,mapID)
     NS.Navigation.Release();NS.segment=1;NS.guiding=true;NS.follow=nil;NS.Navigation.Acquire();NS.Persist()
     NS.lastAction="현재 위치에서 도착지까지 직선 생성";NS.Recommended.Queue();return true
 end
-function NS.Undo() NS.Recommended.Cancel();if NS.model:Undo() then NS.RouteChanged("되돌리기") end end
+function NS.Undo() NS.Recommended.Cancel();if NS.model:Undo() then
+    if NS.model.route and NS.model.route.routeStatus then NS.model.route.routeStatus=nil;NS.model.route.manual=true end
+    NS.RouteChanged("되돌리기") end end
 function NS.Redo() NS.Recommended.Cancel();if NS.model:Redo() then NS.RouteChanged("다시 실행") end end
 function NS.ClearRoute()
     NS.Recommended.Cancel()
@@ -85,7 +88,7 @@ function NS.Diagnostics()
         guiding=NS.guiding,native=NS.Navigation.State(),errors=G.Copy(NS.errors or {}),
         guide={mode=NS.db.settings.guide,tomtomAvailable=NS.TomTomArrow.Available(),tomtomOwned=NS.TomTomArrow.owned,reason=NS.TomTomArrow.reason},
         openMap={present=OpenMapAPI~=nil,stitched=C.IsStitched(),viewKind=C.viewKind,projectionMissing=NS.WorldMap.projectionMissing},questie=NS.QuestieBridge.State(),
-        recommended={pending=NS.Recommended.pending,queued=NS.Recommended.queued~=nil,automatic=NS.db.settings.autoRoute~=false,reason=NS.Recommended.reason,backend="embedded",engineVersion="SPF-1.50.4",available=NS.EmbeddedRouting.Available()},
+        recommended={pending=NS.Recommended.pending,queued=NS.Recommended.queued~=nil,automatic=NS.db.settings.autoRoute~=false,reason=NS.Recommended.reason,lastError=NS.Recommended.lastError,backend="embedded",engineVersion="SPF-"..NS.EmbeddedRouting.version,available=NS.EmbeddedRouting.Available()},
         follow=G.Copy(NS.follow),lastAction=NS.lastAction}
     NS.db.diagnostics=d;return d
 end
@@ -105,6 +108,8 @@ function NS.Init()
     NS.segment=G.Finite(db.segment) and math.max(1,math.floor(db.segment)) or 1
     NS.Input.Init();NS.ready=true;NS.WorldMap.Attach();NS.Input.Refresh();NS.Guide.Init();NS.Minimap.Init()
     NS.QuestieBridge.Register()
+    NS.Options.Register()
+    NS.EmbeddedRouting.Initialize()
     NS.Print(NS.version.." 적용됨 · 설정 /tc settings · 업데이트 적용 /reload")
 end
 function NS.Reload()
@@ -121,12 +126,13 @@ function NS.Update(delta)
     guarded("기본 도로 경로",NS.Recommended.Update)
     guarded("지도",NS.WorldMap.Update,now)
     elapsed=elapsed+delta;if elapsed<0.1 then return end;elapsed=0
+    if not NS.Options.registered then guarded("애드온 설정 등록",NS.Options.Register) end
     if NS.Navigation.pendingRelease and not C.Try(InCombatLockdown) then NS.Navigation.Release() end
     local player,instance=C.Player()
     local route=NS.model.route
     local previousFollow=NS.follow
     NS.follow=nil
-    if route and NS.guiding and player and instance==route.instance and not NS.model.transaction then
+    if route and not route.routeStatus and NS.guiding and player and instance==route.instance and not NS.model.transaction then
         local follow=G.Follow(route.points,player,NS.segment,10,22,35,previousFollow)
         NS.follow=follow;NS.segment=follow.segment
         if follow.arrived then
@@ -161,9 +167,7 @@ SlashCmdList.TRAILCANVAS=function(msg)
     elseif cmd=="recommend" then NS.Recommended.Request()
     elseif cmd=="routing" then
         if arg~="auto" and arg~="manual" then NS.Print("/tc routing auto 또는 /tc routing manual");return end
-        NS.db.settings.autoRoute=arg=="auto"
-        if arg=="manual" then NS.Recommended.Cancel() end
-        NS.Persist();NS.Print(arg=="auto" and "새 목적지: 도로 우선 자동 계산" or "새 목적지: 수동 직선")
+        NS.Options.SetAuto(arg=="auto");NS.Print(arg=="auto" and "새 목적지: 도로 우선 자동 계산" or "새 목적지: 수동 직선")
     elseif cmd=="menu" then NS.ArrowControls.ShowMenu()
     elseif cmd=="settings" or cmd=="keys" then NS.Input.ShowSettings()
     elseif cmd=="clear" then NS.ClearRoute()

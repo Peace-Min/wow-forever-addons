@@ -10,4 +10,4 @@ bind('NativeInflate',s=>{decodes++;const out=zlib.inflateSync(Buffer.from(lauxli
 bind('NativeClock',s=>{lua.lua_pushnumber(s,performance.now());return 1;});
 run(fs.readFileSync('tests/routing.lua','utf8'),'@tests/routing.lua');
 if(decodes===0)throw Error('Real terrain was never decompressed');
-console.log(JSON.stringify({realTerrainDecodes:decodes,engine:'SPF 1.50.4',host:'Fengari + Node zlib; no game client'}));
+console.log(JSON.stringify({realTerrainDecodes:decodes,engine:'SPF 1.53.2',host:'Fengari + Node zlib; no game client'}));

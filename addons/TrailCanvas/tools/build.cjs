@@ -1,14 +1,25 @@
 // Keep this on-disk entry point stable so cached older TOCs can load new code on /reload.
 const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..');
-const modules=['Core/Geometry','Core/Route','Core/Coordinates','Core/Navigation','Core/ETA','UI/Input','UI/WorldMap','UI/Minimap','UI/ArrowControls','UI/TomTomArrow','UI/Guide','Core/QuestieBridge','Core/Recommended'];
+const modules=['Core/Geometry','Core/Route','Core/Coordinates','Core/Navigation','Core/ETA','UI/Input','UI/Options','UI/WorldMap','UI/Minimap','UI/ArrowControls','UI/TomTomArrow','UI/Guide','Core/QuestieBridge','Core/Recommended'];
 const vendor=path.join(root,'addon/TrailCanvas/Vendor/SPFWalking');
 const manifest=JSON.parse(fs.readFileSync(path.join(vendor,'MANIFEST.json'),'utf8'));
 const crypto=require('node:crypto');
 for(const f of manifest.files){if(crypto.createHash('sha256').update(fs.readFileSync(path.join(vendor,f.path))).digest('hex')!==f.sha256)throw Error('Changed upstream pin: '+f.path);}
-const engine=['-- SPF 1.50.4 walking subset; GPL-3.0-or-later. See Vendor/SPFWalking/LICENSE and MANIFEST.json.',
-'local _, host=...\nlocal engine={NavData={}}\nhost.EmbeddedRouting=engine\nengine.core={RecordError=function(where,err) if host.Error then host.Error(where,err) end end}\nlocal ShortestPathForeverPathData=engine.NavData'];
-for(const name of [...manifest.nav,...manifest.modules]){engine.push(`do\nlocal function upstream(...)\n${fs.readFileSync(path.join(vendor,name),'utf8')}\nend\nupstream("TrailCanvas.SP walking",engine)\nend`);}
+const engine=[`-- SPF ${manifest.version} walking subset; GPL-3.0-or-later. See Vendor/SPFWalking/LICENSE and MANIFEST.json.`,
+`local _, host=...\nlocal engine={NavData={},initCallbacks={},version="${manifest.version}"}\nhost.EmbeddedRouting=engine\nengine.Init=function(fn) engine.initCallbacks[#engine.initCallbacks+1]=fn end\nengine.core={RecordError=function(where,err) if host.Error then host.Error(where,err) end end}\nlocal ShortestPathForeverPathData=engine.NavData`];
+for(const name of [...manifest.nav,...manifest.modules]){
+ let source=fs.readFileSync(path.join(vendor,name),'utf8');
+ if(name==='Routing/Path.lua'){
+  engine.push(`do\nlocal function adapter(...)\n${fs.readFileSync(path.join(root,'addon/TrailCanvas/Core/TerrainPath.lua'),'utf8')}\nend\nadapter("TrailCanvas",engine)\nend`);
+  const before='local keep, startDetour, goalDetour, links = smooth(st, P, {';
+  const after='-- The pull chose whether each end';
+  if(source.split(before).length!==2||source.split(after).length!==2)throw Error('Review changed strict-walk adaptation anchors');
+  source=source.replace(before,'if ns.StrictWalk and (not startOK or (not goalOK and not snappedGoal)) then return nil, "offmesh" end\n\t'+before)
+   .replace(after,'if not keep then return nil, "unreachable" end\n\t'+after);
+ }
+ engine.push(`do\nlocal function upstream(...)\n${source}\nend\nupstream("TrailCanvas.SP walking",engine)\nend`);
+}
 const blocks=modules.map(name=>({name,source:fs.readFileSync(path.join(root,'addon/TrailCanvas',name+'.lua'),'utf8')}));
 blocks.splice(blocks.length-1,0,{name:'Private SPF walking engine (unmodified pinned sources)',source:engine.join('\n')},{name:'Core/EmbeddedRouting',source:fs.readFileSync(path.join(root,'addon/TrailCanvas/Core/EmbeddedRouting.lua'),'utf8')});
 blocks.push({name:'Core/Main (source: src/Main.lua)',source:fs.readFileSync(path.join(root,'src/Main.lua'),'utf8')});

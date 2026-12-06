@@ -1,6 +1,6 @@
 {
   "upstream": "https://github.com/cjber/shortest-path-forever",
-  "version": "1.50.4",
+  "version": "1.53.2",
   "license": "GPL-3.0-or-later",
   "nav": [
     "Nav/Nav0.lua",
@@ -70,13 +70,16 @@
   "modules": [
     "Data/RoadCells.lua",
     "Data/RoadEdges.lua",
+    "Data/IdleSpawns.lua",
+    "Data/SpellTargets.lua",
     "Routing/PathCeiling.lua",
     "Routing/PathGrid.lua",
     "Routing/Path.lua",
     "Routing/PathJobs.lua",
+    "Routing/Band.lua",
     "Routing/Floor.lua"
   ],
-  "adaptation": "Byte-identical sources; build wraps them in a private namespace and lexical private Nav table. No upstream UI, journey, transport or globals loaded.",
+  "adaptation": "Original files byte-identical. Build binds a private namespace/Nav and adapts Path.lua at checked anchors for strict terrain endpoints and refined-grid tracing; see Core/TerrainPath.lua. No upstream UI, journey, transport or globals loaded.",
   "files": [
     {
       "path": "LICENSE",
@@ -85,8 +88,8 @@
     },
     {
       "path": "THIRD_PARTY.md",
-      "bytes": 30462,
-      "sha256": "f7878e5c4a1df55b34ee31aea4c9437e4f6e05610deb8637aca20eb9563e7773"
+      "bytes": 32389,
+      "sha256": "1ced71808190f039fcddb8074d4686506e0473db03ebca2e0f8872b56cad7bab"
     },
     {
       "path": "Nav/Nav.xml",
@@ -96,7 +99,7 @@
     {
       "path": "Nav/Nav0.lua",
       "bytes": 4470,
-      "sha256": "99d468285e04655aa8891a9d46caf85953a2e68e1740ecc9f1e39ba647e7e0a3"
+      "sha256": "607c1b2edaaa5bd4d6938d98f9455a5958ece37d3e5ee8ea50a976b3d3ba5dba"
     },
     {
       "path": "Nav/Nav0_1.lua",
@@ -231,7 +234,7 @@
     {
       "path": "Nav/Nav1.lua",
       "bytes": 4460,
-      "sha256": "0c50a5eff1a0f7e527599e3cfbfc77b2bf0804024671eeb9c10631a2357905c9"
+      "sha256": "6a8b287b7067499e325c15f482e29510edd25468f4978b53fff5c7de1db33c79"
     },
     {
       "path": "Nav/Nav1_1.lua",
@@ -401,7 +404,7 @@
     {
       "path": "Nav/Nav2991.lua",
       "bytes": 4460,
-      "sha256": "fdd6f4c0c86d3d8b11ed2ba1ab1c025644a8dd76952e62b48348855d0fd5c6d9"
+      "sha256": "6de697da9cc300ea15c55b2f1cdeeb68d22afc9502825594aea61e6580571607"
     },
     {
       "path": "Nav/Nav2991_1.lua",
@@ -419,19 +422,29 @@
       "sha256": "ead9d4a93dc206c209f94646b673e1134856ff44663169038cdc26a3a56511b5"
     },
     {
+      "path": "Data/IdleSpawns.lua",
+      "bytes": 259219,
+      "sha256": "a381bd944eafc94254d504f3b276ac293a2ffa3b48215afe00afffa2806b15c8"
+    },
+    {
+      "path": "Data/SpellTargets.lua",
+      "bytes": 166424,
+      "sha256": "63d651449b06f13f83d30066050607123e9f2d3e45ccab9eb8ab2d74b270df6a"
+    },
+    {
       "path": "Routing/PathCeiling.lua",
       "bytes": 2161,
       "sha256": "ca8d325650c61480430817777df6a3f748d93c22b45ceb5e2d04a4852288fd10"
     },
     {
       "path": "Routing/PathGrid.lua",
-      "bytes": 103411,
-      "sha256": "c3a8be0bbccce31841b43967d0d190723e5c9c88ff33080013138ecadbb7de06"
+      "bytes": 104372,
+      "sha256": "5c64391ed5960af3361cfbcd7400b948d66ac73fe0801009bb6a8b48b021e678"
     },
     {
       "path": "Routing/Path.lua",
-      "bytes": 80759,
-      "sha256": "4886de313793f3eedeab35da59a199bd68aade0e92ffc796f1c2452b1aa9d865"
+      "bytes": 85371,
+      "sha256": "577074151cebb88be1de80e2c16cfa965e63198b66b094380cdd3b5d4249c7fd"
     },
     {
       "path": "Routing/PathJobs.lua",
@@ -439,9 +452,14 @@
       "sha256": "b0b234279cff123932e21e05797c9b2dc17a0158bee11901a588005c0f2257ca"
     },
     {
+      "path": "Routing/Band.lua",
+      "bytes": 16821,
+      "sha256": "bb11b3f41c826111a43f34c3a09853a5d149ac030cf4486ad99195cd5d880c8c"
+    },
+    {
       "path": "Routing/Floor.lua",
-      "bytes": 14860,
-      "sha256": "f082322f45dc5cee5b9de1d889613abb44643ccc2cbe022393c20a357cb69816"
+      "bytes": 31721,
+      "sha256": "fbc730c6f6e2568926dcc2e67ac9b85d0ff035586610279505d73032946c7323"
     }
   ]
 }

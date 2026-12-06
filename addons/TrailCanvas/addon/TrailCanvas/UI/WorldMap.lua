@@ -145,18 +145,22 @@ function W.Draw()
     local used=0
     for i=1,#W.projected-1 do
         local a,b=W.projected[i],W.projected[i+1]
-        if a and b then
+        if a and b and not route.routeStatus then
             used=used+1;local l=line(used);l:SetStartPoint("TOPLEFT",W.layer,a.x,-a.y);l:SetEndPoint("TOPLEFT",W.layer,b.x,-b.y);l:Show()
         end
     end
-    W.projectionMissing=used==0
+    W.projectionMissing=used==0 and not route.routeStatus
     local count=#W.projected
     local cursor=C.CursorPixels(W.layer)
     if cursor and (cursor.x<0 or cursor.y<0 or cursor.x>W.layer:GetWidth() or cursor.y>W.layer:GetHeight()) then cursor=nil end
     local edit=W.drag and NS.model.dragIndex or W.NearestNode(cursor,12)
     if edit and edit<count and W.projected[edit] then W.PointNode(edit,W.projected[edit],count) end
     if W.projected[count] then W.PointNode(count,W.projected[count],count) end
-    if W.projected[count] and NS.guiding and NS.follow and not NS.follow.arrived and W.goalETA then
+    if W.projected[count] and route.routeStatus and W.goalETA then
+        W.goalETA:ClearAllPoints();W.goalETA:SetPoint("TOP",W.nodes[count],"BOTTOM",0,-3)
+        W.goalETA:SetText(route.routeStatus=="pending" and "도로 계산 중" or "도보 경로 없음");W.goalETA:Show()
+    end
+    if W.projected[count] and not route.routeStatus and NS.guiding and NS.follow and not NS.follow.arrived and W.goalETA then
         W.goalETA:ClearAllPoints();W.goalETA:SetPoint("TOP",W.nodes[count],"BOTTOM",0,-3)
         W.goalETA:SetText(NS.ETA.Text(NS.follow));W.goalETA:Show()
     end
