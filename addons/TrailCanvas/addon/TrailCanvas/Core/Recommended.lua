@@ -26,7 +26,12 @@ function P.Fail(reason)
     if NS.model and NS.model.route and not NS.model.route.planner and not NS.model.route.manual then NS.model.route.routeStatus="failed" end
     local messages={combat="추천 계산은 전투가 끝난 뒤 사용할 수 있습니다. 기존 경로는 유지됩니다.",loading="내장 지형 자료 로딩 중입니다.",unavailable="내장 도보 엔진에 필요한 클라이언트 API를 사용할 수 없습니다.",unreachable="내장 엔진이 도보 경로를 찾지 못했습니다.",outside="같은 대륙의 도보 경로만 추천할 수 있습니다.",offmesh="출발지 또는 목적지의 도보 지형을 찾지 못했습니다.",error="내장 도보 경로 계산 오류입니다.",nodata="이 지역의 내장 지형 자료가 없습니다."}
     P.reason=messages[reason] or reason or "추천 경로를 받지 못했습니다."
-    NS.Print(P.reason);return false
+    local now=C.Try(GetTime) or 0
+    local route=NS.model and NS.model.route
+    if P.lastNotice~=P.reason or P.lastNoticeRoute~=route or not P.lastNoticeAt or now-P.lastNoticeAt>=10 then
+        NS.Print(P.reason);P.lastNotice=P.reason;P.lastNoticeRoute=route;P.lastNoticeAt=now
+    end
+    return false
 end
 function P.Convert(result,instance)
     if type(result)=="table" and result.backend=="embedded" then

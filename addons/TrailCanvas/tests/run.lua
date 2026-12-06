@@ -395,6 +395,21 @@ test('missing walk geometry or transport legs never replace the existing route',
     ok(NS.Recommended.Request());planRequests[#planRequests].callback({legs={{mode='walk'}}});ok(NS.model.revision==before)
     ok(NS.Recommended.Request());planRequests[#planRequests].callback(nil,'unreachable');ok(NS.model.revision==before)
 end)
+test('failed route does not retry each frame and duplicate notices are limited to ten seconds',function()
+    local auto,clock=NS.db.settings.autoRoute,Mock.now
+    planFixture();NS.ClearRoute();NS.db.settings.autoRoute=true
+    NS.SetDestination(point(300,-800),1,1446);NS.Recommended.Update()
+    planRequests[1].callback(nil,'unreachable')
+    for i=1,20 do NS.Recommended.Update() end
+    ok(#planRequests==1 and not NS.Recommended.queued and not NS.Recommended.pending)
+    local saved=NS.Print;local notices=0;NS.Print=function() notices=notices+1 end
+    NS.Recommended.lastNoticeAt=nil
+    NS.Recommended.Fail('unreachable');NS.Recommended.Fail('unreachable');ok(notices==1)
+    Mock.now=Mock.now+11;NS.Recommended.Fail('unreachable');ok(notices==2)
+    NS.Recommended.Fail('nodata');ok(notices==3)
+    NS.Print=saved;NS.db.settings.autoRoute=auto;Mock.now=clock
+end)
+
 test('manual edits invalidate pending recommendations without reapplying their route',function()
     ok(NS.Recommended.Request());local request=planRequests[#planRequests]
     NS.model:BeginDrag(2,point(650,-400));NS.model:MoveDrag(point(650,-400));NS.model:FinishDrag(true)

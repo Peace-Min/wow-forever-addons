@@ -1,3 +1,9 @@
+# 0.1.0-beta.17
+
+- Fix false unreachable in Moonglade: allow exact baked same-XY downward links up to five yards. Keep rejecting missing links, uphill costed links, larger falls and nonlocal jumps; preserve the refined terrain polyline and endpoint checks.
+- Limit identical failures on the same route to one chat notice per ten seconds. A different reason or new route is reported immediately. No automatic unreachable retry loop was reproduced.
+- Add real Moonglade Nav regression, bounded-descent rejection and failure notification/retry tests. Saved diagnostics were older than the screenshot; the exact screenshot request and actual client traversal remain unverified.
+
 # 0.1.0-beta.16
 
 - Remove the arrow popup menu and its action list. Right click directly recomputes a road/terrain route from the current player to the same destination; left click still deletes and dragging never triggers a click action.

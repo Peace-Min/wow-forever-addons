@@ -10,7 +10,7 @@ Vendor/SPFWalking contains byte-identical upstream Nav, RoadCells, RoadEdges, Id
 
 Changes: build wrappers bind the original sources to a private namespace and lexical Nav table. At two checked Path.lua anchors the generated runtime adds strict endpoint checks and failure handling; Core/TerrainPath.lua replaces private Grid.smooth with refined-grid tracing and consecutive-edge validation, retaining bends instead of string-pulled shortcuts. Original vendor files are not edited. TrailCanvas supplies coordinate conversion, a roads-only 1.5 off-road choice preference, NPC height-band/floor observations, persistence, cancellation and editable-route application. No upstream UI, art, journey planner, transport tables, addon registration or external service is loaded. No installed SPF addon is needed; no NPC threat avoidance is included.
 
-Core/Main.lua contains the generated runtime. The matching TrailCanvas-0.1.0-beta.16-source.zip supplies the preferred modular source, vendor import/build/package scripts, tests and wiki. Rebuild with npm ci --ignore-scripts and npm run build; normal builds do not need SPF installed or a download. tools/vendor-spf.cjs is a maintainer import step only.
+Core/Main.lua contains the generated runtime. The matching TrailCanvas-0.1.0-beta.17-source.zip supplies the preferred modular source, vendor import/build/package scripts, tests and wiki. Rebuild with npm ci --ignore-scripts and npm run build; normal builds do not need SPF installed or a download. tools/vendor-spf.cjs is a maintainer import step only.
 
 ## Other integrations
 World map art and standard interface backgrounds are referenced from the game and are not redistributed.

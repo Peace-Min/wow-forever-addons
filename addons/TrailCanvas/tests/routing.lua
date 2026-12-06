@@ -62,6 +62,36 @@ test('strict grid adapter preserves a U-shaped obstacle detour and rejects an un
     local keep=assert(host.PathGrid.smooth({},P,{}));assert(#keep==4 and keep[2]==3 and keep[3]==5)
     P.n[4]=99;assert(host.PathGrid.smooth({},P,{})==nil)
 end)
+test('verified short same-cell descent is allowed but reverse, large and absent links fail closed',function()
+    local P={x={0,0},y={0,0},z={10,6},k={0,0},n={1,2}}
+    local connected=true
+    local host={PathGrid={tick=function() end,neighbours=function(_,_,node,_,_,_,_,_,ks,ns,costs,_,wet)
+        if not connected then return 0 end
+        ks[1]=0;ns[1]=node+1;costs[1]=5;wet[1]=false;return 1
+    end}}
+    assert(loadfile('addon/TrailCanvas/Core/TerrainPath.lua'))('TrailCanvas',host)
+    assert(host.PathGrid.smooth({},P,{}))
+    P.z={6,10};assert(not host.PathGrid.smooth({},P,{}))
+    P.z={20,6};assert(not host.PathGrid.smooth({},P,{}))
+    P.z={10,6};P.x={0,1};assert(not host.PathGrid.smooth({},P,{}))
+    P.x={0,0};connected=false;assert(not host.PathGrid.smooth({},P,{}))
+end)
+
+test('Moonglade terrain route accepts the recorded four-yard directed descent',function()
+    local points,cost
+    E.Path.Find(1,{x=7885.8,y=-2307.1},{x=8031.3945,y=-2697.6709},function(p,r) points,cost=p,r end,false,E.profile,true)
+    local slices=drain()
+    assert(points and #points>2,'Moonglade failed: '..tostring(cost))
+    local found=false
+    for i=2,#points do
+        local a,b=points[i-1],points[i]
+        if a.x==b.x and a.y==b.y and a.z and b.z and a.z-b.z==4 then found=true end
+    end
+    assert(found,'expected terrain descent was lost')
+    assert(NS.Recommended.Convert({backend='embedded',instance=1,worldPoints=points},1))
+    print(string.format('MOONGLADE points=%d cost=%.1f slices=%d',#points,cost,slices))
+end)
+
 test('long inter-zone terrain route computes without the old point limit',function()
     local points,reason
     E.Path.Find(1,{x=-7175,y=-3785},{x=-450,y=-2650},function(p,r) points,reason=p,r end,false,E.profile,true)

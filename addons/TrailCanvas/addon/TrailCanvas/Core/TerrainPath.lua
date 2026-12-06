@@ -3,6 +3,12 @@
 local _,E=...
 local Grid=E.PathGrid
 E.StrictWalk=true
+-- A baked, directed same-cell descent is not a missing terrain connection.
+-- Limit this exception to five yards; longer drops and nonlocal links stay refused.
+local function shortDescent(P,i)
+    local dz=P.z[i]-P.z[i-1]
+    return P.x[i]==P.x[i-1] and P.y[i]==P.y[i-1] and dz<0 and dz>=-5
+end
 Grid.smooth=function(st,P,ends)
     local n=#P.x
     local links={0};local keep={1}
@@ -11,7 +17,7 @@ Grid.smooth=function(st,P,ends)
         Grid.tick()
         local valid=false
         for j=1,Grid.neighbours(st,P.k[i-1],P.n[i-1],P.x[i-1],P.y[i-1],P.x[i]-P.x[i-1],P.y[i]-P.y[i-1],true,ks,ns,costs,nil,wet) do
-            if ks[j]==P.k[i] and ns[j]==P.n[i] and (costs[j]==0 or wet[j]) then valid=true end
+            if ks[j]==P.k[i] and ns[j]==P.n[i] and (costs[j]==0 or wet[j] or shortDescent(P,i)) then valid=true end
         end
         if not valid then return nil end -- never draw an unchecked fall/teleport/cluster jump
         links[i]=0
