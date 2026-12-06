@@ -2,6 +2,16 @@ local _,NS=...
 local A={};NS.ArrowControls=A
 local C,G=NS.Coordinates,NS.Geometry
 local unpack=unpack or table.unpack
+function A.Click(_,mouse)
+    if A.dragged then A.dragged=false;return end
+    if mouse=="RightButton" then A.ShowMenu()
+    elseif mouse=="LeftButton" then
+        if C.Try(InCombatLockdown) then NS.Print("전투가 끝난 뒤 경로를 삭제하세요.");return end
+        if NS.model.transaction then return end
+        if A.menu then A.menu:Hide() end
+        NS.ClearRoute()
+    end
+end
 local function screenPosition(frame)
     local x,y=frame:GetCenter()
     if not G.Finite(x) or not G.Finite(y) then return nil end
@@ -71,7 +81,7 @@ function A.ShowMenu()
 end
 function A.Attach(frame)
     if A.frame~=frame then
-        A.Release();A.frame=frame;A.original={}
+        A.Release();A.frame=frame;A.original={};A.dragged=false
         if frame.GetNumPoints and frame.GetPoint then
             for i=1,frame:GetNumPoints() do A.original[#A.original+1]={frame:GetPoint(i)} end
         end
@@ -80,11 +90,12 @@ function A.Attach(frame)
     end
     if not A.overlay then
         local b=CreateFrame("Button","TrailCanvasArrowInput",frame);A.overlay=b
-        b:SetSize(140,100);b:RegisterForClicks("RightButtonUp");b:RegisterForDrag("LeftButton");b:EnableMouse(true)
-        b:SetScript("OnClick",function(_,mouse) if mouse=="RightButton" then A.ShowMenu() end end)
+        b:SetSize(140,100);b:RegisterForClicks("LeftButtonUp","RightButtonUp");b:RegisterForDrag("LeftButton");b:EnableMouse(true)
+        b:SetScript("OnMouseDown",function() A.dragged=false end)
+        b:SetScript("OnClick",A.Click)
         b:SetScript("OnDragStart",function()
             if not A.frame or NS.db.settings.arrowLocked or C.Try(InCombatLockdown) then return end
-            A.frame:SetMovable(true);A.frame:StartMoving();A.dragging=true
+            A.frame:SetMovable(true);A.frame:StartMoving();A.dragging=true;A.dragged=true
         end)
         b:SetScript("OnDragStop",A.StopDrag)
         b:SetScript("OnHide",A.StopDrag)

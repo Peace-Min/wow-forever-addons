@@ -1,7 +1,7 @@
 local addonName,NS=...
 _G.TrailCanvas=NS
 local C,G=NS.Coordinates,NS.Geometry
-NS.version="0.1.0-beta.13"
+NS.version="0.1.0-beta.14"
 NS.model=NS.RouteModel.New();NS.segment=1;NS.guiding=false
 local frame=CreateFrame("Frame")
 local elapsed=0
@@ -44,7 +44,7 @@ function NS.SetDestination(point,instance,mapID)
     local ok,reason=NS.model:SetDestination(player,point,instance,mapID)
     if not ok then NS.Print(reason);return false end
     NS.Navigation.Release();NS.segment=1;NS.guiding=true;NS.follow=nil;NS.Navigation.Acquire();NS.Persist()
-    NS.lastAction="현재 위치에서 도착지까지 직선 생성";return true
+    NS.lastAction="현재 위치에서 도착지까지 직선 생성";NS.Recommended.Queue();return true
 end
 function NS.Undo() NS.Recommended.Cancel();if NS.model:Undo() then NS.RouteChanged("되돌리기") end end
 function NS.Redo() NS.Recommended.Cancel();if NS.model:Redo() then NS.RouteChanged("다시 실행") end end
@@ -85,7 +85,7 @@ function NS.Diagnostics()
         guiding=NS.guiding,native=NS.Navigation.State(),errors=G.Copy(NS.errors or {}),
         guide={mode=NS.db.settings.guide,tomtomAvailable=NS.TomTomArrow.Available(),tomtomOwned=NS.TomTomArrow.owned,reason=NS.TomTomArrow.reason},
         openMap={present=OpenMapAPI~=nil,stitched=C.IsStitched(),viewKind=C.viewKind,projectionMissing=NS.WorldMap.projectionMissing},questie=NS.QuestieBridge.State(),
-        recommended={pending=NS.Recommended.pending,reason=NS.Recommended.reason,backend="embedded",engineVersion="SPF-1.50.4",available=NS.EmbeddedRouting.Available()},
+        recommended={pending=NS.Recommended.pending,queued=NS.Recommended.queued~=nil,automatic=NS.db.settings.autoRoute~=false,reason=NS.Recommended.reason,backend="embedded",engineVersion="SPF-1.50.4",available=NS.EmbeddedRouting.Available()},
         follow=G.Copy(NS.follow),lastAction=NS.lastAction}
     NS.db.diagnostics=d;return d
 end
@@ -97,6 +97,7 @@ function NS.Init()
     if db.settings.minimap==nil then db.settings.minimap=true end
     if db.settings.questie==nil then db.settings.questie=true end
     if db.settings.way==nil then db.settings.way=true end
+    if db.settings.autoRoute==nil then db.settings.autoRoute=true end
     if db.settings.guide~="auto" and db.settings.guide~="compact" and db.settings.guide~="card" then db.settings.guide="auto" end
     db.saved=type(db.saved)=="table" and db.saved or {}
     NS.errors={};db.errors={}
@@ -117,6 +118,7 @@ function NS.Update(delta)
     local now=GetTime()
     guarded("내장 도보 지형",NS.EmbeddedRouting.Update,now)
     guarded("퀘스티 목적지 연동",NS.QuestieBridge.Update)
+    guarded("기본 도로 경로",NS.Recommended.Update)
     guarded("지도",NS.WorldMap.Update,now)
     elapsed=elapsed+delta;if elapsed<0.1 then return end;elapsed=0
     if NS.Navigation.pendingRelease and not C.Try(InCombatLockdown) then NS.Navigation.Release() end
@@ -157,6 +159,11 @@ SlashCmdList.TRAILCANVAS=function(msg)
     local cmd,arg=(msg or ""):match("^(%S*)%s*(.-)%s*$");cmd=cmd:lower()
     if cmd=="reload" then NS.Reload()
     elseif cmd=="recommend" then NS.Recommended.Request()
+    elseif cmd=="routing" then
+        if arg~="auto" and arg~="manual" then NS.Print("/tc routing auto 또는 /tc routing manual");return end
+        NS.db.settings.autoRoute=arg=="auto"
+        if arg=="manual" then NS.Recommended.Cancel() end
+        NS.Persist();NS.Print(arg=="auto" and "새 목적지: 도로 우선 자동 계산" or "새 목적지: 수동 직선")
     elseif cmd=="menu" then NS.ArrowControls.ShowMenu()
     elseif cmd=="settings" or cmd=="keys" then NS.Input.ShowSettings()
     elseif cmd=="clear" then NS.ClearRoute()

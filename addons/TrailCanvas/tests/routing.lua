@@ -87,7 +87,8 @@ NS.Coordinates.ToMap=function() return .5,.5 end
 Mock.player={x=-7175,y=-3785,z=0};Mock.instance=1
 test('embedded recommendation runs end to end with SPF absent and remains undoable and editable',function()
     ShortestPathForever=nil;NS.Init();NS.SetDestination(target,1,1446)
-    assert(#NS.model.route.points==2 and NS.Recommended.Request())
+    assert(#NS.model.route.points==2 and NS.Recommended.queued)
+    NS.Recommended.Update();assert(NS.Recommended.pending)
     drain();assert(NS.model.route.planner=='SPF' and NS.model.route.navVersion=='SPF-1.50.4' and not NS.Recommended.pending)
     NS.Undo();assert(#NS.model.route.points==2 and NS.model.route.planner==nil)
     NS.Redo();assert(NS.model.route.planner=='SPF')

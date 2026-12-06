@@ -1,5 +1,7 @@
 # TrailCanvas
 
+2026-12-06 user override: new CLI/map destinations automatically request the embedded roads-preferred route by default. Defer until out of combat; preserve edited/repeated goals and cancel stale jobs. /tc routing manual restores opt-in behavior. Arrow left click deletes the route, right click opens the menu; dragging must not delete. This supersedes older explicit-recommendation-only instructions below.
+
 Build the approved WoW Forever addon: destination-only Ctrl-click; origin is current player position; initial route is exactly two points; edit the line itself; minimap and native in-game waypoint consume that same edited polyline. Never add automatic terrain routing or a required dependency on another navigation addon.
 
 User-authorized exception on 2026-11-29: provide an explicit Recommended action calling the optional SPF PlanRoute API and using its returned walking polyline. Do not add our own mountain/collision classifier or automatically overwrite manual edits. Keep manual straight-line creation as the default. Allow manual map input during combat when accessible coordinates exist; keep native waypoint writes deferred and respect SPF's own combat refusal.

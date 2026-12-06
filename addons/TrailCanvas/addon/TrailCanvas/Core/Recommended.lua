@@ -4,7 +4,20 @@ local P={serial=0};NS.Recommended=P
 function P.Cancel()
     P.serial=P.serial+1
     if P.cancel then pcall(P.cancel) end
-    P.cancel=nil;P.pending=nil
+    P.cancel=nil;P.pending=nil;P.queued=nil
+end
+function P.Queue()
+    if NS.db and NS.db.settings.autoRoute~=false and NS.model.route then
+        P.queued={route=NS.model.route,revision=NS.model.revision}
+        P.reason="도로 우선 경로 계산 대기"
+    end
+end
+function P.Update()
+    local queued=P.queued
+    if not queued then return end
+    if NS.model.route~=queued.route or NS.model.revision~=queued.revision or NS.model.transaction then P.queued=nil;return end
+    if C.Try(InCombatLockdown) then P.reason="전투 종료 후 도로 우선 경로 계산";return end
+    P.queued=nil;P.Request()
 end
 function P.Fail(reason)
     local messages={combat="추천 계산은 전투가 끝난 뒤 사용할 수 있습니다. 기존 경로는 유지됩니다.",loading="내장 지형 자료 로딩 중입니다.",unavailable="내장 도보 엔진에 필요한 클라이언트 API를 사용할 수 없습니다.",unreachable="내장 엔진이 도보 경로를 찾지 못했습니다.",outside="같은 대륙의 도보 경로만 추천할 수 있습니다.",offmesh="출발지 또는 목적지의 도보 지형을 찾지 못했습니다.",error="내장 도보 경로 계산 오류입니다.",nodata="이 지역의 내장 지형 자료가 없습니다."}

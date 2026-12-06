@@ -9,7 +9,7 @@ npm run check
 powershell -NoProfile -File tools/package.ps1
 ```
 
-결과: `dist/TrailCanvas-0.1.0-beta.13.zip`와 대응 `-source.zip`. 실행 ZIP에는 TOC·Lua·내장 엔진·지형·라이선스·출처를 포함하고 개발 도구·스크린샷·SavedVariables는 제외합니다. source ZIP에는 원형 모듈·빌드 도구·테스트·위키를 포함하며 npm run build로 같은 Main.lua를 생성합니다. 일반 빌드에 SPF 설치는 필요 없습니다. TomTom 원본 파서 회귀 시험은 이 PC의 설치된 TomTom을 읽습니다.
+결과: `dist/TrailCanvas-0.1.0-beta.14.zip`와 대응 `-source.zip`. 실행 ZIP에는 TOC·Lua·내장 엔진·지형·라이선스·출처를 포함하고 개발 도구·스크린샷·SavedVariables는 제외합니다. source ZIP에는 원형 모듈·빌드 도구·테스트·위키를 포함하며 npm run build로 같은 Main.lua를 생성합니다. 일반 빌드에 SPF 설치는 필요 없습니다. TomTom 원본 파서 회귀 시험은 이 PC의 설치된 TomTom을 읽습니다.
 
 ## 로컬 설치
 

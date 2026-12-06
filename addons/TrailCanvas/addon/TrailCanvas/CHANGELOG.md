@@ -1,3 +1,9 @@
+# 0.1.0-beta.14
+
+- Automatically queue embedded roads-preferred routing for new map, keyboard, Questie and TomTom /way /tomtomway destinations. Preserve manual edits and repeated goals; defer map-origin requests during combat. Keep /tc routing manual as an opt-out.
+- Make arrow left click delete the active route and right click open its menu. Preserve dragging without accidental deletion, including compact/card fallback click behavior.
+- Add auto-routing, stale-response, combat queue, click/drag and installed TomTom alias regression coverage. Real client rendering remains unverified.
+
 # 0.1.0-beta.13
 
 - Preserve full recommended-route geometry while showing only the destination and a single hovered or actively dragged edit handle. Select the nearest dense handle instead of the first match.

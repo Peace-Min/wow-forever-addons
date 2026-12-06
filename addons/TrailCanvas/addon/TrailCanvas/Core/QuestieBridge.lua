@@ -66,7 +66,7 @@ function B.Import(event)
         NS.guiding=true;NS.RouteChanged(nil);B.reason="같은 목적지 · 편집 경로 유지"
     else
         if not NS.SetDestination(point,instance,event.mapID) then return reject("목적지를 지정할 수 없음") end
-        NS.model.route.origin=origin;NS.model.route.goalLabel=event.title;B.reason=(origin=="Questie" and "퀘스티" or "/way").." 목적지로 직선 생성"
+        NS.model.route.origin=origin;NS.model.route.goalLabel=event.title;B.reason=(origin=="Questie" and "퀘스티" or "/way").." 목적지 지정"
     end
     NS.lastAction=B.reason;NS.Persist();B.accepted=B.accepted+1;B.lastTitle=event.title
     -- Only the just-consumed Questie or TomTom/way transport point is removed. This prevents
