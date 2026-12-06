@@ -17,8 +17,10 @@ function M.Draw(player,instance,target)
     local size=math.min(M.frame:GetWidth(),M.frame:GetHeight())/2-3
     if size<=0 then return end
     local scale=size/radius;local used=0
-    for i=1,#route.points-1 do
-        local a,b=G.MinimapOffset(route.points[i],player,facing),G.MinimapOffset(route.points[i+1],player,facing)
+    local follow=not NS.model.transaction and NS.follow and (NS.guiding or NS.follow.arrived) and NS.follow or nil
+    local first,projection=G.DisplayStart(route.points,follow)
+    for i=first,#route.points-1 do
+        local a,b=G.MinimapOffset(i==first and projection or route.points[i],player,facing),G.MinimapOffset(route.points[i+1],player,facing)
         a,b=G.ClipCircle(a,b,radius)
         if a then
             used=used+1;local l=M.lines[used]

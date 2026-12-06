@@ -265,7 +265,7 @@ local function eventTomTom()
     function t:AddWaypoint(map,x,y,options)
         options=options or {}
         for uid in pairs(self.store) do if uid[1]==map and uid[2]==x and uid[3]==y and uid.title==options.title then return uid end end
-        local uid={map,x,y,from=options.from or options.source,title=options.title};self.store[uid]=true
+        local uid={map,x,y,from=options.from or options.source,title=options.title,corpse=options.corpse};self.store[uid]=true
         if options.crazy then self.target=uid end
         self:Emit('WaypointAdded',uid);return uid
     end
@@ -689,7 +689,7 @@ test('native addon settings register once and automatic routing toggles persist 
     local old=Settings;local registered=0
     Settings={RegisterCanvasLayoutCategory=function(panel,name) ok(name=='TrailCanvas');return {ID=123,panel=panel} end,
         RegisterAddOnCategory=function() registered=registered+1 end}
-    NS.Options.Register();NS.Options.Register();ok(registered==1 and #NS.Options.checks==4)
+    NS.Options.Register();NS.Options.Register();ok(registered==1 and #NS.Options.checks==5)
     local check=NS.Options.checks[1].button;check:SetChecked(true);check.scripts.OnClick(check)
     NS.SetDestination(point(300,-800),1,1446);ok(NS.Recommended.queued)
     check:SetChecked(false);check.scripts.OnClick(check);ok(not NS.Recommended.queued and NS.db.settings.autoRoute==false)
@@ -728,6 +728,105 @@ test('right click replans from current position to the same goal and cancels old
     previous.callback(walkingAnswer());ok(NS.model.route.goalLabel=='동일 목적지' and NS.Recommended.pending)
     NS.ClearRoute();Mock.player=point(700,-200);NS.EmbeddedRouting.API=oldSPF;ok(not NS.ArrowControls.menu)
 end)
+
+test('world and minimap hide passed segments without modifying the route or adding progress obligations',function()
+    NS.ClearRoute();NS.db.settings.autoRoute=false;Mock.player=point(100,50)
+    assert(NS.model:Load({schema=1,instance=1,mapID=1446,manual=true,points={point(0,0),point(100,0),point(100,100),point(200,100)}}))
+    NS.guiding=true;NS.RouteChanged(nil);Mock.Step(NS);NS.WorldMap.Draw()
+    ok(NS.WorldMap.visibleStart==2 and #NS.model.route.points==4)
+    local count=0;for _,l in ipairs(NS.WorldMap.lines) do if l.shown then count=count+1 end end;ok(count==2)
+    near(NS.Minimap.lines[1].start[3],0);near(NS.Minimap.lines[1].start[4],0)
+    local hidden=NS.Coordinates.CanvasPoint(point(50,0),1,NS.WorldMap.layer)
+    local _,distance=NS.WorldMap.Nearest(hidden);ok(distance>14)
+    hidden=NS.Coordinates.CanvasPoint(point(100,0),1,NS.WorldMap.layer);ok(not NS.WorldMap.NearestNode(hidden,12))
+    Mock.player=point(50,0);Mock.Step(NS);NS.WorldMap.Draw();ok(NS.WorldMap.visibleStart==1)
+    near(NS.model.route.points[1].x,0);near(NS.model.route.points[2].x,100)
+    Mock.player=point(100,50);Mock.Step(NS)
+    ok(NS.model:BeginDrag(3,point(100,100)));NS.WorldMap.Draw();ok(NS.WorldMap.visibleStart==1)
+    NS.model:FinishDrag(false);NS.RouteChanged(nil)
+    Mock.player=point(200,100);Mock.Step(NS);NS.WorldMap.Draw()
+    for _,l in ipairs(NS.WorldMap.lines) do ok(not l.shown) end
+    for _,l in ipairs(NS.Minimap.lines) do ok(not l.shown) end
+    ok(not NS.WorldMap.projectionMissing and #NS.model.route.points==4)
+    NS.ClearRoute()
+end)
+
+test('corpse event waits for the ghost graveyard position, plans there and restores the previous route on resurrection',function()
+    planFixture();TomTom=eventTomTom();NS.QuestieBridge.Register();NS.db.settings.corpse=true;NS.db.settings.autoRoute=true
+    Mock.player=point(700,-200);Mock.dead=false;Mock.ghost=false
+    NS.SetDestination(point(300,-800),1,1446);NS.Recommended.Cancel();NS.model.route.manual=true
+    local old=G.Copy(NS.model.route);Mock.dead=true
+    local uid=TomTom:AddWaypoint(1446,.4,.4,{corpse=true,title='My Corpse'})
+    NS.QuestieBridge.Update();ok(NS.model.route.origin~='TomTom/corpse' and TomTom:IsValidWaypoint(uid))
+    Mock.ghost=true;Mock.player=point(600,-400);NS.QuestieBridge.Update();ok(TomTom:IsValidWaypoint(uid))
+    Mock.player=point(400,-200);NS.QuestieBridge.Update();NS.Recommended.Update()
+    ok(NS.model.route.origin=='TomTom/corpse' and NS.model.route.goalLabel=='내 시체' and NS.db.corpseResume)
+    near(NS.model.route.points[1].x,400);ok(#planRequests==1 and not TomTom:IsValidWaypoint(uid))
+    Mock.dead=false;Mock.ghost=false;NS.QuestieBridge.Update()
+    ok(planRequests[1].cancelled and NS.db.corpseResume==nil and NS.model.route.manual and NS.guiding)
+    near(NS.model.route.points[2].x,old.points[2].x);near(NS.model.route.points[2].y,old.points[2].y)
+    planRequests[1].callback(walkingAnswer());near(NS.model.route.points[2].x,300)
+    NS.ClearRoute()
+end)
+
+test('corpse option and alive state leave TomTom markers alone, while combat defers a valid ghost marker',function()
+    TomTom=eventTomTom();NS.QuestieBridge.Register();Mock.player=point(700,-200);Mock.dead=false;Mock.ghost=false
+    local alive=TomTom:AddWaypoint(1446,.4,.4,{corpse=true,title='alive'});NS.QuestieBridge.Update();ok(TomTom:IsValidWaypoint(alive) and not NS.model.route)
+    NS.db.settings.corpse=false;Mock.dead=true;Mock.ghost=true
+    local disabled=TomTom:AddWaypoint(1446,.5,.5,{corpse=true,title='disabled'});NS.QuestieBridge.Update();ok(TomTom:IsValidWaypoint(disabled) and not NS.model.route)
+    NS.db.settings.corpse=true;Mock.combat=true
+    local uid=TomTom:AddWaypoint(1446,.6,.6,{corpse=true,title='deferred'});NS.QuestieBridge.Update();ok(TomTom:IsValidWaypoint(uid) and NS.QuestieBridge.pending)
+    Mock.combat=false;NS.QuestieBridge.Update();ok(NS.model.route.origin=='TomTom/corpse' and not TomTom:IsValidWaypoint(uid))
+    Mock.dead=false;Mock.ghost=false;NS.QuestieBridge.Update();ok(not NS.model.route and not NS.db.corpseResume)
+end)
+
+test('resurrection preserves a manually selected new goal and persisted corpse recovery restores a paused route',function()
+    NS.db.settings.autoRoute=false;Mock.dead=true;Mock.ghost=true
+    TomTom:AddWaypoint(1446,.3,.3,{corpse=true,title='return'});NS.QuestieBridge.Update()
+    NS.SetDestination(point(250,-650),1,1446);Mock.dead=false;Mock.ghost=false;NS.QuestieBridge.Update()
+    near(NS.model.route.points[2].x,250);ok(not NS.db.corpseResume)
+    NS.guiding=false;NS.Persist();Mock.dead=true;Mock.ghost=true
+    TomTom:AddWaypoint(1446,.45,.35,{corpse=true,title='reload'});NS.QuestieBridge.Update()
+    local resume=G.Copy(NS.db.corpseResume);ok(resume and not resume.guiding)
+    -- The recovery snapshot is ordinary SavedVariables data, not only an ephemeral bridge field.
+    NS.db.corpseResume=G.Copy(resume);Mock.dead=false;Mock.ghost=false;NS.QuestieBridge.Update()
+    near(NS.model.route.points[2].x,250);ok(not NS.guiding and not NS.db.corpseResume)
+    NS.ClearRoute();NS.EmbeddedRouting.API=oldSPF;TomTom=originalTomTom;NS.QuestieBridge.Register();Mock.player=point(700,-200)
+end)
+
+test('restoring a route interrupted during calculation queues a fresh job rather than leaving it pending forever',function()
+    Mock.dead=false;Mock.ghost=false;NS.db.settings.autoRoute=true
+    NS.SetDestination(point(300,-800),1,1446);NS.model.route.origin='TomTom/corpse'
+    NS.db.corpseResume={guiding=true,route={schema=1,instance=1,mapID=1446,routeStatus='pending',points={point(700,-200),point(250,-650)}}}
+    NS.QuestieBridge.RestoreAfterCorpse();ok(NS.Recommended.queued and NS.model.route.routeStatus=='pending')
+    near(NS.model.route.points[2].x,250);NS.ClearRoute();NS.db.settings.autoRoute=false
+end)
+
+local corpseModule=addonPath and loadfile(addonPath..'/TomTom/modules/corpse.lua')
+if os.getenv('WOW_REQUIRE_INTEGRATION')=='1' then assert(corpseModule,'installed TomTom corpse.lua required') end
+if corpseModule then
+test('installed TomTom corpse module supplies its real marker and relinquishes it safely after revival',function()
+    local oldInstance,oldDeath=IsInInstance,C_DeathInfo
+    IsInInstance=function() return false end
+    C_DeathInfo={GetCorpseMapPosition=function() return CreateVector2D(.2,.3) end}
+    TomTom=eventTomTom();TomTom.L=setmetatable({},{__index=function(_,k) return k end})
+    local mod;TomTom.private={AddModule=function(m) mod=m end,AddSettingsSection=function() end}
+    corpseModule('TomTom',TomTom);mod:OnInitialize()
+    local poll=Mock.frames[#Mock.frames]
+    NS.QuestieBridge.Register();NS.db.settings.corpse=true;NS.db.settings.autoRoute=false
+    Mock.player=point(700,-200);Mock.dead=true;Mock.ghost=false
+    mod:PLAYER_DEAD();poll.scripts.OnUpdate(poll,.6)
+    local pending=NS.QuestieBridge.pending;ok(pending and pending.uid.corpse==true)
+    NS.QuestieBridge.Update();ok(not NS.model.route)
+    Mock.ghost=true;Mock.player=point(400,-200);NS.QuestieBridge.Update()
+    ok(NS.model.route.origin=='TomTom/corpse' and not TomTom:IsValidWaypoint(pending.uid))
+    near(NS.model.route.points[1].x,400);near(NS.model.route.points[2].x,700)
+    Mock.dead=false;Mock.ghost=false;mod:PLAYER_UNGHOST();NS.QuestieBridge.Update();ok(not NS.model.route)
+    IsInInstance,C_DeathInfo=oldInstance,oldDeath
+    TomTom=originalTomTom;NS.QuestieBridge.Register();Mock.player=point(700,-200)
+end)
+else print('SKIP: installed TomTom corpse module integration; set WOW_ADDONS_PATH to enable') end
+
 print(string.format('RESULT: %d tests passed; geometry fuzz cases: 1500; runtime errors: %d',passed,#NS.errors))
 
 

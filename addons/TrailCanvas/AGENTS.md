@@ -1,5 +1,7 @@
 # TrailCanvas
 
+2026-12-06 beta.18 override: world map/minimap show only remaining geometry from the nearest projection; this is reversible display clipping, never destructive point deletion or required waypoint progress. Show full route while paused/editing. Accept TomTom corpse=true markers only when dead, wait for ghost/graveyard position, and retain/restore the previous route and guidance after resurrection unless the user chose a new goal. Keep corpse integration independently configurable.
+
 2026-12-06 beta.16 override: no arrow popup menus. Left click deletes; right click directly requests a new terrain route from the current player to the same goal. Preserve drag suppression, cancellation and settings access. Old /tc menu is a compatibility alias for recalculation.
 
 2026-12-06 beta.15 override: register native addon options; pin SPF 1.53.2 / Nav 71309 with Band/floor observation. Keep original vendor hashes and document the checked build-time Path adaptation plus TerrainPath refined-grid adapter. Preserve terrain bends; no unchecked connectors or fake straight-line fallback for failed automatic routes. Accept movement along the result corridor, replan twice when away, and support up to 8192 points. See wiki/Terrain-and-Settings.md.

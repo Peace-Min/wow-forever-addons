@@ -1,6 +1,6 @@
 # QA 운영
 
-현재 beta.17 기준은 설치본 파서 포함 97개 동작 + 실제 엔진 20개 + 기하 1,500개입니다. 원본 파서가 없는 오프라인 환경은 92개 동작입니다. 도시 근사 좌표의 검증 불가 연결은 offmesh 거절 결과를 별도로 기록합니다. [달의 숲 디버깅](../addons/TrailCanvas/wiki/Moonglade-Debug.md), [지형·설정 QA](../addons/TrailCanvas/wiki/Terrain-and-Settings.md).
+현재 beta.18 기준은 설치본 파서·시체 모듈 포함 103개 동작 + 실제 엔진 20개 + 기하 1,500개입니다. 원본 모듈이 없는 오프라인 환경은 97개 동작입니다. 도시 근사 좌표의 검증 불가 연결은 offmesh 거절 결과를 별도로 기록합니다. [달의 숲 디버깅](../addons/TrailCanvas/wiki/Moonglade-Debug.md), [지형·설정 QA](../addons/TrailCanvas/wiki/Terrain-and-Settings.md).
 
 현재 자동 GitHub Actions는 토큰 권한 제한으로 미활성이며 [템플릿과 활성화 절차](../ci/README.md)를 제공합니다. 아래 기준 결과는 로컬 실행 결과입니다.
 

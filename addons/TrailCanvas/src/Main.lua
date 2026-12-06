@@ -1,7 +1,7 @@
 local addonName,NS=...
 _G.TrailCanvas=NS
 local C,G=NS.Coordinates,NS.Geometry
-NS.version="0.1.0-beta.17"
+NS.version="0.1.0-beta.18"
 NS.model=NS.RouteModel.New();NS.segment=1;NS.guiding=false
 local frame=CreateFrame("Frame")
 local elapsed=0
@@ -100,6 +100,7 @@ function NS.Init()
     if db.settings.minimap==nil then db.settings.minimap=true end
     if db.settings.questie==nil then db.settings.questie=true end
     if db.settings.way==nil then db.settings.way=true end
+    if db.settings.corpse==nil then db.settings.corpse=true end
     if db.settings.autoRoute==nil then db.settings.autoRoute=true end
     if db.settings.guide~="auto" and db.settings.guide~="compact" and db.settings.guide~="card" then db.settings.guide="auto" end
     db.saved=type(db.saved)=="table" and db.saved or {}

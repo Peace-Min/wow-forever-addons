@@ -1,3 +1,10 @@
+# 0.1.0-beta.18
+
+- Draw only the remaining route from the current nearest projection on world map and minimap. Keep original geometry/history and reversible movement; show the full path while editing or paused, hide it on arrival, and exclude hidden segments from hit tests.
+- Accept TomTom corpse markers only while dead, defer until ghost/graveyard position and safe import state, then plan using the existing route pipeline. Consume only the accepted transport marker; preserve the previous route and guiding state in SavedVariables, restore on resurrection, and retain any newly selected user goal.
+- Add an independent native setting for corpse integration. TomTom corpse waypoints must be enabled; instances/unknown terrain are not fabricated.
+- Cover clipping, backward movement, editing, arrival, event ownership, revival, cancellation, settings and the installed TomTom corpse module. Actual client rendering and ghost traversal remain unverified.
+
 # 0.1.0-beta.17
 
 - Fix false unreachable in Moonglade: allow exact baked same-XY downward links up to five yards. Keep rejecting missing links, uphill costed links, larger falls and nonlocal jumps; preserve the refined terrain polyline and endpoint checks.

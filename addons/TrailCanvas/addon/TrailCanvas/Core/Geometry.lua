@@ -55,6 +55,14 @@ function G.MinimapOffset(point, player, facing)
     local c, s = math.cos(facing or 0), math.sin(facing or 0)
     return { x = right*c+up*s, y = -right*s+up*c }
 end
+-- Display clipping only: never remove control points or turn bends into checkpoints.
+function G.DisplayStart(points,follow)
+    if not follow then return 1 end
+    if follow.arrived then return #points end
+    local i=follow.segment
+    if not G.Finite(i) or i<1 or i>=#points or not follow.projection then return 1 end
+    return i,follow.projection
+end
 -- Control points describe a polyline, never mandatory arrival checkpoints.
 -- The previous segment only breaks geometric ties at intersections.
 function G.Follow(points, player, index, arrive, lookahead, offDistance, previous)

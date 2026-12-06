@@ -22,7 +22,7 @@ function O.Register()
     local info=panel:CreateFontString(nil,"OVERLAY","GameFontHighlightSmall");info:SetPoint("TOPLEFT",20,-55)
     info:SetText("자동 도로 계산을 끄면 새 좌표는 수동 직선으로 만듭니다.\n지형 경로 계산이 실패한 직선은 정상 안내로 표시하지 않습니다.")
     O.checks={}
-    local specs={{"autoRoute","새 좌표의 도로 우선 자동 계산"},{"minimap","미니맵 경로 표시"},{"questie","Questie 목적지 연동"},{"way","/way · /tomtomway 좌표 연동"}}
+    local specs={{"autoRoute","새 좌표의 도로 우선 자동 계산"},{"minimap","미니맵 경로 표시"},{"questie","Questie 목적지 연동"},{"way","/way · /tomtomway 좌표 연동"},{"corpse","TomTom 시체 위치를 경로 안내로 연결"}}
     for i,spec in ipairs(specs) do
         local key=spec[1];local b=CreateFrame("CheckButton",nil,panel,"UICheckButtonTemplate");b:SetPoint("TOPLEFT",20,-105-(i-1)*40);b:SetSize(26,26)
         local label=b:CreateFontString(nil,"OVERLAY","GameFontHighlight");label:SetPoint("LEFT",b,"RIGHT",5,0);label:SetText(spec[2])
@@ -32,7 +32,7 @@ function O.Register()
         end)
         O.checks[#O.checks+1]={key=key,button=b}
     end
-    local more=CreateFrame("Button",nil,panel,"UIPanelButtonTemplate");more:SetSize(230,28);more:SetPoint("TOPLEFT",20,-280);more:SetText("단축키 · 화면 안내 세부 설정")
+    local more=CreateFrame("Button",nil,panel,"UIPanelButtonTemplate");more:SetSize(230,28);more:SetPoint("TOPLEFT",20,-320);more:SetText("단축키 · 화면 안내 세부 설정")
     more:SetScript("OnClick",function() NS.Input.ShowSettings() end)
     panel:SetScript("OnShow",O.Refresh)
     if modern then O.category=Settings.RegisterCanvasLayoutCategory(panel,"TrailCanvas");Settings.RegisterAddOnCategory(O.category)

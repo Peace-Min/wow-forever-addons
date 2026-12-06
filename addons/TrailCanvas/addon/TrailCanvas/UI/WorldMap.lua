@@ -74,24 +74,30 @@ function W.PointNode(index,p,count)
 end
 function W.Project()
     local route=NS.model and NS.model.route
-    W.projected={}
+    W.projected={};W.visibleStart=1;W.visiblePoint=nil
     if not route then return end
     for i,p in ipairs(route.points) do W.projected[i]=C.CanvasPoint(p,route.instance,W.layer) or false end
+    if not NS.model.transaction and NS.follow and (NS.guiding or NS.follow.arrived) then
+        local first,p=G.DisplayStart(route.points,NS.follow)
+        W.visibleStart=first
+        W.visiblePoint=p and C.CanvasPoint(p,route.instance,W.layer) or nil
+    end
 end
 function W.Nearest(cursor)
     local best,index,fraction=math.huge
-    for i=1,#W.projected-1 do
+    for i=W.visibleStart or 1,#W.projected-1 do
         local a,b=W.projected[i],W.projected[i+1]
+        if i==W.visibleStart and W.visiblePoint then a=W.visiblePoint end
         if a and b then local _,t,d=G.Project(cursor,a,b);if d<best then best,index,fraction=d,i,t end end
     end
     return index,best,fraction
 end
--- Search the full geometry, but expose only one nearby edit handle at a time.
+-- Expose only one nearby edit handle on the visible part of the stored geometry.
 -- Hiding dense planner nodes must never simplify the actual walking path.
 function W.NearestNode(cursor,radius)
     if not cursor then return nil end
     local index,best=nil,radius or 12
-    for i=2,#W.projected do
+    for i=math.max(2,(W.visibleStart or 1)+1),#W.projected do
         local p=W.projected[i]
         if p then local distance=G.Distance(cursor,p);if distance<=best then index,best=i,distance end end
     end
@@ -143,13 +149,14 @@ function W.Draw()
     if not route then W.projected={};return end
     W.Project()
     local used=0
-    for i=1,#W.projected-1 do
+    for i=W.visibleStart or 1,#W.projected-1 do
         local a,b=W.projected[i],W.projected[i+1]
+        if i==W.visibleStart and W.visiblePoint then a=W.visiblePoint end
         if a and b and not route.routeStatus then
             used=used+1;local l=line(used);l:SetStartPoint("TOPLEFT",W.layer,a.x,-a.y);l:SetEndPoint("TOPLEFT",W.layer,b.x,-b.y);l:Show()
         end
     end
-    W.projectionMissing=used==0 and not route.routeStatus
+    W.projectionMissing=used==0 and not route.routeStatus and W.visibleStart<#W.projected
     local count=#W.projected
     local cursor=C.CursorPixels(W.layer)
     if cursor and (cursor.x<0 or cursor.y<0 or cursor.x>W.layer:GetWidth() or cursor.y>W.layer:GetHeight()) then cursor=nil end

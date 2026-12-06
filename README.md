@@ -4,7 +4,7 @@
 
 | 애드온 | 역할 | 현재 버전 | 라이선스 |
 |---|---|---|---|
-| [TrailCanvas](addons/TrailCanvas/README.md) | 지도 선 직접 편집, 내장 도보 추천, OpenMap·TomTom 연결, ETA | 0.1.0-beta.17 | 결합 배포 GPL-3.0-or-later |
+| [TrailCanvas](addons/TrailCanvas/README.md) | 지도 선 직접 편집, 내장 도보 추천, OpenMap·TomTom 연결, ETA | 0.1.0-beta.18 | 결합 배포 GPL-3.0-or-later |
 | [ForeverCharacterContext](addons/ForeverCharacterContext/README.md) | 캐릭터·위치·장비·가방·퀘스트를 로컬 스냅샷으로 기록 | 0.1.1 | MIT |
 
 실제 계정·캐릭터 기록, SavedVariables, 게임 파일, 개인 설정, 스크린샷은 공개하지 않습니다. 저장소 코드로 게임 이동·전투를 자동화하지 않습니다.

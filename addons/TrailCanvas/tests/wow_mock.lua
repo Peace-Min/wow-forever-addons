@@ -58,6 +58,8 @@ Minimap=CreateFrame('Frame','Minimap',UIParent);Minimap:SetSize(140,140)
 DEFAULT_CHAT_FRAME={AddMessage=function(_,message) Mock.messages[#Mock.messages+1]=message end}
 SlashCmdList={}
 function GetTime() return Mock.now end
+function UnitIsGhost() return Mock.ghost==true end
+function UnitIsDeadOrGhost() return Mock.dead==true or Mock.ghost==true end
 function time() return 1795917600 end
 function date() return '20261129-110000' end
 function UnitPosition() return Mock.player.x,Mock.player.y,Mock.player.z,Mock.instance end
