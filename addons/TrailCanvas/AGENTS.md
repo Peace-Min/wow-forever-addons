@@ -1,5 +1,7 @@
 # TrailCanvas
 
+2026-12-06 beta.19 override: unknown-height endpoints may be rechecked on the selected refined surface ONLY in the exact same grid cell, through original clearEnd validation. Never override known z or allow unchecked connectors. Keep bounded local failure diagnostics. See wiki/City-Endpoints.md.
+
 2026-12-06 beta.18 override: world map/minimap show only remaining geometry from the nearest projection; this is reversible display clipping, never destructive point deletion or required waypoint progress. Show full route while paused/editing. Accept TomTom corpse=true markers only when dead, wait for ghost/graveyard position, and retain/restore the previous route and guidance after resurrection unless the user chose a new goal. Keep corpse integration independently configurable.
 
 2026-12-06 beta.16 override: no arrow popup menus. Left click deletes; right click directly requests a new terrain route from the current player to the same goal. Preserve drag suppression, cancellation and settings access. Old /tc menu is a compatibility alias for recalculation.

@@ -165,7 +165,7 @@ function W.Draw()
     if W.projected[count] then W.PointNode(count,W.projected[count],count) end
     if W.projected[count] and route.routeStatus and W.goalETA then
         W.goalETA:ClearAllPoints();W.goalETA:SetPoint("TOP",W.nodes[count],"BOTTOM",0,-3)
-        W.goalETA:SetText(route.routeStatus=="pending" and "도로 계산 중" or "도보 경로 없음");W.goalETA:Show()
+        W.goalETA:SetText(route.routeStatus=="pending" and "도로 계산 중" or NS.Recommended.FailureLabel(route.failureReason));W.goalETA:Show()
     end
     if W.projected[count] and not route.routeStatus and NS.guiding and NS.follow and not NS.follow.arrived and W.goalETA then
         W.goalETA:ClearAllPoints();W.goalETA:SetPoint("TOP",W.nodes[count],"BOTTOM",0,-3)

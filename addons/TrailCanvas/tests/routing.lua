@@ -31,6 +31,8 @@ local cases={
     {name='Gadgetzan to eastern road',map=1,x=-7175,y=-3785,dx=225,dy=-965},
     {name='Crossroads',map=1,x=-450,y=-2650,dx=90,dy=-30},
     {name='Stormwind',map=0,x=-8833,y=628,dx=65,dy=15},
+    {name='Stormwind trade to cathedral',map=0,x=-8833,y=628,dx=313,dy=172},
+    {name='Stormwind gate to cathedral',map=0,x=-9077.7,y=425.4,dx=557.7,dy=374.6},
     {name='Ironforge',map=0,x=-4918,y=-940,dx=45,dy=40},
 }
 local realPoints
@@ -39,7 +41,7 @@ for _,c in ipairs(cases) do
         local points,cost
         E.Path.Find(c.map,{x=c.x,y=c.y},{x=c.x+c.dx,y=c.y+c.dy},function(p,r) points,cost=p,r end,false,E.profile,false)
         local frames=drain()
-        if not points and (c.name=='Stormwind' or c.name=='Ironforge') then
+        if not points and c.name=='Ironforge' then
             assert(cost=='offmesh','unexpected city failure: '..tostring(cost))
             print('STRICT REJECTION '..c.name..' approximate endpoint has no verified connector; no invented line')
             return
@@ -51,6 +53,17 @@ for _,c in ipairs(cases) do
         realPoints=points
     end)
 end
+test('unknown endpoint height reuses only the selected surface in the exact same cell',function()
+    local st={x0=0,y0=0,cs=8}
+    local P={x={1},y={2},z={99}}
+    local input={x=9,y=18,band={low=90,high=100}}
+    local p=assert(E.EndpointOnSurface(st,P,1,input));assert(p.z==99 and input.z==nil and p.band==input.band)
+    assert(not E.EndpointOnSurface(st,P,1,{x=9,y=18,z=94}))
+    assert(not E.EndpointOnSurface(st,P,1,{x=9,y=18,z=0}))
+    assert(not E.EndpointOnSurface(st,P,1,{x=17,y=18}))
+    assert(not E.EndpointOnSurface(st,P,1,{x=9,y=26}))
+end)
+
 test('strict grid adapter preserves a U-shaped obstacle detour and rejects an unchecked jump',function()
     local P={x={0,0,0,1,2,2,2},y={0,1,2,2,2,1,0},z={0,0,0,0,0,0,0},k={0,0,0,0,0,0,0},n={0,1,2,3,4,5,6}}
     local host={PathGrid={tick=function() end,neighbours=function(_,_,node,gx,gy,dx,dy,_,ks,ns,costs)
@@ -168,6 +181,20 @@ test('new embedded requests are refused during combat without changing the route
     Mock.combat=true;local revision=NS.model.revision
     assert(not NS.Recommended.Request() and NS.model.revision==revision)
     Mock.combat=false
+end)
+test('failed requests retain bounded local history with endpoint cause and cancellation suppresses stale failure',function()
+    local find=E.Path.Find;local pending={}
+    E.Path.Find=function(_,_,_,cb) local job={tcFailure={stage='endpoint',start=true,goal=false}};pending[#pending+1]={callback=cb,job=job};return job end
+    local history=NS.db.routingFailures;NS.db.routingFailures={}
+    for i=1,7 do
+        assert(E.API.PlanRoute('test','player',{map=1446,x=.5,y=.5},function(p,r) assert(not p and r=='offmesh') end))
+        pending[i].callback(nil,'offmesh')
+    end
+    assert(#NS.db.routingFailures==5 and NS.db.routingFailures[5].detail.stage=='endpoint')
+    assert(E.lastRequest.state=='failed' and E.lastRequest.reason=='offmesh' and E.lastRequest.goal.worldX==target.x)
+    local cancel=assert(E.API.PlanRoute('test','player',{map=1446,x=.5,y=.5},function() error('cancelled response') end))
+    cancel();pending[8].callback(nil,'unreachable');assert(#NS.db.routingFailures==5 and E.lastRequest.state=='cancelled')
+    E.Path.Find=find;NS.db.routingFailures=history
 end)
 NS.Coordinates.FromMap,NS.Coordinates.ToMap=originalFrom,originalTo
 assert(#NS.errors==0,'runtime errors recorded')

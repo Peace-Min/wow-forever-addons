@@ -1,7 +1,7 @@
 local addonName,NS=...
 _G.TrailCanvas=NS
 local C,G=NS.Coordinates,NS.Geometry
-NS.version="0.1.0-beta.18"
+NS.version="0.1.0-beta.19"
 NS.model=NS.RouteModel.New();NS.segment=1;NS.guiding=false
 local frame=CreateFrame("Frame")
 local elapsed=0
@@ -89,6 +89,7 @@ function NS.Diagnostics()
         guide={mode=NS.db.settings.guide,tomtomAvailable=NS.TomTomArrow.Available(),tomtomOwned=NS.TomTomArrow.owned,reason=NS.TomTomArrow.reason},
         openMap={present=OpenMapAPI~=nil,stitched=C.IsStitched(),viewKind=C.viewKind,projectionMissing=NS.WorldMap.projectionMissing},questie=NS.QuestieBridge.State(),
         recommended={pending=NS.Recommended.pending,queued=NS.Recommended.queued~=nil,automatic=NS.db.settings.autoRoute~=false,reason=NS.Recommended.reason,lastError=NS.Recommended.lastError,backend="embedded",engineVersion="SPF-"..NS.EmbeddedRouting.version,available=NS.EmbeddedRouting.Available()},
+        routingRequest=G.Copy(NS.EmbeddedRouting.lastRequest),routingFailures=G.Copy(NS.db.routingFailures),
         follow=G.Copy(NS.follow),lastAction=NS.lastAction}
     NS.db.diagnostics=d;return d
 end

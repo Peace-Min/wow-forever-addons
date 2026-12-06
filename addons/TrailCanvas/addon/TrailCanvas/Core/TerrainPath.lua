@@ -3,6 +3,13 @@
 local _,E=...
 local Grid=E.PathGrid
 E.StrictWalk=true
+-- A map click has no height. Recheck only the already-selected surface in its
+-- exact cell; the caller must still run clearEnd's directed terrain validation.
+function E.EndpointOnSurface(st,P,i,point)
+    if point.z~=nil or not P.z[i] then return nil end
+    if math.floor((point.x-st.x0)/st.cs)~=P.x[i] or math.floor((point.y-st.y0)/st.cs)~=P.y[i] then return nil end
+    return {x=point.x,y=point.y,z=P.z[i],band=point.band}
+end
 -- A baked, directed same-cell descent is not a missing terrain connection.
 -- Limit this exception to five yards; longer drops and nonlocal links stay refused.
 local function shortDescent(P,i)
@@ -19,7 +26,9 @@ Grid.smooth=function(st,P,ends)
         for j=1,Grid.neighbours(st,P.k[i-1],P.n[i-1],P.x[i-1],P.y[i-1],P.x[i]-P.x[i-1],P.y[i]-P.y[i-1],true,ks,ns,costs,nil,wet) do
             if ks[j]==P.k[i] and ns[j]==P.n[i] and (costs[j]==0 or wet[j] or shortDescent(P,i)) then valid=true end
         end
-        if not valid then return nil end -- never draw an unchecked fall/teleport/cluster jump
+        if not valid then
+            return nil,{stage="terrain-link",index=i,dx=P.x[i]-P.x[i-1],dy=P.y[i]-P.y[i-1],dz=P.z[i]-P.z[i-1]}
+        end
         links[i]=0
     end
     -- Only merge collinear, equal-slope consecutive edges. This is the exact same line,

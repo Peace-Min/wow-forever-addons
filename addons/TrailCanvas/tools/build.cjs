@@ -14,9 +14,28 @@ for(const name of [...manifest.nav,...manifest.modules]){
   engine.push(`do\nlocal function adapter(...)\n${fs.readFileSync(path.join(root,'addon/TrailCanvas/Core/TerrainPath.lua'),'utf8')}\nend\nadapter("TrailCanvas",engine)\nend`);
   const before='local keep, startDetour, goalDetour, links = smooth(st, P, {';
   const after='-- The pull chose whether each end';
-  if(source.split(before).length!==2||source.split(after).length!==2)throw Error('Review changed strict-walk adaptation anchors');
-  source=source.replace(before,'if ns.StrictWalk and (not startOK or (not goalOK and not snappedGoal)) then return nil, "offmesh" end\n\t'+before)
-   .replace(after,'if not keep then return nil, "unreachable" end\n\t'+after);
+  const endpoint='local snappedGoal = false';
+  for(const anchor of [before,after,endpoint])if(source.split(anchor).length!==2)throw Error('Review changed strict-walk adaptation anchors');
+  const recheck=`if ns.StrictWalk then
+        if not startOK then
+            local candidate=ns.EndpointOnSurface(st,P,1,from)
+            if candidate then
+                local valid,cost=clearEnd(st,P,1,candidate,true,P.w[1]>0,limitOver(P,1,1),nil,true)
+                if valid then from=candidate;startOK=true;startTime=cost end
+            end
+        end
+        if not goalOK then
+            local candidate=ns.EndpointOnSurface(st,P,n,to)
+            if candidate then
+                local valid,cost=clearEnd(st,P,n,candidate,false,P.w[n]-(P.w[n-1] or 0)>0,limitOver(P,n,n),nil,true)
+                if valid then to=candidate;goalOK=true;goalTime=cost end
+            end
+        end
+    end
+    `;
+  source=source.replace(endpoint,recheck+endpoint)
+   .replace(before,'if ns.StrictWalk and (not startOK or (not goalOK and not snappedGoal)) then job.tcFailure={stage="endpoint",start=startOK,goal=goalOK,snappedGoal=snappedGoal};return nil, "offmesh" end\n\t'+before)
+   .replace(after,'if not keep then job.tcFailure=startDetour;return nil, "unreachable" end\n\t'+after);
  }
  engine.push(`do\nlocal function upstream(...)\n${source}\nend\nupstream("TrailCanvas.SP walking",engine)\nend`);
 }

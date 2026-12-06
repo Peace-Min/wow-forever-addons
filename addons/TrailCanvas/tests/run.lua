@@ -827,6 +827,18 @@ test('installed TomTom corpse module supplies its real marker and relinquishes i
 end)
 else print('SKIP: installed TomTom corpse module integration; set WOW_ADDONS_PATH to enable') end
 
+test('failed map goal distinguishes endpoint refusal, missing terrain and real engine exceptions',function()
+    NS.db.settings.autoRoute=true;Mock.player=point(700,-200)
+    NS.SetDestination(point(300,-800),1,1446);NS.Recommended.Cancel()
+    for _,c in ipairs({{'offmesh','끝점 지형 확인 불가'},{'nodata','지형 자료 없음'},{'error','경로 계산 오류'},{'unreachable','도보 경로 없음'}}) do
+        NS.Recommended.Fail(c[1]);NS.WorldMap.Draw()
+        ok(NS.model.route.failureReason==c[1] and NS.WorldMap.goalETA.text==c[2])
+        for _,line in ipairs(NS.WorldMap.lines) do ok(not line.shown) end
+    end
+    local d=NS.Diagnostics();ok(d.route.failureReason=='unreachable')
+    NS.ClearRoute();NS.db.settings.autoRoute=false
+end)
+
 print(string.format('RESULT: %d tests passed; geometry fuzz cases: 1500; runtime errors: %d',passed,#NS.errors))
 
 

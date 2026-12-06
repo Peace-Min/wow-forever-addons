@@ -1,3 +1,10 @@
+# 0.1.0-beta.19
+
+- Fix a false offmesh refusal at layered city endpoints. For unknown heights only, recheck the selected refined surface in the same grid cell using the original directed clearEnd check. Preserve known heights, strict connector checks and refined terrain bends.
+- Record last request coordinates and up to five local engine failures with endpoint/terrain-link/exception stage details; ignore cancelled callbacks. Diagnostics retain these after later successes.
+- Distinguish endpoint refusal, missing terrain and actual engine error on the map. Clear queued automatic work on failure so it cannot overwrite the reported reason with a second request.
+- Add Stormwind short/trade/cathedral/gate paths, exact-cell/known-height rejection and bounded failure history regressions. The screenshot's exact request was not saved; actual client traversal remains unverified. Combat policy is unchanged.
+
 # 0.1.0-beta.18
 
 - Draw only the remaining route from the current nearest projection on world map and minimap. Keep original geometry/history and reversible movement; show the full path while editing or paused, hide it on arrival, and exclude hidden segments from hit tests.
