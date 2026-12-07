@@ -1,0 +1,21 @@
+PASS checked success never initializes original engine
+PASS original result survives checked offmesh
+PASS original result survives checked unreachable
+PASS original result survives checked searchlimit
+PASS original result survives checked error
+PASS original geometry and snapped endpoints are not rewritten
+PASS strict endpoint gap invokes original instead of silently extending the path
+PASS both engines returning no path completes once with explicit no-route status
+PASS nodata returns terminal status without pointless original retry
+PASS outside returns terminal status without pointless original retry
+PASS cancelled returns terminal status without pointless original retry
+PASS cancellation before fallback prevents all late callbacks
+PASS cancellation after fallback cancels both schedulers and ignores late original result
+PASS late checked success and duplicate error cannot win after original phase began
+PASS checked coroutine exception invokes original once
+PASS original coroutine exception completes once and never invents a route
+PASS original initialization exception is a terminal result
+PASS malformed original payload is rejected without another retry
+PASS original enqueue exception terminates the request
+ORIGINAL FALLBACK RESULT: 19 tests passed
+{"host": "native Lua 5.1", "lupa": "2.6", "inflateCalls": 0}

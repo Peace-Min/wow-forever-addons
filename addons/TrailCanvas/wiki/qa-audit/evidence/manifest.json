@@ -1,0 +1,255 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-06T12:25:24.820Z",
+  "runtimeSha": "6a8fabd0ba1848a3ba3bed79f0ae81abca9dcee05f32df78f272320859966035",
+  "sourceState": "unreleased beta.20 candidate; working tree, not installed; product NO-GO",
+  "inputs": [
+    {
+      "file": "addon/TrailCanvas/Core/Main.lua",
+      "sha256": "6a8fabd0ba1848a3ba3bed79f0ae81abca9dcee05f32df78f272320859966035",
+      "currentSha": "6a8fabd0ba1848a3ba3bed79f0ae81abca9dcee05f32df78f272320859966035"
+    },
+    {
+      "file": "tests/audit-region.lua",
+      "sha256": "1fe3c2135ecf14c8d1389ca7e04c7e696a176c17e1f6cb0449c5da2379493022",
+      "currentSha": "1fe3c2135ecf14c8d1389ca7e04c7e696a176c17e1f6cb0449c5da2379493022"
+    },
+    {
+      "file": "tests/fixtures/audit-regions.json",
+      "sha256": "b6bd4bbc39cfb0353f6c001b4e3936d2b2a040835749541fb1c04a502818df4b",
+      "currentSha": "b6bd4bbc39cfb0353f6c001b4e3936d2b2a040835749541fb1c04a502818df4b"
+    },
+    {
+      "file": "tools/audit-routing.cjs",
+      "sha256": "9e4827f0d332d7947ba4dd67191ae2d2b480220294b014c054c32ee4c1c3c796",
+      "currentSha": "9e4827f0d332d7947ba4dd67191ae2d2b480220294b014c054c32ee4c1c3c796"
+    },
+    {
+      "file": "tools/audit-native.py",
+      "sha256": "a587cc732d004f6e161664f8755bef4b865319605c321468e068fbd5a9956042",
+      "currentSha": "a587cc732d004f6e161664f8755bef4b865319605c321468e068fbd5a9956042"
+    },
+    {
+      "file": "tools/audit-inventory.cjs",
+      "sha256": "81089c6041be54dbe8562ebd5309bd602eb50750f86682ea1a66da10028a0ef0",
+      "currentSha": "81089c6041be54dbe8562ebd5309bd602eb50750f86682ea1a66da10028a0ef0"
+    },
+    {
+      "file": "tools/build.cjs",
+      "sha256": "7030a89600d7c4abc9662854b4d098d0a12415f69f6d400f32735a18ff7228a4",
+      "currentSha": "7030a89600d7c4abc9662854b4d098d0a12415f69f6d400f32735a18ff7228a4"
+    },
+    {
+      "file": "addon/TrailCanvas/Core/GridFallback.lua",
+      "sha256": "dfa4bb1c2a7bc8d83527d2ff1ebd8595c75b7feaad0e93dc36ce787331679da5",
+      "currentSha": "dfa4bb1c2a7bc8d83527d2ff1ebd8595c75b7feaad0e93dc36ce787331679da5"
+    },
+    {
+      "file": "addon/TrailCanvas/Core/TerrainPath.lua",
+      "sha256": "fbc380e86298af8f4858494466412ca8366b4f7236bceb95684c14b39aa0f2ee",
+      "currentSha": "fbc380e86298af8f4858494466412ca8366b4f7236bceb95684c14b39aa0f2ee"
+    },
+    {
+      "file": "addon/TrailCanvas/Core/EmbeddedRouting.lua",
+      "sha256": "cdc2a8725c7be5b6e8196f56e09954d431f225a57df735d9deedc86eb3ad89d9",
+      "currentSha": "cdc2a8725c7be5b6e8196f56e09954d431f225a57df735d9deedc86eb3ad89d9"
+    },
+    {
+      "file": "addon/TrailCanvas/Core/Recommended.lua",
+      "sha256": "4ae3672606d5be9487d7f1607a573d52090878ee397f664b0b63f0bdfe1b7171",
+      "currentSha": "4ae3672606d5be9487d7f1607a573d52090878ee397f664b0b63f0bdfe1b7171"
+    },
+    {
+      "file": "tests/routing.lua",
+      "sha256": "dbd71834a0ad352c987faf01a9d49783c29e9c1120728546dcb92b3186f7db2c",
+      "currentSha": "dbd71834a0ad352c987faf01a9d49783c29e9c1120728546dcb92b3186f7db2c"
+    },
+    {
+      "file": "tests/run.lua",
+      "sha256": "dea9d28e1d5792129e78e0b19eb4e45a48eaa20dcbb3fece14d82a89ac388653",
+      "currentSha": "dea9d28e1d5792129e78e0b19eb4e45a48eaa20dcbb3fece14d82a89ac388653"
+    },
+    {
+      "file": "tests/audit-contracts.lua",
+      "sha256": "854662174dd5a45b6459576ca9b29b2d20e723a3f46bcff8eec87545f39168cb",
+      "currentSha": "854662174dd5a45b6459576ca9b29b2d20e723a3f46bcff8eec87545f39168cb"
+    },
+    {
+      "file": "tests/audit-clearance.lua",
+      "sha256": "cdb5b67cd247bd5b47698faac0ec9f38e54f1bd08306bb38ccecb13769fdda12",
+      "currentSha": "cdb5b67cd247bd5b47698faac0ec9f38e54f1bd08306bb38ccecb13769fdda12"
+    },
+    {
+      "file": "tests/audit-fallback.lua",
+      "sha256": "a6fe5733d15b7d93cd6cbf6ef5b0c7dcaec726fc533f051eaeb53e0b5f030098",
+      "currentSha": "a6fe5733d15b7d93cd6cbf6ef5b0c7dcaec726fc533f051eaeb53e0b5f030098"
+    },
+    {
+      "file": "tests/audit-terrain.lua",
+      "sha256": "f78b7e854d134ab24a5affcff5f1787338218733a4436529f09b6566083aa229",
+      "currentSha": "f78b7e854d134ab24a5affcff5f1787338218733a4436529f09b6566083aa229"
+    },
+    {
+      "file": "tests/audit-performance.lua",
+      "sha256": "c78a0e58714a575f50a26d0b77ccc8e27f145059ac50aa0f5569de5fdc13f165",
+      "currentSha": "c78a0e58714a575f50a26d0b77ccc8e27f145059ac50aa0f5569de5fdc13f165"
+    }
+  ],
+  "extraInputs": [
+    {
+      "file": "tools/audit-suites.cjs",
+      "sha256": "4190a6c0f2d8ee77bcb35fe35a2a678f686d1c3f22f6f99e7f808f1fd3b890ae"
+    },
+    {
+      "file": "tools/audit-report.cjs",
+      "sha256": "7a96bb141a1ca685b23043567df15abee0ec655cf4c3a9df02a5f3950092c634"
+    },
+    {
+      "file": "tools/audit-corpus.cjs",
+      "sha256": "e7fa097e8295901a82a3044c99cf712577a44797a983060de17afd3be62a3b54"
+    },
+    {
+      "file": "tools/audit-isolate.cjs",
+      "sha256": "2b7a7080a4de0224e54c10e253363e4f638a0da1fd50126f51a30bc3fece1248"
+    },
+    {
+      "file": "tests/audit-oracles.lua",
+      "sha256": "e64aac8f7e5a2cb0838064dbf7283236989f458f018112c995e70c6361cc47af"
+    },
+    {
+      "file": "addon/TrailCanvas/Vendor/SPFWalking/MANIFEST.json",
+      "sha256": "b686d623827b45950df395a6a337796a37d936a368c25a09caa77d53eb41d6e1"
+    },
+    {
+      "file": "wiki/qa-audit/Report.md",
+      "sha256": "75bed06f95eea2f1f71e24a2bd986fc36b43115c5bfb0bd22724169bff933caf"
+    },
+    {
+      "file": "wiki/qa-audit/Cases.md",
+      "sha256": "017804a7f0362116f9a1d9119f36edb371c8d59180ad0475b19d72996d21fe6e"
+    },
+    {
+      "file": "wiki/qa-audit/Plan.md",
+      "sha256": "c1a030532393aae24b594e64c5851060cf82ca8485de1f1829d0e06ddffbb29c"
+    }
+  ],
+  "artifacts": [
+    {
+      "file": "audit-clearance.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "audit-clearance.stdout.txt",
+      "sha256": "d4337450d077237c6b7c4592999eedd1b224cc67b82a5913fb72c6b6a9b7ec96"
+    },
+    {
+      "file": "audit-contracts.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "audit-contracts.stdout.txt",
+      "sha256": "3a04f83e40ab7cc4628f7f9e1479e3ba33b91ff9cc30c4f8cd2ed24e3aca7d22"
+    },
+    {
+      "file": "audit-fallback.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "audit-fallback.stdout.txt",
+      "sha256": "0f296347a5746b34c54bf9886eeddfe9f67b6b39b70ffa4571ee47613c87721c"
+    },
+    {
+      "file": "audit-performance.stderr.txt",
+      "sha256": "0f4ea39f79a0ae6f14b30d4547b603d0054572eafcd7d56c173987bc846530c8"
+    },
+    {
+      "file": "audit-performance.stdout.txt",
+      "sha256": "97b4e5f8cd7d40f687b8fdb6af53b6d7b23aeb03b3daafa0b30aa5031d379a3a"
+    },
+    {
+      "file": "audit-terrain.stderr.txt",
+      "sha256": "233fdbcbe868110fac4fef3ac9426f45ebe34d59120b650942ea020d8b1632ef"
+    },
+    {
+      "file": "audit-terrain.stdout.txt",
+      "sha256": "4be210e6d751f482f2b4e900866dcfb1ef4b22d8083c1b917fa131011d2f480b"
+    },
+    {
+      "file": "cases.json",
+      "sha256": "2d0ea1e6b3dac541d1a1eaab06092659b7ad8de4f54707099b555c994b0ec70c"
+    },
+    {
+      "file": "graph-cases.jsonl",
+      "sha256": "c210758d04647bbf5a14009169fd9e18e9ef809fecac3616c626491fdcdf9965"
+    },
+    {
+      "file": "historical-initial-results.json",
+      "sha256": "c2bcabfc7d067465dc986e1fa5f862b01b51bcbd6744788a41aad512fefa44ee"
+    },
+    {
+      "file": "historical-initial-run.json",
+      "sha256": "17b79f9c0d99cf6b8cc87fc4c756c3b82d2cb6db90208aa4ee2df2bd44e05a85"
+    },
+    {
+      "file": "historical-preclearance-results.json",
+      "sha256": "370682c0ed326e9f81f1c4021f7034d0fba6856ac94d58b2179ab16c47f4a49e"
+    },
+    {
+      "file": "historical-preclearance-run.json",
+      "sha256": "301189501e222b7e5f9f3985ab6270022b634acb0345d4497686c201936794cf"
+    },
+    {
+      "file": "isolated-regressions.json",
+      "sha256": "bc2edd0643973ac93d46702ad9efc3321b2ec52c0f3009455a9e65dce2c57895"
+    },
+    {
+      "file": "oracle-provenance.jsonl",
+      "sha256": "b726858859706eec970062a26cb44e4502e3dd572a12caf18e1c4dc906cb05bd"
+    },
+    {
+      "file": "regions-inventory.json",
+      "sha256": "e28d604c16ab1ff9ba3acee5639969fa1d33ba3457ca5e3bb73a229124a7b564"
+    },
+    {
+      "file": "regions-results.json",
+      "sha256": "a132e9e30289782ba3f2835ac68c8ef97b64f26443909cdc6de18dd870fae11b"
+    },
+    {
+      "file": "regions-run.json",
+      "sha256": "cc1258348ef04ee8f17b4934936c84a92c208e96ebba1b6c22847af136a1852d"
+    },
+    {
+      "file": "regions.csv",
+      "sha256": "5d3e6fee62b7498ee0ed656429ce65f406d235ee06fcefb9cf373f3476b1dfe4"
+    },
+    {
+      "file": "routing.stderr.txt",
+      "sha256": "c232e469039001fbbd04ea2472334f98bc27a85f2c68d6b24048b74481098f9e"
+    },
+    {
+      "file": "routing.stdout.txt",
+      "sha256": "2d6dfcf49427e168e9d86e742ff82e026e8c18c208057465dadec8a338f13dd2"
+    },
+    {
+      "file": "run.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run.stdout.txt",
+      "sha256": "0a7fa5c5c3b8795c246e622a9b73087784d67e9e6981e9b02649b62aab07e90c"
+    },
+    {
+      "file": "semantics.json",
+      "sha256": "e461bb93cc5eb238633dbb265cc2ee6bfc6017241b72ccf0199f0ff2332ea38a"
+    },
+    {
+      "file": "suites.json",
+      "sha256": "527900cccda0794e6d7a5e04c73cc2b99afdf327052035d48f49b93418bedb32"
+    },
+    {
+      "file": "verify-fengari-excerpt.txt",
+      "sha256": "d551ee596ad2736ef45385f001398131b68e84b0302c02dcc82ad08542d8dc9d"
+    }
+  ],
+  "notes": "The independent reviewer owns Review.md. This manifest cannot certify a review verdict. All region and suite runs use the same runtime bytes."
+}

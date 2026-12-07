@@ -1,0 +1,6 @@
+{
+  "normalizedTextsEqual": true,
+  "oldRuntimeSha": "6840f81432fdda446503288ca740574bb359729996121c2101784fa8db839785",
+  "change": "Owned source CRLF to LF only; original vendored bytes unchanged; evidence records excluded from Git text normalization",
+  "newRuntimeSha": "d1b5e8baa56a00a2c0c0521f5565109b964dc5308df1357fe7d4305fa0fd8ced"
+}

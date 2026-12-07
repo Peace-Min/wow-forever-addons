@@ -1,0 +1,28 @@
+PASS GRID-flat-walk
+PASS GRID-priced-dry-corner
+PASS GRID-unverified-connector
+PASS GRID-nonlocal-costed-link
+PASS GRID-same-cell-descent-5
+PASS GRID-same-cell-descent-over-5
+PASS GRID-same-cell-ascent
+PASS BAND-known-NPC-range-positive
+PASS BAND-out-of-range-does-not-invent-height
+PASS BAND-ambiguous-spawn-is-not-a-measurement
+PASS GEOMETRY-8192-point-follow-has-same-result-as-straight-route
+PASS LOCAL-PROOF-dry-positive
+PASS LOCAL-PROOF-cluster-node-zero
+PASS LOCAL-PROOF-missing-surface
+PASS LOCAL-PROOF-wet-surface
+PASS LOCAL-PROOF-known-height-outside-tolerance
+PASS LOCAL-PROOF-known-zero-preserved
+PASS LOCAL-PROOF-same-XY-disconnected-floors
+PASS LOCAL-PROOF-start-band-conflict
+PASS LOCAL-PROOF-goal-band-conflict
+PASS LOCAL-PROOF-wrong-target-node
+PASS LOCAL-PROOF-bare-not-success
+PASS LOCAL-PROOF-blocked-segment
+PASS LOCAL-PROOF-two-cell-span-refused
+PASS LOCAL-PROOF-outside-map
+PASS LOCAL-PROOF-exception-propagates-as-error-not-fallback
+CONTRACT RESULT: 26 tests passed
+{"host": "native Lua 5.1", "lupa": "2.6", "inflateCalls": 0}

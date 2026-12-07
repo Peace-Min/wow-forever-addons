@@ -1,0 +1,354 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-07T10:57:46.712Z",
+  "runtimeSha": "d1b5e8baa56a00a2c0c0521f5565109b964dc5308df1357fe7d4305fa0fd8ced",
+  "sourceState": "unreleased beta.21 candidate; checked-then-original policy; review pending",
+  "inputs": [
+    {
+      "file": "addon/TrailCanvas/Core/Main.lua",
+      "sha256": "d1b5e8baa56a00a2c0c0521f5565109b964dc5308df1357fe7d4305fa0fd8ced",
+      "currentSha": "d1b5e8baa56a00a2c0c0521f5565109b964dc5308df1357fe7d4305fa0fd8ced"
+    },
+    {
+      "file": "tests/audit-region.lua",
+      "sha256": "cb4386873c79a1a2a641d246a9ab8f817f85dedcdd4a3070aef20e6fe221e419",
+      "currentSha": "cb4386873c79a1a2a641d246a9ab8f817f85dedcdd4a3070aef20e6fe221e419"
+    },
+    {
+      "file": "tests/fixtures/audit-regions.json",
+      "sha256": "b6bd4bbc39cfb0353f6c001b4e3936d2b2a040835749541fb1c04a502818df4b",
+      "currentSha": "b6bd4bbc39cfb0353f6c001b4e3936d2b2a040835749541fb1c04a502818df4b"
+    },
+    {
+      "file": "tools/audit-routing.cjs",
+      "sha256": "bae5b45f7642d2c857d548bf6ab1af723495e57d7db6be759dfcc217bbd95678",
+      "currentSha": "bae5b45f7642d2c857d548bf6ab1af723495e57d7db6be759dfcc217bbd95678"
+    },
+    {
+      "file": "tools/audit-native.py",
+      "sha256": "6e843d76b02cf72d905824ce07b8669737a064c4d87edd9a5efc61cc048a330b",
+      "currentSha": "6e843d76b02cf72d905824ce07b8669737a064c4d87edd9a5efc61cc048a330b"
+    },
+    {
+      "file": "tools/audit-inventory.cjs",
+      "sha256": "a43c6765ebda73f3d05e3ea2ef9cc1aabad656205f4d71740a242d16d74d26e1",
+      "currentSha": "a43c6765ebda73f3d05e3ea2ef9cc1aabad656205f4d71740a242d16d74d26e1"
+    },
+    {
+      "file": "tools/build.cjs",
+      "sha256": "bbe21c876eaf77f9c2eff6515ef2be0aaffbe7311025bb095526fd6b0464f6f9",
+      "currentSha": "bbe21c876eaf77f9c2eff6515ef2be0aaffbe7311025bb095526fd6b0464f6f9"
+    },
+    {
+      "file": "addon/TrailCanvas/Core/GridFallback.lua",
+      "sha256": "a228a65a9c3f175a59e260cbd85abe4cc9fbe44362bd7058c8a1f3286652ee9b",
+      "currentSha": "a228a65a9c3f175a59e260cbd85abe4cc9fbe44362bd7058c8a1f3286652ee9b"
+    },
+    {
+      "file": "addon/TrailCanvas/Core/TerrainPath.lua",
+      "sha256": "fbc380e86298af8f4858494466412ca8366b4f7236bceb95684c14b39aa0f2ee",
+      "currentSha": "fbc380e86298af8f4858494466412ca8366b4f7236bceb95684c14b39aa0f2ee"
+    },
+    {
+      "file": "addon/TrailCanvas/Core/EmbeddedRouting.lua",
+      "sha256": "336d60be92da91a7fe729d43dd72ac276a567d1dca51121c1f1b1b5cb6e6c411",
+      "currentSha": "336d60be92da91a7fe729d43dd72ac276a567d1dca51121c1f1b1b5cb6e6c411"
+    },
+    {
+      "file": "addon/TrailCanvas/Core/Recommended.lua",
+      "sha256": "e440fb221f8d57c45f43ee8aa92fe8b655e434af7245837d70570ee40770e3aa",
+      "currentSha": "e440fb221f8d57c45f43ee8aa92fe8b655e434af7245837d70570ee40770e3aa"
+    },
+    {
+      "file": "addon/TrailCanvas/Core/OriginalFallback.lua",
+      "sha256": "dc923445cf1aeb011a05ff5fb9e6676f4e4d773c9fc8641003c28db7596849bf",
+      "currentSha": "dc923445cf1aeb011a05ff5fb9e6676f4e4d773c9fc8641003c28db7596849bf"
+    },
+    {
+      "file": "addon/TrailCanvas/Core/Route.lua",
+      "sha256": "646bab20d165beed9e99010a845fafe1068f5ef74f0ed3c8855f4dac8afd3338",
+      "currentSha": "646bab20d165beed9e99010a845fafe1068f5ef74f0ed3c8855f4dac8afd3338"
+    },
+    {
+      "file": "tests/original-fallback.lua",
+      "sha256": "91b689033e092387e57488a9d7fadd8ffcf68f9c58911d72308182c1baa66264",
+      "currentSha": "91b689033e092387e57488a9d7fadd8ffcf68f9c58911d72308182c1baa66264"
+    },
+    {
+      "file": "tests/routing.lua",
+      "sha256": "87e0870b44bca7b44f7ea4a69fa15ecde81a3be9104b330f95e6858a557688b7",
+      "currentSha": "87e0870b44bca7b44f7ea4a69fa15ecde81a3be9104b330f95e6858a557688b7"
+    },
+    {
+      "file": "tests/run.lua",
+      "sha256": "ef67b5cf0499897bb9b5a9f4820b14de8af88dfdcd7341d31f5e600927455a31",
+      "currentSha": "ef67b5cf0499897bb9b5a9f4820b14de8af88dfdcd7341d31f5e600927455a31"
+    },
+    {
+      "file": "tests/audit-contracts.lua",
+      "sha256": "7b5f2574a170a2716c147e459296ed0be13d1ba837e7cc528dc15db39204738f",
+      "currentSha": "7b5f2574a170a2716c147e459296ed0be13d1ba837e7cc528dc15db39204738f"
+    },
+    {
+      "file": "tests/audit-clearance.lua",
+      "sha256": "61df7f332bd98d6aa47618df3e52c82418e1e98da3034634928e573f89c11416",
+      "currentSha": "61df7f332bd98d6aa47618df3e52c82418e1e98da3034634928e573f89c11416"
+    },
+    {
+      "file": "tests/audit-fallback.lua",
+      "sha256": "a177c8b4aa71dd9f35c55d0542b7bf2906fa505891df5a4eb59079c1d5aa94eb",
+      "currentSha": "a177c8b4aa71dd9f35c55d0542b7bf2906fa505891df5a4eb59079c1d5aa94eb"
+    },
+    {
+      "file": "tests/audit-terrain.lua",
+      "sha256": "f80c4364ee036f7e5b471c14c707429057b7db7678cfdbc8da9576ee186c5f67",
+      "currentSha": "f80c4364ee036f7e5b471c14c707429057b7db7678cfdbc8da9576ee186c5f67"
+    },
+    {
+      "file": "tests/audit-performance.lua",
+      "sha256": "1fc455f078b474c7dcb14fd97b520cde34aeb849809071b3631702907ebd7372",
+      "currentSha": "1fc455f078b474c7dcb14fd97b520cde34aeb849809071b3631702907ebd7372"
+    }
+  ],
+  "extraInputs": [
+    {
+      "file": "tools/audit-suites.cjs",
+      "sha256": "6fdd8d722bdf1a3123f274588cf8b6265d2a5d879bf3ca764ad8a48897818594"
+    },
+    {
+      "file": "tools/audit-report.cjs",
+      "sha256": "a79924c857f42c8e3c4de13bc5c8785dfa0244dc98af1f9fe0fc2746ae514709"
+    },
+    {
+      "file": "tools/audit-corpus.cjs",
+      "sha256": "e7fa097e8295901a82a3044c99cf712577a44797a983060de17afd3be62a3b54"
+    },
+    {
+      "file": "tools/audit-isolate.cjs",
+      "sha256": "2b7a7080a4de0224e54c10e253363e4f638a0da1fd50126f51a30bc3fece1248"
+    },
+    {
+      "file": "tests/audit-oracles.lua",
+      "sha256": "e64aac8f7e5a2cb0838064dbf7283236989f458f018112c995e70c6361cc47af"
+    },
+    {
+      "file": "src/Main.lua",
+      "sha256": "728e8aab8c0307b18c60f7ca59f6ee54c18f391e91fc7fd535dac5676aa4a663"
+    },
+    {
+      "file": "addon/TrailCanvas/Core/Coordinates.lua",
+      "sha256": "3c178f934635d5cd262c2ff26f7c95182d35b4c782f39657c40e5efe39e0a41d"
+    },
+    {
+      "file": "addon/TrailCanvas/Core/EmbeddedRouting.lua",
+      "sha256": "336d60be92da91a7fe729d43dd72ac276a567d1dca51121c1f1b1b5cb6e6c411"
+    },
+    {
+      "file": "addon/TrailCanvas/Core/ETA.lua",
+      "sha256": "c94a90c5249e33b5252d40a5af27b3cdf69cb02f68301ce8690e8be018f4d1fb"
+    },
+    {
+      "file": "addon/TrailCanvas/Core/Geometry.lua",
+      "sha256": "5c497619ab63b5d6028c5422d2e8779fba05c3ed43e7f3d3c760f1552fb41cc3"
+    },
+    {
+      "file": "addon/TrailCanvas/Core/GridFallback.lua",
+      "sha256": "a228a65a9c3f175a59e260cbd85abe4cc9fbe44362bd7058c8a1f3286652ee9b"
+    },
+    {
+      "file": "addon/TrailCanvas/Core/Navigation.lua",
+      "sha256": "30d5fd785384bcd494a6341cf1cb473ecb7bad20e3fa24befb6d7d75033960d3"
+    },
+    {
+      "file": "addon/TrailCanvas/Core/OriginalFallback.lua",
+      "sha256": "dc923445cf1aeb011a05ff5fb9e6676f4e4d773c9fc8641003c28db7596849bf"
+    },
+    {
+      "file": "addon/TrailCanvas/Core/QuestieBridge.lua",
+      "sha256": "761dc1932dfb521f0b9292210de522b2fddb9b4b642f11c06f478c89d483f730"
+    },
+    {
+      "file": "addon/TrailCanvas/Core/Recommended.lua",
+      "sha256": "e440fb221f8d57c45f43ee8aa92fe8b655e434af7245837d70570ee40770e3aa"
+    },
+    {
+      "file": "addon/TrailCanvas/Core/Route.lua",
+      "sha256": "646bab20d165beed9e99010a845fafe1068f5ef74f0ed3c8855f4dac8afd3338"
+    },
+    {
+      "file": "addon/TrailCanvas/Core/TerrainPath.lua",
+      "sha256": "fbc380e86298af8f4858494466412ca8366b4f7236bceb95684c14b39aa0f2ee"
+    },
+    {
+      "file": "addon/TrailCanvas/UI/ArrowControls.lua",
+      "sha256": "4007f91db2bd29eb450a58e96b0440ace23bbbf023503e5990cd363a2bf5cbbe"
+    },
+    {
+      "file": "addon/TrailCanvas/UI/Guide.lua",
+      "sha256": "98376c71cd1cdd3d116e0590b710d81ac0fdc49183315785f4a9098d2e023786"
+    },
+    {
+      "file": "addon/TrailCanvas/UI/Input.lua",
+      "sha256": "8f94b764b36c518a5bfb3f15827162210a993d5efa70cd67f6e03d0a20d1f2b8"
+    },
+    {
+      "file": "addon/TrailCanvas/UI/Minimap.lua",
+      "sha256": "53fa200d5027f99c5406abb2d4387b0aaecf7d2d9f7bb0a2021a4c4d4f45662c"
+    },
+    {
+      "file": "addon/TrailCanvas/UI/Options.lua",
+      "sha256": "0582d660df279fb7738be2170d070b80882a99de4307e8a64dc0460a0c5955b4"
+    },
+    {
+      "file": "addon/TrailCanvas/UI/TomTomArrow.lua",
+      "sha256": "1f3e0757b4c734900646ce4b39e34b4fbf313747e4bf3bccbad1782cfee94b99"
+    },
+    {
+      "file": "addon/TrailCanvas/UI/WorldMap.lua",
+      "sha256": "8c0f07c11b2d8d84ac7941de8949a7be25c61dc82536828a2efaae26e9a084ef"
+    },
+    {
+      "file": "addon/TrailCanvas/Vendor/SPFWalking/MANIFEST.json",
+      "sha256": "b686d623827b45950df395a6a337796a37d936a368c25a09caa77d53eb41d6e1"
+    },
+    {
+      "file": "wiki/qa-fallback/Report.md",
+      "sha256": "27c8595e089c968cd847d6158309e1dcc8bfbd929b0c4019a6ad6157dc96308f"
+    },
+    {
+      "file": "wiki/qa-fallback/Cases.md",
+      "sha256": "bd88a41fcc70658e0edf0fef712e24f5f132b0f67c24deafff6c1e40c80584df"
+    },
+    {
+      "file": "wiki/qa-fallback/Plan.md",
+      "sha256": "76171f53933cb09a691a1e13c7e3bd592cf208cc09d2029a698241271b9af04c"
+    }
+  ],
+  "artifacts": [
+    {
+      "file": "audit-clearance.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "audit-clearance.stdout.txt",
+      "sha256": "d4337450d077237c6b7c4592999eedd1b224cc67b82a5913fb72c6b6a9b7ec96"
+    },
+    {
+      "file": "audit-contracts.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "audit-contracts.stdout.txt",
+      "sha256": "3a04f83e40ab7cc4628f7f9e1479e3ba33b91ff9cc30c4f8cd2ed24e3aca7d22"
+    },
+    {
+      "file": "audit-fallback.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "audit-fallback.stdout.txt",
+      "sha256": "0f296347a5746b34c54bf9886eeddfe9f67b6b39b70ffa4571ee47613c87721c"
+    },
+    {
+      "file": "audit-performance.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "audit-performance.stdout.txt",
+      "sha256": "9f312dc5f14f715dda521d9a27e5e2c4aa2d985a3097a90629d3921cc3b5884c"
+    },
+    {
+      "file": "audit-terrain.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "audit-terrain.stdout.txt",
+      "sha256": "4810b4f2a81a60cf69ee42f2597cd2e5a5e723c2aa8db42cbae5325fc30f116d"
+    },
+    {
+      "file": "cases.json",
+      "sha256": "67eac8528b469c2697d2592b5684d5f8726b48f63b8bb5fe580d75e18076d6e4"
+    },
+    {
+      "file": "graph-cases.jsonl",
+      "sha256": "c210758d04647bbf5a14009169fd9e18e9ef809fecac3616c626491fdcdf9965"
+    },
+    {
+      "file": "line-endings.json",
+      "sha256": "210de7b7bb37fd1f50f5e19bc655aed812b7ac43f401ddd520c425b7c0e11bb6"
+    },
+    {
+      "file": "npm-verify-fengari.txt",
+      "sha256": "4411b50d15ef3d436aa88df05b09b7b8f3fc88a67aa657f325e47ea93bfd32eb"
+    },
+    {
+      "file": "original-fallback.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "original-fallback.stdout.txt",
+      "sha256": "8ceb34f843707de8cf48d351fcd8c23db069c4f5a5e8bcb1bc99a30edcd2b679"
+    },
+    {
+      "file": "package.json",
+      "sha256": "fc005d5f7908074b61a0e35b70a27ab633918233efbaa4e80c216f7af9267af5"
+    },
+    {
+      "file": "regions-inventory.json",
+      "sha256": "e28d604c16ab1ff9ba3acee5639969fa1d33ba3457ca5e3bb73a229124a7b564"
+    },
+    {
+      "file": "regions-results.json",
+      "sha256": "9e0a5141d01b707c6cb47c81db991df7bd7a9333ac5332da2668985c26982428"
+    },
+    {
+      "file": "regions-run.json",
+      "sha256": "22d1e6d4410e9919a4941cc0f3bff1bee253cc61c92473d81877ed2d9d4dc87c"
+    },
+    {
+      "file": "regions.csv",
+      "sha256": "78167085c3dcde87d3609fc9a3cafc1c6ccb764b9392df1feca2d49285e6010c"
+    },
+    {
+      "file": "routing.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "routing.stdout.txt",
+      "sha256": "3601d7fb730990af7c6ed93ab4cce793300deef0e1334348037dd10d5fa04abc"
+    },
+    {
+      "file": "run.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run.stdout.txt",
+      "sha256": "eb1ab4f20de5fca834eae8cfe8303d02f0e6a432fc725aab347b5eee3c06cdd0"
+    },
+    {
+      "file": "semantics.json",
+      "sha256": "e461bb93cc5eb238633dbb265cc2ee6bfc6017241b72ccf0199f0ff2332ea38a"
+    },
+    {
+      "file": "source-commit.json",
+      "sha256": "dd3dd8a29bf0dfbfbfa534cb1dc1140bc194074a4bb6ed569cf8bb89f4b23d48"
+    },
+    {
+      "file": "static-check.txt",
+      "sha256": "b7e4c608e1fee01c311169dd14aaae1fb3f7695e586bee72e571de30591d3f7f"
+    },
+    {
+      "file": "suites.json",
+      "sha256": "c5ea3ef5dc6629c6d2f8e709393296ff9bc9a05bc3755f4eb2a7e083ba587a4e"
+    },
+    {
+      "file": "summary.json",
+      "sha256": "9133aa468188e71463a03008647d6e88879f2a7d32983cd3e9eaab5654f8649b"
+    },
+    {
+      "file": "verify-command.json",
+      "sha256": "45a0893dc7be08e7df59670577a9aba37f03a3cec5d6a8464b1e655b8a275664"
+    }
+  ],
+  "notes": "The independent reviewer owns Review.md. This manifest cannot certify a review verdict. All region and suite runs use the same runtime bytes."
+}

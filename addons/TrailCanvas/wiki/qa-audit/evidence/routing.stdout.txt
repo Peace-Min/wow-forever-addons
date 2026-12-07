@@ -1,0 +1,34 @@
+PASS private embedded data preserves external SPF globals and contains all three navigation maps
+ROUTE Gadgetzan to eastern road points=130 cost=1700.0 slices=157
+PASS real terrain route or fail-closed endpoint check: Gadgetzan to eastern road
+ROUTE Crossroads points=6 cost=111.0 slices=26
+PASS real terrain route or fail-closed endpoint check: Crossroads
+ROUTE Stormwind points=11 cost=96.3 slices=76
+PASS real terrain route or fail-closed endpoint check: Stormwind
+ROUTE Stormwind trade to cathedral points=51 cost=599.3 slices=49
+PASS real terrain route or fail-closed endpoint check: Stormwind trade to cathedral
+FAIL real terrain route or fail-closed endpoint check: Stormwind gate to cathedral: [string "<python>"]:51: Stormwind gate to cathedral failed: searchlimit
+ROUTE Ironforge points=46 cost=484.3 slices=96
+PASS real terrain route or fail-closed endpoint check: Ironforge
+PASS unknown endpoint height reuses only the selected surface in the exact same cell
+PASS strict grid adapter preserves a U-shaped obstacle detour and rejects an unchecked jump
+PASS verified short same-cell descent is allowed but reverse, large and absent links fail closed
+FAIL Moonglade terrain route accepts the recorded four-yard directed descent: [string "<python>"]:105: expected terrain descent was lost
+FAIL long inter-zone terrain route computes without the old point limit: [string "<python>"]:114: long route failed: searchlimit
+PASS real decoded route converts to editable world geometry without changing the points
+PASS unknown navigation map reports nodata rather than a fabricated straight line
+PASS cancelled real walking search never delivers an answer
+PASS search yields through combat and resumes only after the registered combat-end event
+PASS mid-search combat and cancellation resume no stale result and release the coroutine
+PASS floor sampling uses lazy terrain decoding without the client placeholder height
+PASS known single floor is observed, saved and restored with an exact positive height
+PASS roads-only preference profile uses baked road data without NPC threat or transport modules
+PASS embedded recommendation runs end to end with SPF absent and remains undoable and editable
+PASS adapter does not pass the placeholder character z to the terrain engine
+PASS adapter cancellation stops a native terrain request before its callback
+PASS missing game decompression support refuses recommendation and preserves the existing path
+PASS new embedded requests are refused during combat without changing the route
+PASS failed requests retain bounded local history with endpoint cause and cancellation suppresses stale failure
+PASS malformed goal and callback input is refused without starting work
+HOST SLICES count=1590 p95_ms=4.687 max_ms=15.455; test host only, not client frame times
+ROUTING FAILURE: 24 passed; 3 failed

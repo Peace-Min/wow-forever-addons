@@ -1,0 +1,10 @@
+BENCH	Stormwind	decoder-cold	11	179.522	68	2.825	5.568	47509.1	success
+BENCH	Stormwind	warm	11	3.201	2	3.186	3.186	48005.4	success
+BENCH	Moonglade	decoder-cold	59	133.921	46	4.229	5.143	64649.2	success
+BENCH	Moonglade	warm	59	69.194	18	6.642	6.642	50401.6	success
+BENCH	LongKalimdor	decoder-cold	0	2305.844	685	4.806	6.136	207356.2	searchlimit
+BENCH	LongKalimdor	warm	0	1829.836	482	5.291	16.016	240309.4	searchlimit
+BENCH	FallbackHillsbrad	decoder-cold	101	525.256	152	4.651	10.818	174172.2	success
+BENCH	FallbackHillsbrad	warm	101	345.780	101	4.697	5.675	210493.5	success
+RETENTION	210493.8	39604.5	0.002	20
+PERFORMANCE FAILURE: 2 of 8 route runs failed; 20 cancellations passed; host-only measurements

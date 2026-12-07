@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "startedAt": "2026-12-06T11:07:18.235Z",
+  "node": "v22.14.0",
+  "platform": "win32",
+  "seed": 20261206,
+  "workers": 2,
+  "timeoutMsPerRegion": 120000,
+  "sources": {
+    "addon/TrailCanvas/Core/Main.lua": "4fd798d979a0b40a8be1b7ad201d71a9c38ab610828d4519e1c359c45c6cdb38",
+    "tests/audit-region.lua": "7003ece574133322c7cd9ec3182fb6ba0fe3e9520ef2c29153c3831cd6292bc9",
+    "tests/fixtures/audit-regions.json": "b6bd4bbc39cfb0353f6c001b4e3936d2b2a040835749541fb1c04a502818df4b",
+    "tools/audit-routing.cjs": "6d9fcbf3a1bfb342d624e801c9f6417a35b9e8e4a40f5f7b241417860d19fe9e",
+    "tools/build.cjs": "86c78529079e916acac39ef2e3eac180d6e24193cf48d6c3328964378254b152"
+  },
+  "notes": "Fengari/Node only; no game client; inventory is zlib integrity, paths are samples, baseline SPF is a differential oracle not physical ground truth"
+}

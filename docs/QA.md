@@ -1,5 +1,9 @@
 # QA 운영
 
+**2026-12-07 최신 기준: [beta.21 원본 Fallback](../addons/TrailCanvas/wiki/qa-fallback/Report.md).** 검증/원본/no-route를 별도 분모로 집계하고 원본이 반환한 좌표·비용 동일성을 검사합니다. 이전 beta.20 FAIL을 새 결과로 덮지 않습니다. 최신 cases/manifest와 독립 판정에 연결합니다.
+
+**2026-12-06 전 지역 감사가 아래 과거 성공 요약보다 우선한다.** beta.20 작업본은 제품 회귀 FAIL / 배포 NO-GO이며 설치하지 않았다. [보고서](../addons/TrailCanvas/wiki/qa-audit/Report.md), [전체 사례](../addons/TrailCanvas/wiki/qa-audit/Cases.md), [독립 판정](../addons/TrailCanvas/wiki/qa-audit/Review.md)을 확인한다. 실패한 suite 뒤에도 나머지를 수집하는 `audit-suites.cjs`와 전50지역 driver는 실패를 비정상 종료로 유지한다.
+
 현재 beta.19 기준은 설치본 파서·시체 모듈 포함 104개 동작 + 실제 엔진 24개 + 기하 1,500개입니다. 원본 모듈이 없는 오프라인 환경은 98개 동작입니다. 스톰윈드·아이언포지 대표 좌표는 도시 끝점 재검증 후 성공했습니다. [도시 끝점 QA](../addons/TrailCanvas/wiki/City-Endpoints.md), [달의 숲 디버깅](../addons/TrailCanvas/wiki/Moonglade-Debug.md), [지형·설정 QA](../addons/TrailCanvas/wiki/Terrain-and-Settings.md).
 
 현재 자동 GitHub Actions는 토큰 권한 제한으로 미활성이며 [템플릿과 활성화 절차](../ci/README.md)를 제공합니다. 아래 기준 결과는 로컬 실행 결과입니다.

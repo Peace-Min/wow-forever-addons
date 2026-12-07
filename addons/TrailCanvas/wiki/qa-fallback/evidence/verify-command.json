@@ -1,0 +1,8 @@
+{
+  "runtimeSha": "d1b5e8baa56a00a2c0c0521f5565109b964dc5308df1357fe7d4305fa0fd8ced",
+  "command": "npm run verify",
+  "exitCode": 0,
+  "host": "Fengari + Node zlib",
+  "result": "PASS",
+  "log": "npm-verify-fengari.txt"
+}

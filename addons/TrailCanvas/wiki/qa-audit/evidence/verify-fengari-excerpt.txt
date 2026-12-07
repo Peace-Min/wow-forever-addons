@@ -1,0 +1,7 @@
+This is an excerpt from npm run verify (Fengari); exit code 1. The product gate stopped at routing; later suites were collected separately by audit-suites.cjs.
+RESULT: 101 tests passed; geometry fuzz cases: 1500; runtime errors: 0
+FAIL real terrain route or fail-closed endpoint check: Stormwind gate to cathedral: tests/routing.lua:51: Stormwind gate to cathedral failed: searchlimit
+FAIL Moonglade terrain route accepts the recorded four-yard directed descent: tests/routing.lua:105: expected terrain descent was lost
+FAIL long inter-zone terrain route computes without the old point limit: tests/routing.lua:114: long route failed: searchlimit
+HOST SLICES count=7544 p95_ms=60.318 max_ms=618.965; test host only, not client frame times
+ROUTING FAILURE: 24 passed; 3 failed

@@ -1,0 +1,11 @@
+PASS ORIGINAL-CLEARANCE-table-dry-refusal-is-not-water-bypassed
+PASS ORIGINAL-CLEARANCE-table-unblocked-positive
+PASS ORIGINAL-CLEARANCE-wet-dry-refusal-is-not-water-bypassed
+PASS ORIGINAL-CLEARANCE-wet-unblocked-positive
+PASS ORIGINAL-CLEARANCE-planes-dry-refusal-is-not-water-bypassed
+PASS ORIGINAL-CLEARANCE-planes-unblocked-positive
+PASS ORIGINAL-CLEARANCE-actual-water-surface-uses-swim-cost
+PASS ORIGINAL-CLEARANCE-centre-only-chord-preserves-centre-detour
+PASS ORIGINAL-CLEARANCE-directed-reverse-does-not-invent-a-step
+CLEARANCE RESULT: 9 tests passed
+{"host": "native Lua 5.1", "lupa": "2.6", "inflateCalls": 0}

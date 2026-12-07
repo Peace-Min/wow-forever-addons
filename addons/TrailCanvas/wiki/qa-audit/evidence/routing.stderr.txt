@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "<workspace>\addons\TrailCanvas\tools\audit-native.py", line 63, in <module>
+    vm.execute(Path(sys.argv[1]).read_bytes())
+  File "lupa/lua51.pyx", line 441, in lupa.lua51.LuaRuntime.execute
+  File "lupa/lua51.pyx", line 1872, in lupa.lua51.run_lua
+  File "lupa/lua51.pyx", line 1886, in lupa.lua51.call_lua
+  File "lupa/lua51.pyx", line 1913, in lupa.lua51.execute_lua_call
+  File "lupa/lua51.pyx", line 1794, in lupa.lua51.raise_lua_error
+lupa.lua51.LuaError: [string "<python>"]:252: routing regression failures: 3
+stack traceback:
+	[string "<python>"]:252: in main chunk
+	[C]: in function 'error'

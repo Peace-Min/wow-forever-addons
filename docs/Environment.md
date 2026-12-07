@@ -41,6 +41,10 @@ node addons/TrailCanvas/tools/check-openmap.cjs 'GAME/Interface/AddOns/OpenMap/A
 
 캐릭터 데이터는 마지막 저장 시각·오류·coverage와 함께 판단합니다. 누락은 부재의 증거가 아닙니다. `tools/character-context/data`의 선택 FDJ 캐시는 비공개 로컬 자료입니다.
 
+## 선택 native 감사 호스트
+
+전 지역 감사의 추가 호스트는 Python과 `requirements-audit.txt`에 고정된 Lupa2.6이다. `lupa.lua51`을 사용하며 `_VERSION`을 검사한다. `QA_PYTHON`으로 실행 파일, 필요 시 `PYTHONPATH`로 로컬 설치 경로를 지정한다. 실행 애드온에는 Python이나 npm 모듈이 포함되지 않는다. 재현 명령과 현재 실패 상태는 [감사 보고서](../addons/TrailCanvas/wiki/qa-audit/Report.md)에 있다. 테스트용 설치 경로·개인 데이터는 저장소에 공개하지 않는다.
+
 ## 업데이트
 
 기존 애드온 코드 교체는 /reload를 기본으로 합니다. TrailCanvas는 새 파일을 TOC가 발견하지 않아도 기존 Core/Main.lua에 실행 코드가 들어가도록 빌드합니다. 첫 폴더 발견·새 Bindings/리소스 검색 등 클라이언트 캐시의 한계는 별개입니다. 게임 자동 종료나 GUI 조작은 하지 않습니다.

@@ -1,5 +1,9 @@
 # 빌드·설치·배포
 
+2026-12-07 최신 후보는 beta.21이며 사용자 승인 원본 API fallback을 포함합니다. [새 정책 QA](qa-fallback/Report.md)와 독립 판정에 따라 검증한 뒤 설치합니다. 아래 beta.20 NO-GO는 이전 strict-only 후보를 가리킵니다.
+
+**beta.20 후보는 현재 배포·설치 NO-GO**다. [전 지역 감사 보고](qa-audit/Report.md)의 실패를 해결하고 제품 승인을 받기 전에는 아래 설치 명령을 실행하지 않는다. 증거 품질의 독립 감사 통과는 제품 배포 승인이 아니다. 설치본 beta.19는 그대로 두었다.
+
 ## 로컬 빌드
 
 ```powershell
@@ -9,7 +13,7 @@ npm run check
 powershell -NoProfile -File tools/package.ps1
 ```
 
-결과: `dist/TrailCanvas-0.1.0-beta.19.zip`와 대응 `-source.zip`. 실행 ZIP에는 TOC·Lua·내장 엔진·지형·라이선스·출처를 포함하고 개발 도구·스크린샷·SavedVariables는 제외합니다. source ZIP에는 원형 모듈·빌드 도구·테스트·위키를 포함하며 npm run build로 같은 Main.lua를 생성합니다. 일반 빌드에 SPF 설치는 필요 없습니다. TomTom 원본 파서 회귀 시험은 이 PC의 설치된 TomTom을 읽습니다.
+결과: `dist/TrailCanvas-0.1.0-beta.20.zip`와 대응 `-source.zip`. 실행 ZIP에는 TOC·Lua·내장 엔진·지형·라이선스·출처를 포함하고 개발 도구·스크린샷·SavedVariables는 제외합니다. source ZIP에는 원형 모듈·빌드 도구·테스트·위키를 포함하며 npm run build로 같은 Main.lua를 생성합니다. 일반 빌드에 SPF 설치는 필요 없습니다. TomTom 원본 파서 회귀 시험은 이 PC의 설치된 TomTom을 읽습니다.
 
 ## 로컬 설치
 

@@ -1,0 +1,422 @@
+
+> wow-forever-addons@0.1.0 verify
+> npm test && npm run check
+
+
+> wow-forever-addons@0.1.0 test
+> npm run test --workspaces --if-present
+
+
+> forever-character-context-dev@0.1.1 test
+> node tools/test.cjs
+
+FCC PASS: synthetic capture, slots, objectives, equipment, bank, encounter, missing API, failure isolation, UTF-8/JSON reader and damaged FDJ rejection. No live data read.
+
+> trailcanvas-dev@0.1.0 pretest
+> node tools/build.cjs
+
+Built stable Core/Main.lua entry: 18 modules
+
+> trailcanvas-dev@0.1.0 test
+> node tools/test.cjs
+
+PASS destination creates exactly one straight line
+PASS origin is immutable under direct drag
+PASS cancelled edit restores route without history entry
+PASS history includes destination and route metadata
+PASS malformed saved routes are rejected
+PASS history is bounded and endpoints cannot be deleted
+PASS polyline lookahead crosses bends without checkpoint arrival
+PASS off-route guidance returns to the edited line
+PASS arrival and duplicate points are safe
+PASS minimap clipping stays inside its circular boundary
+PASS north-up and rotating minimap use the same world geometry
+PASS coordinate conversion round trips and honors OpenMap stitching
+PASS new profiles enable automatic roads by default and preserve explicit manual mode
+PASS all addon modules initialize without runtime errors
+PASS OpenMap Ctrl-click sets destination from current player position
+PASS line drag updates geometry and minimap without automatic replanning
+PASS OpenMap pan and zoom affect only projection, never saved geometry
+PASS combat map destination and drawing work while native waypoint writes are deferred
+PASS another user waypoint is never overwritten by ongoing guidance
+PASS owned waypoint restores the prior marker, including after combat
+PASS saved routes and active routes are independent deep copies
+PASS fallback works without OpenMap and cross-continent targets are refused
+PASS unavailable APIs do not fabricate a valid position or marker
+PASS closing the map cancels an edit and restores guidance
+PASS unsupported waypoint maps refuse writes even after fallback
+PASS clearing the route updates toolbar and undo remains available
+PASS logout records diagnostics and restores cancelled drag
+PASS destination modifier and mouse button settings are honored and preserved
+PASS keyboard actions set the cursor destination, undo, redo and respect combat
+PASS settings buttons cycle persistent choices without changing keyboard bindings
+PASS stable entry loads every feature without a new TOC or sidecar Lua discovery
+PASS reload persists the route and refuses to interrupt combat
+PASS plain waypoint position without GetXY supports publish, ownership and restore
+PASS missing waypoint read API disables ownership instead of writing blindly
+PASS TomTom renders the route bearing and distance without a card or extra waypoints
+PASS TomTom off-route distance matches the recovery point, and pause restores its own arrow
+PASS busy TomTom is not stolen and compact fallback has no card background
+PASS foreign replacement of the TomTom callback is not released by TrailCanvas
+PASS no TomTom dependency is required, and the detailed card remains opt-in
+PASS Questie subscribes once, without changing another addon API
+PASS Questie goal becomes a two-point route after event delivery, consuming only its transport UID
+PASS reselecting the same quest preserves hand-edited bends and resumes its route
+PASS latest quest click wins, and changing goals is one undoable route replacement
+PASS TomTom saved-waypoint replay never creates a new route
+PASS foreign sources, malformed coordinates and removed pending UIDs do not change a route
+PASS combat, active line edits and cross-continent goals leave the existing route untouched
+PASS disabled bridge leaves Questie and TomTom behavior intact
+PASS consumed quest goals cannot resume as old direct targets when guidance stops
+PASS TomTom replacement unregisters old listeners and missing APIs remain optional
+PASS TomTom input overlay enables right menu and left dragging without replacing native scripts
+PASS arrow position is restored across acquisitions and respects UI scale
+PASS arrow position lock and combat prevent dragging
+PASS arrow left click deletes only the active route and undo recovers it
+PASS arrow click actions respect combat and do not create popup menus
+PASS recommendation only calls PlanRoute and preserves the route until a complete walking answer
+PASS missing walk geometry or transport legs never replace the existing route
+PASS original fallback provenance survives route application and undo-redo
+PASS original snapped path stays intact and recalculation retains the requested goal
+PASS repeated Questie and way destinations retain edited snapped routes
+PASS embedded conversion retains height, jump and depth even at identical XY
+PASS original XY order preserves distinct sub-centimeter points and depth cuts
+PASS editing original jump routes invalidates current cost and preserves undo provenance
+PASS native jump gaps stop lookahead and are never projected as walking segments
+PASS consecutive jumps and a terminal marker never create a walking chord
+PASS failed route does not retry each frame and duplicate notices are limited to ten seconds
+PASS manual edits invalidate pending recommendations without reapplying their route
+PASS new destination cancels older work and stale replies cannot replace the latest route
+PASS unavailable embedded API, unknown version, loading refusal and exceptions preserve the current route
+PASS long or discontinuous recommendations are rejected rather than shortened through terrain
+PASS combat allows direct map editing while SPF requests and native waypoint writes stay deferred
+PASS OpenMap projection failure falls back to available native coordinates without deleting the route
+PASS unavailable combat player coordinates refuse new origins and plain vectors are supported
+PASS missing a corner arrival circle does not demand returning to an old segment
+PASS rejoining a later route section catches up while staying on the current crossing never skips
+PASS ambiguous later corridors choose the earliest unfinished one
+PASS true departures keep recovery guidance and boundary jitter does not flicker
+PASS true departures recover to the closest polyline part
+PASS runtime catches up on the displayed path and stores recovery evidence in diagnostics
+PASS adding collinear edit handles does not add navigation obligations
+PASS being on any part of the line never requires returning to a prior handle
+PASS only the final destination has an arrival condition
+PASS crossing ties preserve local direction without tracking visited control points
+PASS real installed TomTom way parser accepts comma coordinates and feeds TrailCanvas
+PASS way source supports zone-qualified input through the original parser
+PASS way repeats preserve edited geometry and can be disabled independently of Questie
+PASS way replay and unrelated TomTom sources are not consumed
+PASS combat uses OpenMap own canvas rather than the hidden, stale native canvas
+PASS detached route overlay hides when the world map closes and returns when it opens
+PASS dense recommended paths show only a destination until hovering without removing route geometry
+PASS active edit handles stay visible during dragging and disappear after deleting the route
+PASS ETA uses full polyline distance and current movement speed including movement bonuses
+PASS ETA handles unknown speed, invalid distance, hour formatting and arrival
+PASS TomTom and compact fallback show live ETA below distance and clear it when paused
+PASS map destination ETA is anchored below the single goal and hides when guidance is paused
+PASS map destinations request roads once by default and manual mode remains available
+PASS TomTom command goals queue roads with title and map metadata and repeated goals preserve edits
+PASS combat defers auto calculation and edits or deletion invalidate queued and late results
+PASS left arrow click deletes, right click recalculates, and drag release never deletes
+PASS compact guidance follows the same left-delete right-recalculate contract
+PASS installed tomtomway alias accepts map ID and Korean title and automatically plans roads
+PASS native addon settings register once and automatic routing toggles persist and cancel pending work
+PASS walking far along a calculated route no longer rejects the answer at twenty yards
+PASS moving away restarts from the current location at most twice without overwriting edits
+PASS long detailed routes preserve over 512 points and uncalculated routes never masquerade as terrain paths
+PASS right click replans from current position to the same goal and cancels older work
+PASS world and minimap hide passed segments without modifying the route or adding progress obligations
+PASS corpse event waits for the ghost graveyard position, plans there and restores the previous route on resurrection
+PASS corpse option and alive state leave TomTom markers alone, while combat defers a valid ghost marker
+PASS resurrection preserves a manually selected new goal and persisted corpse recovery restores a paused route
+PASS restoring a route interrupted during calculation queues a fresh job rather than leaving it pending forever
+PASS installed TomTom corpse module supplies its real marker and relinquishes it safely after revival
+PASS failed map goal distinguishes endpoint refusal, missing terrain and real engine exceptions
+PASS corpse markers survive missing ghost position and map conversion, then import exactly once
+PASS waiting corpse import is invalidated by removal, revival, settings, a new user goal and explicit deletion
+PASS 8192 point capacity accepts complete geometry and rejects 8193 without truncation
+PASS world and minimap neither draw nor select native jump gaps
+PASS saved original route retains provenance, requested goal and native point metadata
+RESULT: 117 tests passed; geometry fuzz cases: 1500; runtime errors: 0
+PASS private embedded data preserves external SPF globals and contains all three navigation maps
+ROUTE Gadgetzan to eastern road points=130 cost=1700.0 slices=692
+PASS checked-or-original real route: Gadgetzan to eastern road
+ROUTE Crossroads points=6 cost=111.0 slices=272
+PASS checked-or-original real route: Crossroads
+ROUTE Stormwind points=11 cost=96.3 slices=746
+PASS checked-or-original real route: Stormwind
+ROUTE Stormwind trade to cathedral points=51 cost=599.3 slices=290
+PASS checked-or-original real route: Stormwind trade to cathedral
+ROUTE Stormwind gate to cathedral points=62 cost=798.7 slices=1844
+PASS checked-or-original real route: Stormwind gate to cathedral
+ROUTE Ironforge points=46 cost=484.3 slices=993
+PASS checked-or-original real route: Ironforge
+PASS original fallback preserves raw API geometry and isolated decoder state
+PASS unknown endpoint height reuses only the selected surface in the exact same cell
+PASS real original fallback pauses during combat and releases its cancelled coroutine
+PASS strict grid adapter preserves a U-shaped obstacle detour and rejects an unchecked jump
+PASS verified short same-cell descent is allowed but reverse, large and absent links fail closed
+MOONGLADE points=59 cost=716.0 slices=405
+PASS Moonglade route reaches its destination under checked-or-original policy
+LONG ROUTE points=464 cost=8511.1 slices=4474
+PASS long inter-zone terrain route computes without the old point limit
+PASS real decoded route converts to editable world geometry without changing the points
+PASS unknown navigation map reports nodata rather than a fabricated straight line
+PASS cancelled real walking search never delivers an answer
+PASS search yields through combat and resumes only after the registered combat-end event
+PASS mid-search combat and cancellation resume no stale result and release the coroutine
+PASS floor sampling uses lazy terrain decoding without the client placeholder height
+PASS known single floor is observed, saved and restored with an exact positive height
+PASS roads-only preference profile uses baked road data without NPC threat or transport modules
+PASS embedded recommendation runs end to end with SPF absent and remains undoable and editable
+PASS adapter does not pass the placeholder character z to the terrain engine
+PASS adapter cancellation stops a native terrain request before its callback
+PASS missing game decompression support refuses recommendation and preserves the existing path
+PASS new embedded requests are refused during combat without changing the route
+PASS failed requests retain bounded local history with endpoint cause and cancellation suppresses stale failure
+PASS malformed goal and callback input is refused without starting work
+HOST SLICES count=9799 p95_ms=59.572 max_ms=164.743; test host only, not client frame times
+ROUTING RESULT: 29 tests passed
+{"realTerrainDecodes":1054,"engine":"SPF 1.53.2","host":"Fengari + Node zlib; no game client"}
+PASS checked success never initializes original engine
+PASS original result survives checked offmesh
+PASS original result survives checked unreachable
+PASS original result survives checked searchlimit
+PASS original result survives checked error
+PASS original geometry and snapped endpoints are not rewritten
+PASS strict endpoint gap invokes original instead of silently extending the path
+PASS both engines returning no path completes once with explicit no-route status
+PASS nodata returns terminal status without pointless original retry
+PASS outside returns terminal status without pointless original retry
+PASS cancelled returns terminal status without pointless original retry
+PASS cancellation before fallback prevents all late callbacks
+PASS cancellation after fallback cancels both schedulers and ignores late original result
+PASS late checked success and duplicate error cannot win after original phase began
+PASS checked coroutine exception invokes original once
+PASS original coroutine exception completes once and never invents a route
+PASS original initialization exception is a terminal result
+PASS malformed original payload is rejected without another retry
+PASS original enqueue exception terminates the request
+ORIGINAL FALLBACK RESULT: 19 tests passed
+PASS GRID-flat-walk
+PASS GRID-priced-dry-corner
+PASS GRID-unverified-connector
+PASS GRID-nonlocal-costed-link
+PASS GRID-same-cell-descent-5
+PASS GRID-same-cell-descent-over-5
+PASS GRID-same-cell-ascent
+PASS BAND-known-NPC-range-positive
+PASS BAND-out-of-range-does-not-invent-height
+PASS BAND-ambiguous-spawn-is-not-a-measurement
+PASS GEOMETRY-8192-point-follow-has-same-result-as-straight-route
+PASS LOCAL-PROOF-dry-positive
+PASS LOCAL-PROOF-cluster-node-zero
+PASS LOCAL-PROOF-missing-surface
+PASS LOCAL-PROOF-wet-surface
+PASS LOCAL-PROOF-known-height-outside-tolerance
+PASS LOCAL-PROOF-known-zero-preserved
+PASS LOCAL-PROOF-same-XY-disconnected-floors
+PASS LOCAL-PROOF-start-band-conflict
+PASS LOCAL-PROOF-goal-band-conflict
+PASS LOCAL-PROOF-wrong-target-node
+PASS LOCAL-PROOF-bare-not-success
+PASS LOCAL-PROOF-blocked-segment
+PASS LOCAL-PROOF-two-cell-span-refused
+PASS LOCAL-PROOF-outside-map
+PASS LOCAL-PROOF-exception-propagates-as-error-not-fallback
+CONTRACT RESULT: 26 tests passed
+PASS GRID-ASTAR-U-obstacle-detour-never-invents-a-chord
+PASS GRID-ASTAR-disconnected-is-unreachable-not-searchlimit
+PASS GRID-ASTAR-cap-expanded
+PASS GRID-ASTAR-cap-discovered
+PASS GRID-ASTAR-cap-points
+PASS GRID-ASTAR-exact-expansion-boundary-finishes-or-explicitly-limits
+PASS GRID-ASTAR-cancel-at-checkpoint-never-delivers-a-partial-route
+PASS GRID-ASTAR-known-zero-band-and-height-constraints-are-not-overridden
+PASS GRID-ASTAR-rejected-endpoint-connector-does-not-fall-back-to-centres
+PASS GRID-ASTAR-decode-exception-is-not-an-unreachable-success
+PASS GRID-ASTAR-missing-map-and-outside-coordinate-refuse-honestly
+PASS GRID-ASTAR-water-directional-entry-cost-and-waterwalking
+PASS GRID-ASTAR-road-preference-selects-the-cheaper-weighted-path
+PASS GRID-ASTAR-priced-WALK-flag-true
+PASS GRID-ASTAR-priced-WALK-flag-false
+PASS GRID-ASTAR-short-verified-drop-boundary-is-five-yards
+ORACLE	01	5	5.0
+PASS GRID-ASTAR-independent-Dijkstra-01
+ORACLE	02	11.5	11.5
+PASS GRID-ASTAR-independent-Dijkstra-02
+ORACLE	03	8	8.0
+PASS GRID-ASTAR-independent-Dijkstra-03
+ORACLE	04	nil	unreachable
+PASS GRID-ASTAR-independent-Dijkstra-04
+ORACLE	05	nil	unreachable
+PASS GRID-ASTAR-independent-Dijkstra-05
+ORACLE	06	6.0	6.0
+PASS GRID-ASTAR-independent-Dijkstra-06
+ORACLE	07	nil	unreachable
+PASS GRID-ASTAR-independent-Dijkstra-07
+ORACLE	08	6.5	6.5
+PASS GRID-ASTAR-independent-Dijkstra-08
+ORACLE	09	7	7.0
+PASS GRID-ASTAR-independent-Dijkstra-09
+ORACLE	10	nil	unreachable
+PASS GRID-ASTAR-independent-Dijkstra-10
+ORACLE	11	nil	unreachable
+PASS GRID-ASTAR-independent-Dijkstra-11
+ORACLE	12	8.5	8.5
+PASS GRID-ASTAR-independent-Dijkstra-12
+ORACLE	13	4	4.0
+PASS GRID-ASTAR-independent-Dijkstra-13
+ORACLE	14	14.5	14.5
+PASS GRID-ASTAR-independent-Dijkstra-14
+ORACLE	15	nil	unreachable
+PASS GRID-ASTAR-independent-Dijkstra-15
+ORACLE	16	5.0	5.0
+PASS GRID-ASTAR-independent-Dijkstra-16
+ORACLE	17	7	7.0
+PASS GRID-ASTAR-independent-Dijkstra-17
+ORACLE	18	6.5	6.5
+PASS GRID-ASTAR-independent-Dijkstra-18
+ORACLE	19	6	6.0
+PASS GRID-ASTAR-independent-Dijkstra-19
+ORACLE	20	5.0	5.0
+PASS GRID-ASTAR-independent-Dijkstra-20
+ORACLE	21	nil	unreachable
+PASS GRID-ASTAR-independent-Dijkstra-21
+ORACLE	22	10.5	10.5
+PASS GRID-ASTAR-independent-Dijkstra-22
+ORACLE	23	6	6.0
+PASS GRID-ASTAR-independent-Dijkstra-23
+ORACLE	24	16.0	16.0
+PASS GRID-ASTAR-independent-Dijkstra-24
+ORACLE	25	6	6.0
+PASS GRID-ASTAR-independent-Dijkstra-25
+ORACLE	26	15.0	15.0
+PASS GRID-ASTAR-independent-Dijkstra-26
+ORACLE	27	5	5.0
+PASS GRID-ASTAR-independent-Dijkstra-27
+ORACLE	28	6.0	6.0
+PASS GRID-ASTAR-independent-Dijkstra-28
+ORACLE	29	8	8.0
+PASS GRID-ASTAR-independent-Dijkstra-29
+ORACLE	30	10.5	10.5
+PASS GRID-ASTAR-independent-Dijkstra-30
+ORACLE	31	nil	unreachable
+PASS GRID-ASTAR-independent-Dijkstra-31
+ORACLE	32	nil	unreachable
+PASS GRID-ASTAR-independent-Dijkstra-32
+ORACLE	33	4	4.0
+PASS GRID-ASTAR-independent-Dijkstra-33
+ORACLE	34	5.5	5.5
+PASS GRID-ASTAR-independent-Dijkstra-34
+ORACLE	35	6	6.0
+PASS GRID-ASTAR-independent-Dijkstra-35
+ORACLE	36	9.0	9.0
+PASS GRID-ASTAR-independent-Dijkstra-36
+ORACLE	37	7	7.0
+PASS GRID-ASTAR-independent-Dijkstra-37
+ORACLE	38	nil	unreachable
+PASS GRID-ASTAR-independent-Dijkstra-38
+ORACLE	39	nil	unreachable
+PASS GRID-ASTAR-independent-Dijkstra-39
+ORACLE	40	9.5	9.5
+PASS GRID-ASTAR-independent-Dijkstra-40
+ORACLE	41	6	6.0
+PASS GRID-ASTAR-independent-Dijkstra-41
+ORACLE	42	8.5	8.5
+PASS GRID-ASTAR-independent-Dijkstra-42
+ORACLE	43	11	11.0
+PASS GRID-ASTAR-independent-Dijkstra-43
+ORACLE	44	9.0	9.0
+PASS GRID-ASTAR-independent-Dijkstra-44
+ORACLE	45	6	6.0
+PASS GRID-ASTAR-independent-Dijkstra-45
+ORACLE	46	5.0	5.0
+PASS GRID-ASTAR-independent-Dijkstra-46
+ORACLE	47	4	4.0
+PASS GRID-ASTAR-independent-Dijkstra-47
+ORACLE	48	nil	unreachable
+PASS GRID-ASTAR-independent-Dijkstra-48
+ORACLE	49	4	4.0
+PASS GRID-ASTAR-independent-Dijkstra-49
+ORACLE	50	11.0	11.0
+PASS GRID-ASTAR-independent-Dijkstra-50
+FALLBACK RESULT: 66 tests passed
+PASS ORIGINAL-CLEARANCE-table-dry-refusal-is-not-water-bypassed
+PASS ORIGINAL-CLEARANCE-table-unblocked-positive
+PASS ORIGINAL-CLEARANCE-wet-dry-refusal-is-not-water-bypassed
+PASS ORIGINAL-CLEARANCE-wet-unblocked-positive
+PASS ORIGINAL-CLEARANCE-planes-dry-refusal-is-not-water-bypassed
+PASS ORIGINAL-CLEARANCE-planes-unblocked-positive
+PASS ORIGINAL-CLEARANCE-actual-water-surface-uses-swim-cost
+PASS ORIGINAL-CLEARANCE-centre-only-chord-preserves-centre-detour
+PASS ORIGINAL-CLEARANCE-directed-reverse-does-not-invent-a-step
+CLEARANCE RESULT: 9 tests passed
+PASS NO-DATA-map--1
+PASS NO-DATA-map-2
+PASS NO-DATA-map-13
+PASS NO-DATA-map-30
+PASS NO-DATA-map-33
+PASS NO-DATA-map-34
+PASS NO-DATA-map-36
+PASS NO-DATA-map-43
+PASS NO-DATA-map-47
+PASS NO-DATA-map-48
+PASS NO-DATA-map-70
+PASS NO-DATA-map-90
+PASS NO-DATA-map-109
+PASS NO-DATA-map-129
+PASS NO-DATA-map-189
+PASS NO-DATA-map-209
+PASS NO-DATA-map-229
+PASS NO-DATA-map-230
+PASS NO-DATA-map-249
+PASS NO-DATA-map-269
+PASS NO-DATA-map-289
+PASS NO-DATA-map-309
+PASS NO-DATA-map-329
+PASS NO-DATA-map-349
+PASS NO-DATA-map-369
+PASS NO-DATA-map-389
+PASS NO-DATA-map-409
+PASS NO-DATA-map-429
+PASS NO-DATA-map-469
+PASS NO-DATA-map-509
+PASS NO-DATA-map-531
+PASS NO-DATA-map-533
+PASS NO-DATA-map-999999
+PASS OUTSIDE-map-0
+WATER map=0 swim_cost=23.881 waterwalk_cost=7.960
+PASS WATER-map-0
+PASS TILE-BOUNDARY-map-0
+PASS OUTSIDE-map-1
+WATER map=1 swim_cost=23.881 waterwalk_cost=7.960
+PASS WATER-map-1
+PASS TILE-BOUNDARY-map-1
+PASS OUTSIDE-map-2991
+WATER map=2991 swim_cost=23.881 waterwalk_cost=7.960
+PASS WATER-map-2991
+PASS TILE-BOUNDARY-map-2991
+EXTRA RESULT: 42 tests passed
+{"realTerrainDecodes":108,"engine":"SPF 1.53.2","host":"Fengari + Node zlib; no game client"}
+
+> wow-forever-addons@0.1.0 check
+> npm run check --workspaces --if-present && node tools/public-audit.cjs
+
+
+> forever-character-context-dev@0.1.1 check
+> node ../../tools/check-addon.cjs addon/ForeverCharacterContext
+
+{"addon":"ForeverCharacterContext","lua51":"passed","tocFiles":1}
+
+> trailcanvas-dev@0.1.0 precheck
+> node tools/build.cjs
+
+Built stable Core/Main.lua entry: 18 modules
+
+> trailcanvas-dev@0.1.0 check
+> node tools/check.cjs
+
+{"lua51Syntax":"passed","tocFiles":1,"bindings":8,"rgbaIcons":3,"interface":16001,"externalRuntimeDependencies":0}
+{"embeddedWalkingEngine":"SPF 1.53.2","pinnedFiles":76,"privateNavMaps":[0,1,2991],"combinedLicense":"GPL-3.0-or-later"}
+Public-source audit passed: no detected machine-user paths, numeric account paths, player GUIDs or GitHub tokens. Heuristic audit, not a complete secret detector.

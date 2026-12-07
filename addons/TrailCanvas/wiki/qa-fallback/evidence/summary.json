@@ -1,0 +1,16 @@
+{
+  "geometryFailuresChecked": 0,
+  "runtimeSha": "d1b5e8baa56a00a2c0c0521f5565109b964dc5308df1357fe7d4305fa0fd8ced",
+  "originalMatches": 41,
+  "regions": 50,
+  "counts": {
+    "PASS": 247,
+    "ORIGINAL_FALLBACK": 41,
+    "OBSERVED_UNREACHABLE": 12
+  },
+  "maxOriginalInitMs": 28.016200006008148,
+  "caseTotal": 308,
+  "allSuitePass": true,
+  "maxRSS": 446771200.0,
+  "maxSliceMs": 24.961200028657913
+}

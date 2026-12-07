@@ -1,0 +1,119 @@
+PASS destination creates exactly one straight line
+PASS origin is immutable under direct drag
+PASS cancelled edit restores route without history entry
+PASS history includes destination and route metadata
+PASS malformed saved routes are rejected
+PASS history is bounded and endpoints cannot be deleted
+PASS polyline lookahead crosses bends without checkpoint arrival
+PASS off-route guidance returns to the edited line
+PASS arrival and duplicate points are safe
+PASS minimap clipping stays inside its circular boundary
+PASS north-up and rotating minimap use the same world geometry
+PASS coordinate conversion round trips and honors OpenMap stitching
+PASS new profiles enable automatic roads by default and preserve explicit manual mode
+PASS all addon modules initialize without runtime errors
+PASS OpenMap Ctrl-click sets destination from current player position
+PASS line drag updates geometry and minimap without automatic replanning
+PASS OpenMap pan and zoom affect only projection, never saved geometry
+PASS combat map destination and drawing work while native waypoint writes are deferred
+PASS another user waypoint is never overwritten by ongoing guidance
+PASS owned waypoint restores the prior marker, including after combat
+PASS saved routes and active routes are independent deep copies
+PASS fallback works without OpenMap and cross-continent targets are refused
+PASS unavailable APIs do not fabricate a valid position or marker
+PASS closing the map cancels an edit and restores guidance
+PASS unsupported waypoint maps refuse writes even after fallback
+PASS clearing the route updates toolbar and undo remains available
+PASS logout records diagnostics and restores cancelled drag
+PASS destination modifier and mouse button settings are honored and preserved
+PASS keyboard actions set the cursor destination, undo, redo and respect combat
+PASS settings buttons cycle persistent choices without changing keyboard bindings
+PASS stable entry loads every feature without a new TOC or sidecar Lua discovery
+PASS reload persists the route and refuses to interrupt combat
+PASS plain waypoint position without GetXY supports publish, ownership and restore
+PASS missing waypoint read API disables ownership instead of writing blindly
+PASS TomTom renders the route bearing and distance without a card or extra waypoints
+PASS TomTom off-route distance matches the recovery point, and pause restores its own arrow
+PASS busy TomTom is not stolen and compact fallback has no card background
+PASS foreign replacement of the TomTom callback is not released by TrailCanvas
+PASS no TomTom dependency is required, and the detailed card remains opt-in
+PASS Questie subscribes once, without changing another addon API
+PASS Questie goal becomes a two-point route after event delivery, consuming only its transport UID
+PASS reselecting the same quest preserves hand-edited bends and resumes its route
+PASS latest quest click wins, and changing goals is one undoable route replacement
+PASS TomTom saved-waypoint replay never creates a new route
+PASS foreign sources, malformed coordinates and removed pending UIDs do not change a route
+PASS combat, active line edits and cross-continent goals leave the existing route untouched
+PASS disabled bridge leaves Questie and TomTom behavior intact
+PASS consumed quest goals cannot resume as old direct targets when guidance stops
+PASS TomTom replacement unregisters old listeners and missing APIs remain optional
+PASS TomTom input overlay enables right menu and left dragging without replacing native scripts
+PASS arrow position is restored across acquisitions and respects UI scale
+PASS arrow position lock and combat prevent dragging
+PASS arrow left click deletes only the active route and undo recovers it
+PASS arrow click actions respect combat and do not create popup menus
+PASS recommendation only calls PlanRoute and preserves the route until a complete walking answer
+PASS missing walk geometry or transport legs never replace the existing route
+PASS original fallback provenance survives route application and undo-redo
+PASS original snapped path stays intact and recalculation retains the requested goal
+PASS repeated Questie and way destinations retain edited snapped routes
+PASS embedded conversion retains height, jump and depth even at identical XY
+PASS original XY order preserves distinct sub-centimeter points and depth cuts
+PASS editing original jump routes invalidates current cost and preserves undo provenance
+PASS native jump gaps stop lookahead and are never projected as walking segments
+PASS consecutive jumps and a terminal marker never create a walking chord
+PASS failed route does not retry each frame and duplicate notices are limited to ten seconds
+PASS manual edits invalidate pending recommendations without reapplying their route
+PASS new destination cancels older work and stale replies cannot replace the latest route
+PASS unavailable embedded API, unknown version, loading refusal and exceptions preserve the current route
+PASS long or discontinuous recommendations are rejected rather than shortened through terrain
+PASS combat allows direct map editing while SPF requests and native waypoint writes stay deferred
+PASS OpenMap projection failure falls back to available native coordinates without deleting the route
+PASS unavailable combat player coordinates refuse new origins and plain vectors are supported
+PASS missing a corner arrival circle does not demand returning to an old segment
+PASS rejoining a later route section catches up while staying on the current crossing never skips
+PASS ambiguous later corridors choose the earliest unfinished one
+PASS true departures keep recovery guidance and boundary jitter does not flicker
+PASS true departures recover to the closest polyline part
+PASS runtime catches up on the displayed path and stores recovery evidence in diagnostics
+PASS adding collinear edit handles does not add navigation obligations
+PASS being on any part of the line never requires returning to a prior handle
+PASS only the final destination has an arrival condition
+PASS crossing ties preserve local direction without tracking visited control points
+PASS real installed TomTom way parser accepts comma coordinates and feeds TrailCanvas
+PASS way source supports zone-qualified input through the original parser
+PASS way repeats preserve edited geometry and can be disabled independently of Questie
+PASS way replay and unrelated TomTom sources are not consumed
+PASS combat uses OpenMap own canvas rather than the hidden, stale native canvas
+PASS detached route overlay hides when the world map closes and returns when it opens
+PASS dense recommended paths show only a destination until hovering without removing route geometry
+PASS active edit handles stay visible during dragging and disappear after deleting the route
+PASS ETA uses full polyline distance and current movement speed including movement bonuses
+PASS ETA handles unknown speed, invalid distance, hour formatting and arrival
+PASS TomTom and compact fallback show live ETA below distance and clear it when paused
+PASS map destination ETA is anchored below the single goal and hides when guidance is paused
+PASS map destinations request roads once by default and manual mode remains available
+PASS TomTom command goals queue roads with title and map metadata and repeated goals preserve edits
+PASS combat defers auto calculation and edits or deletion invalidate queued and late results
+PASS left arrow click deletes, right click recalculates, and drag release never deletes
+PASS compact guidance follows the same left-delete right-recalculate contract
+PASS installed tomtomway alias accepts map ID and Korean title and automatically plans roads
+PASS native addon settings register once and automatic routing toggles persist and cancel pending work
+PASS walking far along a calculated route no longer rejects the answer at twenty yards
+PASS moving away restarts from the current location at most twice without overwriting edits
+PASS long detailed routes preserve over 512 points and uncalculated routes never masquerade as terrain paths
+PASS right click replans from current position to the same goal and cancels older work
+PASS world and minimap hide passed segments without modifying the route or adding progress obligations
+PASS corpse event waits for the ghost graveyard position, plans there and restores the previous route on resurrection
+PASS corpse option and alive state leave TomTom markers alone, while combat defers a valid ghost marker
+PASS resurrection preserves a manually selected new goal and persisted corpse recovery restores a paused route
+PASS restoring a route interrupted during calculation queues a fresh job rather than leaving it pending forever
+PASS installed TomTom corpse module supplies its real marker and relinquishes it safely after revival
+PASS failed map goal distinguishes endpoint refusal, missing terrain and real engine exceptions
+PASS corpse markers survive missing ghost position and map conversion, then import exactly once
+PASS waiting corpse import is invalidated by removal, revival, settings, a new user goal and explicit deletion
+PASS 8192 point capacity accepts complete geometry and rejects 8193 without truncation
+PASS world and minimap neither draw nor select native jump gaps
+PASS saved original route retains provenance, requested goal and native point metadata
+RESULT: 117 tests passed; geometry fuzz cases: 1500; runtime errors: 0
+{"host": "native Lua 5.1", "lupa": "2.6", "inflateCalls": 0}

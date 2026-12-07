@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "records": [
+    {
+      "name": "real terrain route or fail-closed endpoint check: Stormwind gate to cathedral",
+      "host": "fresh native Lua 5.1 VM",
+      "originalSourceSha": "dbd71834a0ad352c987faf01a9d49783c29e9c1120728546dcb92b3186f7db2c",
+      "instrumentedSourceSha": "2d9ead79cbab55366aa8eb8100e86b8c9f459b5f50e2735378af5839da97b128",
+      "change": "Skip other named test functions and deliberately stop immediately after selected wrapper completes; selected assertions unchanged",
+      "runtimeSha": "6a8fabd0ba1848a3ba3bed79f0ae81abca9dcee05f32df78f272320859966035",
+      "exitCode": 1,
+      "result": "FAIL",
+      "lines": [
+        "FAIL real terrain route or fail-closed endpoint check: Stormwind gate to cathedral: [string \"<python>\"]:53: Stormwind gate to cathedral failed: searchlimit",
+        "ISOLATED CASE COMPLETE"
+      ],
+      "termination": "Deliberate diagnostic error after selected assertion, before unrelated setup or final suite assertions"
+    },
+    {
+      "name": "Moonglade terrain route accepts the recorded four-yard directed descent",
+      "host": "fresh native Lua 5.1 VM",
+      "originalSourceSha": "dbd71834a0ad352c987faf01a9d49783c29e9c1120728546dcb92b3186f7db2c",
+      "instrumentedSourceSha": "dfbd85041295cf607f21664e2c575ff3c455393e76c652fea10673f024b1d186",
+      "change": "Skip other named test functions and deliberately stop immediately after selected wrapper completes; selected assertions unchanged",
+      "runtimeSha": "6a8fabd0ba1848a3ba3bed79f0ae81abca9dcee05f32df78f272320859966035",
+      "exitCode": 1,
+      "result": "FAIL",
+      "lines": [
+        "FAIL Moonglade terrain route accepts the recorded four-yard directed descent: [string \"<python>\"]:107: expected terrain descent was lost",
+        "ISOLATED CASE COMPLETE"
+      ],
+      "termination": "Deliberate diagnostic error after selected assertion, before unrelated setup or final suite assertions"
+    },
+    {
+      "name": "long inter-zone terrain route computes without the old point limit",
+      "host": "fresh native Lua 5.1 VM",
+      "originalSourceSha": "dbd71834a0ad352c987faf01a9d49783c29e9c1120728546dcb92b3186f7db2c",
+      "instrumentedSourceSha": "ca49a464e04283cd897ca448fc88a1516d110812551f2ebb356bde3ee9f178d1",
+      "change": "Skip other named test functions and deliberately stop immediately after selected wrapper completes; selected assertions unchanged",
+      "runtimeSha": "6a8fabd0ba1848a3ba3bed79f0ae81abca9dcee05f32df78f272320859966035",
+      "exitCode": 1,
+      "result": "FAIL",
+      "lines": [
+        "FAIL long inter-zone terrain route computes without the old point limit: [string \"<python>\"]:116: long route failed: searchlimit",
+        "ISOLATED CASE COMPLETE"
+      ],
+      "termination": "Deliberate diagnostic error after selected assertion, before unrelated setup or final suite assertions"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+BENCH	Stormwind	decoder-cold	11	198.332	75	2.913	4.546	48206.6	success
+BENCH	Stormwind	warm	11	4.292	2	4.244	4.244	48706.0	success
+BENCH	Moonglade	decoder-cold	59	145.606	49	4.433	5.494	65354.8	success
+BENCH	Moonglade	warm	59	73.182	19	6.366	6.366	50636.0	success
+BENCH	LongKalimdor	decoder-cold	464	3183.204	972	4.790	10.011	166619.4	success
+BENCH	LongKalimdor	warm	464	1979.345	542	5.340	8.658	201733.8	success
+BENCH	FallbackHillsbrad	decoder-cold	101	507.253	154	5.021	5.685	250328.4	success
+BENCH	FallbackHillsbrad	warm	101	408.687	117	5.171	5.602	286663.0	success
+RETENTION	286663.4	41142.5	0.003	20
+PERFORMANCE RESULT: 8 route runs and 20 cancellations passed; host-only measurements
+{"host": "native Lua 5.1", "lupa": "2.6", "inflateCalls": 624}

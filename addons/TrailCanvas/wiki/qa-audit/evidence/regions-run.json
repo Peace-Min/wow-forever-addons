@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "startedAt": "2026-12-06T12:21:17.451Z",
+  "node": "v22.14.0",
+  "platform": "win32",
+  "seed": 20261206,
+  "host": "native Lua 5.1 / lupa 2.6",
+  "workers": 2,
+  "timeoutMsPerRegion": 120000,
+  "sources": {
+    "addon/TrailCanvas/Core/Main.lua": "6a8fabd0ba1848a3ba3bed79f0ae81abca9dcee05f32df78f272320859966035",
+    "tests/audit-region.lua": "1fe3c2135ecf14c8d1389ca7e04c7e696a176c17e1f6cb0449c5da2379493022",
+    "tests/fixtures/audit-regions.json": "b6bd4bbc39cfb0353f6c001b4e3936d2b2a040835749541fb1c04a502818df4b",
+    "tools/audit-routing.cjs": "9e4827f0d332d7947ba4dd67191ae2d2b480220294b014c054c32ee4c1c3c796",
+    "tools/audit-native.py": "a587cc732d004f6e161664f8755bef4b865319605c321468e068fbd5a9956042",
+    "tools/audit-inventory.cjs": "81089c6041be54dbe8562ebd5309bd602eb50750f86682ea1a66da10028a0ef0",
+    "tools/build.cjs": "7030a89600d7c4abc9662854b4d098d0a12415f69f6d400f32735a18ff7228a4",
+    "addon/TrailCanvas/Core/GridFallback.lua": "dfa4bb1c2a7bc8d83527d2ff1ebd8595c75b7feaad0e93dc36ce787331679da5",
+    "addon/TrailCanvas/Core/TerrainPath.lua": "fbc380e86298af8f4858494466412ca8366b4f7236bceb95684c14b39aa0f2ee",
+    "addon/TrailCanvas/Core/EmbeddedRouting.lua": "cdc2a8725c7be5b6e8196f56e09954d431f225a57df735d9deedc86eb3ad89d9",
+    "addon/TrailCanvas/Core/Recommended.lua": "4ae3672606d5be9487d7f1607a573d52090878ee397f664b0b63f0bdfe1b7171",
+    "tests/routing.lua": "dbd71834a0ad352c987faf01a9d49783c29e9c1120728546dcb92b3186f7db2c",
+    "tests/run.lua": "dea9d28e1d5792129e78e0b19eb4e45a48eaa20dcbb3fece14d82a89ac388653",
+    "tests/audit-contracts.lua": "854662174dd5a45b6459576ca9b29b2d20e723a3f46bcff8eec87545f39168cb",
+    "tests/audit-clearance.lua": "cdb5b67cd247bd5b47698faac0ec9f38e54f1bd08306bb38ccecb13769fdda12",
+    "tests/audit-fallback.lua": "a6fe5733d15b7d93cd6cbf6ef5b0c7dcaec726fc533f051eaeb53e0b5f030098",
+    "tests/audit-terrain.lua": "f78b7e854d134ab24a5affcff5f1787338218733a4436529f09b6566083aa229",
+    "tests/audit-performance.lua": "c78a0e58714a575f50a26d0b77ccc8e27f145059ac50aa0f5569de5fdc13f165"
+  },
+  "notes": "Offline Lua host; no game client; inventory is zlib integrity, paths are samples, baseline SPF is a differential oracle not physical ground truth"
+}

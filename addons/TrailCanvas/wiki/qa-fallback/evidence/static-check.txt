@@ -1,0 +1,21 @@
+
+> wow-forever-addons@0.1.0 check
+> npm run check --workspaces --if-present && node tools/public-audit.cjs
+
+
+> forever-character-context-dev@0.1.1 check
+> node ../../tools/check-addon.cjs addon/ForeverCharacterContext
+
+{"addon":"ForeverCharacterContext","lua51":"passed","tocFiles":1}
+
+> trailcanvas-dev@0.1.0 precheck
+> node tools/build.cjs
+
+Built stable Core/Main.lua entry: 18 modules
+
+> trailcanvas-dev@0.1.0 check
+> node tools/check.cjs
+
+{"lua51Syntax":"passed","tocFiles":1,"bindings":8,"rgbaIcons":3,"interface":16001,"externalRuntimeDependencies":0}
+{"embeddedWalkingEngine":"SPF 1.53.2","pinnedFiles":76,"privateNavMaps":[0,1,2991],"combinedLicense":"GPL-3.0-or-later"}
+Public-source audit passed: no detected machine-user paths, numeric account paths, player GUIDs or GitHub tokens. Heuristic audit, not a complete secret detector.
