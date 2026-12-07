@@ -51,7 +51,7 @@ function U.Draw(player,follow)
         U.title:SetText(NS.guiding and "같은 대륙에서 안내 가능" or "안내 일시정지")
         U.detail:SetText("지도에서 선을 편집하거나 우클릭해 안내 시작");U.native:SetText("");return
     end
-    U.title:SetText(follow.arrived and "목적지 도착" or follow.offRoute and "편집한 경로로 돌아가기" or "내가 만든 경로 따라 이동")
+    U.title:SetText(follow.arrived and "경로 끝 도착" or follow.manualLink and "수동 통과 구간" or follow.offRoute and "편집한 경로로 돌아가기" or "내가 만든 경로 따라 이동")
     local nextPoint=G.GuideTarget(route.points,follow)
     local dist=follow.offRoute and follow.crossTrack or follow.remainingDistance or G.Distance(player,nextPoint)
     U.detail:SetText(card and string.format("%s %d yd",follow.offRoute and "경로까지" or "남은 경로",math.floor(dist+.5)) or string.format("%d yd",math.floor(dist+.5)))

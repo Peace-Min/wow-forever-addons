@@ -1,3 +1,17 @@
+# 0.1.0-beta.21
+
+- Follow the user's explicit original-result fallback policy. After a checked route refusal or limit, call the unmodified upstream API once in an isolated namespace and retain its native result/cost, with original-fallback provenance. Return explicit no-route status if neither engine has a path; never fabricate a straight connector.
+- Preserve requested goals across snapping, recalculation and repeated Questie/way input. Cancel both schedulers and suppress duplicate/stale results. Preserve z/jump/depth/depthCut and source cost; mark manual edits separately.
+- Do not draw, select or project a native jump as a walking gap. Stop lookahead at its departure and resume on actual arrival at a following walking segment. Unknown nonwalking ETA and same-XY layer limitations remain explicit.
+- Add global public-pipeline differential evidence, original API contract tests, independent review fixes F-08/F-09, real coroutine combat/cancellation checks and saved-route/jump regressions. See wiki/qa-fallback. Actual client traversal/rendering/FPS remains unverified.
+
+# 0.1.0-beta.20 — unreleased / NO-GO
+
+- Add a complete compressed-data and grid/height inventory, deterministic regional samples, Lua 5.1 host, independent small-graph oracle, clearance counterexamples, failure-preserving suite collection and hash-bound QA evidence.
+- Retain pending corpse imports when ghost coordinates are missing; cancel them on newer user intent. Add checked local connections, bounded fine-grid fallback and explicit search-limit diagnostics.
+- Fix dry-clearance bypass in the candidate smoother/fallback. Do not interpret baseline-returned geometry as certified traversal. Original vendor sources remain byte-identical.
+- Existing Stormwind/long-route expectations still fail; a Moonglade route-shape expectation and a permissive Zephras boundary fixture also fail. The candidate is not installed or released. See wiki/qa-audit/Report.md and the independent review; an evidence-audit approval is not a product pass.
+
 # 0.1.0-beta.19
 
 - Fix a false offmesh refusal at layered city endpoints. For unknown heights only, recheck the selected refined surface in the same grid cell using the original directed clearEnd check. Preserve known heights, strict connector checks and refined terrain bends.

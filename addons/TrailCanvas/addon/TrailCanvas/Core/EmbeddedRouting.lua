@@ -30,12 +30,15 @@ function E.Update(now)
     if p and E.NavData[map] then E.Floor.Sample(map,p.x,p.y) else E.Floor.Forget() end
 end
 function E.API.PlanRoute(owner,from,goal,callback)
-    if not E.Available() then return nil,"unavailable" end
-    if C.Try(InCombatLockdown) then return nil,"combat" end
+    local function refuse(reason)return nil,reason,{status="no-route",reason=reason}end
+    if type(goal)~="table" or not G.Finite(goal.map) or not G.Finite(goal.x) or not G.Finite(goal.y) or
+        goal.x<0 or goal.x>1 or goal.y<0 or goal.y>1 or type(callback)~="function" then return refuse("outside") end
+    if not E.Available() then return refuse("unavailable") end
+    if C.Try(InCombatLockdown) then return refuse("combat") end
     local player,instance=C.Player()
     local target,world=C.FromMap(goal.map,goal.x,goal.y)
-    if from~="player" or not player or not target or instance~=world then return nil,"outside" end
-    if not E.Path.HasData(instance) then return nil,"nodata" end
+    if from~="player" or not player or not target or instance~=world then return refuse("outside") end
+    if not E.Path.HasData(instance) then return refuse("nodata") end
     local origin={x=player.x,y=player.y,z=E.Floor.Height(instance,player.x,player.y)}
     if E.Band then origin.band=E.Band.Measure(instance,player.x,player.y) end
     local cancelled=false
@@ -44,27 +47,26 @@ function E.API.PlanRoute(owner,from,goal,callback)
     local job
     local function failure(reason,detail)
         request.state="failed";request.reason=reason;request.detail=detail or (job and G.Copy(job.tcFailure))
+        request.search=job and G.Copy(job.tcFallback)
         if NS.db then
             local history=type(NS.db.routingFailures)=="table" and NS.db.routingFailures or {}
             history[#history+1]=G.Copy(request);while #history>5 do table.remove(history,1) end
             NS.db.routingFailures=history
         end
-        callback(nil,reason)
+        callback(nil,reason,{status="no-route",reason=reason,primaryReason=job and job.primaryReason})
     end
-    job=E.Path.Find(instance,origin,{x=target.x,y=target.y},function(points,cost)
+    job=E.FindRoute(instance,origin,{x=target.x,y=target.y},function(points,cost,details)
         if cancelled then return end
         if not points then failure(cost);return end
         -- Snapped approaches are never extended by an unchecked straight line to the click.
-        if #points<2 or G.Distance(points[1],player)>20 or G.Distance(points[#points],target)>12 then
+        if #points<2 or (details.method~="original-fallback" and (G.Distance(points[1],player)>20 or G.Distance(points[#points],target)>12)) then
             failure("선택한 위치까지 연결되는 도보 경로를 찾지 못했습니다.",{stage="endpoint-gap"});return
         end
         request.state="success";request.points=#points;request.cost=cost
-        callback({worldPoints=points,instance=instance,navVersion="SPF-"..E.version,cost=cost,backend="embedded"})
+        request.method=details.method;request.primaryReason=details.primaryReason
+        request.search=job and G.Copy(job.tcFallback)
+        callback({worldPoints=points,instance=instance,navVersion="SPF-"..E.version,cost=cost,backend="embedded",method=request.method,status="ready",fallbackReason=details.primaryReason,clearanceVerified=details.clearanceVerified,requestOrigin=G.Copy(origin)})
     end,false,E.profile,true)
-    job.onError=function(err)
-        local recorded=NS.errors and NS.errors[#NS.errors]
-        if not cancelled then failure("error",{stage="exception",message=tostring(err or (recorded and recorded.message) or "unknown")}) end
-    end
     E.lastJob=job
-    return function() cancelled=true;request.state="cancelled";E.Path.Cancel(job) end
+    return function() cancelled=true;request.state="cancelled";E.CancelRoute(job) end
 end

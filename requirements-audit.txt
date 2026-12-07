@@ -1,0 +1,2 @@
+# Optional native Lua 5.1 audit host. Runtime stays outside game addon.
+lupa==2.6

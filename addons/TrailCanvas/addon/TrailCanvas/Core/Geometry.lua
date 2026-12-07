@@ -25,10 +25,15 @@ function G.Project(p, a, b)
     local q = G.Lerp(a, b, t)
     return q, t, G.Distance(p, q), raw
 end
+-- An upstream jump marks a non-walking gap, never an ordinary editable bend.
+function G.ProjectPath(p,a,b)
+    if a.jump then return G.Copy(a),0,G.Distance(p,a),0 end
+    return G.Project(p,a,b)
+end
 function G.Nearest(points, p)
     local best, index, projection, fraction = math.huge
     for i = 1, #points-1 do
-        local q, t, d = G.Project(p, points[i], points[i+1])
+        local q, t, d = G.ProjectPath(p, points[i], points[i+1])
         if d < best then best, index, projection, fraction = d, i, q, t end
     end
     return index, projection, best, fraction
@@ -68,31 +73,35 @@ end
 function G.Follow(points, player, index, arrive, lookahead, offDistance, previous)
     local prior=math.max(1,math.min(index or 1,#points-1))
     local nearest,q,cross,t=G.Nearest(points,player)
-    local oldQ,oldT,oldDistance=G.Project(player,points[prior],points[prior+1])
+    local oldQ,oldT,oldDistance=G.ProjectPath(player,points[prior],points[prior+1])
     if oldDistance<=cross+.001 and G.Distance(points[prior],points[prior+1])>.01 then
         nearest,q,cross,t=prior,oldQ,oldDistance,oldT
     end
     index=nearest
-    while index<#points-1 and G.Distance(points[index],points[index+1])<.01 do index=index+1 end
-    q,t,cross=G.Project(player,points[index],points[index+1])
+    while index<#points-1 and not points[index].jump and G.Distance(points[index],points[index+1])<.01 do index=index+1 end
+    q,t,cross=G.ProjectPath(player,points[index],points[index+1])
     if G.Distance(player,points[#points])<=arrive then
         return {arrived=true,segment=index,point=G.Copy(points[#points]),projection=q,distance=0,remainingDistance=0,crossTrack=cross}
     end
     local remaining=G.Distance(q,points[index+1])
-    for i=index+1,#points-1 do remaining=remaining+G.Distance(points[i],points[i+1]) end
+    for i=index,#points-1 do
+        if points[i].jump then remaining=nil;break end
+        if i>index then remaining=remaining+G.Distance(points[i],points[i+1])end
+    end
     local threshold=previous and previous.offRoute and offDistance*.7 or offDistance
     local off=cross>threshold
-    local target=G.Copy(q)
+    local target=G.Copy(q);local manualLink=false
     if not off then
         local ahead=lookahead
         for i=index,#points-1 do
+            if points[i].jump then target=G.Copy(points[i]);manualLink=G.Distance(player,target)<=arrive;break end
             local a=i==index and q or points[i]
             local b=points[i+1];local length=G.Distance(a,b)
             if length>=ahead and length>.01 then target=G.Lerp(a,b,ahead/length);break end
             target=G.Copy(b);ahead=ahead-length
         end
     end
-    return {segment=index,point=target,projection=q,offRoute=off,crossTrack=cross,
+    return {segment=index,point=target,projection=q,offRoute=off,crossTrack=cross,manualLink=manualLink,
         rejoined=index~=prior,previousSegment=prior,remainingDistance=remaining,
         distance=G.Distance(player,target)}
 end

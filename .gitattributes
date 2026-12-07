@@ -5,8 +5,13 @@
 *.json text eol=lf
 *.yml text eol=lf
 *.ps1 text eol=lf
+*.toc text eol=lf
+*.py text eol=lf
 *.tga binary
 *.png binary
 *.zip binary
 # Upstream hashes cover exact original bytes, including CRLF. Never normalize vendored inputs.
 addons/TrailCanvas/addon/TrailCanvas/Vendor/SPFWalking/** -text
+# Evidence hashes cover the actual captured bytes, not Git-normalized logs/data.
+addons/TrailCanvas/wiki/qa-audit/evidence/** -text
+addons/TrailCanvas/wiki/qa-fallback/evidence/** -text

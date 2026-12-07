@@ -88,7 +88,8 @@ function W.Nearest(cursor)
     for i=W.visibleStart or 1,#W.projected-1 do
         local a,b=W.projected[i],W.projected[i+1]
         if i==W.visibleStart and W.visiblePoint then a=W.visiblePoint end
-        if a and b then local _,t,d=G.Project(cursor,a,b);if d<best then best,index,fraction=d,i,t end end
+        local route=NS.model and NS.model.route
+        if a and b and not (route and route.points[i] and route.points[i].jump) then local _,t,d=G.Project(cursor,a,b);if d<best then best,index,fraction=d,i,t end end
     end
     return index,best,fraction
 end
@@ -152,11 +153,11 @@ function W.Draw()
     for i=W.visibleStart or 1,#W.projected-1 do
         local a,b=W.projected[i],W.projected[i+1]
         if i==W.visibleStart and W.visiblePoint then a=W.visiblePoint end
-        if a and b and not route.routeStatus then
+        if a and b and not route.routeStatus and not route.points[i].jump then
             used=used+1;local l=line(used);l:SetStartPoint("TOPLEFT",W.layer,a.x,-a.y);l:SetEndPoint("TOPLEFT",W.layer,b.x,-b.y);l:Show()
         end
     end
-    W.projectionMissing=used==0 and not route.routeStatus and W.visibleStart<#W.projected
+    W.projectionMissing=used==0 and not route.routeStatus and W.visibleStart<#W.projected and not route.points[W.visibleStart].jump
     local count=#W.projected
     local cursor=C.CursorPixels(W.layer)
     if cursor and (cursor.x<0 or cursor.y<0 or cursor.x>W.layer:GetWidth() or cursor.y>W.layer:GetHeight()) then cursor=nil end

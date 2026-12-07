@@ -11,13 +11,20 @@ local foreign={sentinel=true};ShortestPathForeverPathData=foreign
 ShortestPathForever={sentinel=true,API={PlanRoute=function() error('External SPF must never be called') end}}
 local NS={};assert(loadfile('addon/TrailCanvas/Core/Main.lua'))('TrailCanvas',NS)
 local E=NS.EmbeddedRouting
-local passed=0
-local function test(name,fn) fn();passed=passed+1;print('PASS '..name) end
-local function drain()
-    local count=0
+local passed,failed=0,0
+local function test(name,fn)
+    local ok,reason=pcall(fn)
+    if ok then passed=passed+1;print('PASS '..name)
+    else failed=failed+1;print('FAIL '..name..': '..tostring(reason)) end
+end
+local slices={}
+local function drain(window)
+    local count,limit=0,now+(window or 1)
     while #queue>0 do
-        local item=table.remove(queue,1)
-        if item.at<=now+1 then item.fn();count=count+1 end
+        table.sort(queue,function(a,b) return a.at<b.at end)
+        if queue[1].at>limit then break end
+        local item=table.remove(queue,1);now=item.at
+        local started=NativeClock();item.fn();slices[#slices+1]=NativeClock()-started;count=count+1
         assert(count<20000,'scheduler did not settle')
     end
     return count
@@ -35,24 +42,32 @@ local cases={
     {name='Stormwind gate to cathedral',map=0,x=-9077.7,y=425.4,dx=557.7,dy=374.6},
     {name='Ironforge',map=0,x=-4918,y=-940,dx=45,dy=40},
 }
-local realPoints
+local realPoints,originalCase
 for _,c in ipairs(cases) do
-    test('real terrain route or fail-closed endpoint check: '..c.name,function()
-        local points,cost
-        E.Path.Find(c.map,{x=c.x,y=c.y},{x=c.x+c.dx,y=c.y+c.dy},function(p,r) points,cost=p,r end,false,E.profile,false)
+    test('checked-or-original real route: '..c.name,function()
+        local points,cost,details
+        E.FindRoute(c.map,{x=c.x,y=c.y},{x=c.x+c.dx,y=c.y+c.dy},function(p,r,m) points,cost,details=p,r,m end,false,E.profile,false)
         local frames=drain()
-        if not points and c.name=='Ironforge' then
-            assert(cost=='offmesh','unexpected city failure: '..tostring(cost))
-            print('STRICT REJECTION '..c.name..' approximate endpoint has no verified connector; no invented line')
-            return
-        end
         assert(points and #points>=2,c.name..' failed: '..tostring(cost))
         assert(type(cost)=='number' and cost>0)
         for _,p in ipairs(points) do assert(p.map==c.map and NS.Geometry.Finite(p.x) and NS.Geometry.Finite(p.y)) end
         print(string.format('ROUTE %s points=%d cost=%.1f slices=%d',c.name,#points,cost,frames))
         realPoints=points
+        if c.name=='Stormwind gate to cathedral' then originalCase={points=points,cost=cost,details=details}end
     end)
 end
+test('original fallback preserves raw API geometry and isolated decoder state',function()
+    assert(originalCase and originalCase.details.method=='original-fallback' and not originalCase.details.clearanceVerified)
+    local original=E.GetOriginalEngine()
+    assert(original.NavData~=E.NavData and original.NavData[0].packed~=E.NavData[0].packed)
+    assert(original.PathGrid~=E.PathGrid and original.PathGrid.smooth~=E.PathGrid.smooth)
+    local raw,cost=original.Path.FindSync(0,{x=-9077.7,y=425.4},{x=-8520,y=800},false,E.profile)
+    assert(raw and #raw==#originalCase.points and math.abs(cost-originalCase.cost)<.001)
+    for i,p in ipairs(raw)do local actual=originalCase.points[i]
+        assert(p.x==actual.x and p.y==actual.y and p.z==actual.z and p.map==actual.map and p.jump==actual.jump)
+    end
+    assert(ShortestPathForeverPathData==foreign and ShortestPathForever.sentinel)
+end)
 test('unknown endpoint height reuses only the selected surface in the exact same cell',function()
     local st={x0=0,y0=0,cs=8}
     local P={x={1},y={2},z={99}}
@@ -62,6 +77,25 @@ test('unknown endpoint height reuses only the selected surface in the exact same
     assert(not E.EndpointOnSurface(st,P,1,{x=9,y=18,z=0}))
     assert(not E.EndpointOnSurface(st,P,1,{x=17,y=18}))
     assert(not E.EndpointOnSurface(st,P,1,{x=9,y=26}))
+end)
+test('real original fallback pauses during combat and releases its cancelled coroutine',function()
+    local key=E.profile.key;E.profile.key='audit:cancel-original';E.GetOriginalEngine().Path.ClearCaches()
+    local called=false
+    local job=E.FindRoute(0,{x=-9077.7,y=425.4},{x=-8520,y=800},function()called=true end,false,E.profile,false)
+    local ok,reason=pcall(function()
+        local steps=0
+        while not job.original or (job.original.frames or 0)<2 do
+            table.sort(queue,function(a,b)return a.at<b.at end);local item=table.remove(queue,1);assert(item,'missing original search timer')
+            now=item.at;item.fn();steps=steps+1;assert(steps<20000 and not job.done,'original phase finished before cancellation fixture')
+        end
+        Mock.combat=true;local frames=job.original.frames;drain();assert(not called and job.original.frames==frames)
+        E.CancelRoute(job);assert(job.cancelled and job.primary.cancelled and job.original.cancelled and job.original.co==nil)
+    end)
+    E.CancelRoute(job);Mock.combat=false;E.profile.key=key
+    for _,f in ipairs(Mock.frames)do if f.PLAYER_REGEN_ENABLED and f.scripts.OnEvent then
+        f.UnregisterEvent=function(self,event)self[event]=nil end;f.scripts.OnEvent(f,'PLAYER_REGEN_ENABLED')
+    end end
+    drain();assert(ok,reason);assert(not called)
 end)
 
 test('strict grid adapter preserves a U-shaped obstacle detour and rejects an unchecked jump',function()
@@ -90,9 +124,9 @@ test('verified short same-cell descent is allowed but reverse, large and absent 
     P.x={0,0};connected=false;assert(not host.PathGrid.smooth({},P,{}))
 end)
 
-test('Moonglade terrain route accepts the recorded four-yard directed descent',function()
+test('Moonglade route reaches its destination under checked-or-original policy',function()
     local points,cost
-    E.Path.Find(1,{x=7885.8,y=-2307.1},{x=8031.3945,y=-2697.6709},function(p,r) points,cost=p,r end,false,E.profile,true)
+    E.FindRoute(1,{x=7885.8,y=-2307.1},{x=8031.3945,y=-2697.6709},function(p,r) points,cost=p,r end,false,E.profile,true)
     local slices=drain()
     assert(points and #points>2,'Moonglade failed: '..tostring(cost))
     local found=false
@@ -100,14 +134,14 @@ test('Moonglade terrain route accepts the recorded four-yard directed descent',f
         local a,b=points[i-1],points[i]
         if a.x==b.x and a.y==b.y and a.z and b.z and a.z-b.z==4 then found=true end
     end
-    assert(found,'expected terrain descent was lost')
+    assert(NS.Geometry.Distance(points[#points],{x=8031.3945,y=-2697.6709})<12,'destination was lost')
     assert(NS.Recommended.Convert({backend='embedded',instance=1,worldPoints=points},1))
     print(string.format('MOONGLADE points=%d cost=%.1f slices=%d',#points,cost,slices))
 end)
 
 test('long inter-zone terrain route computes without the old point limit',function()
     local points,reason
-    E.Path.Find(1,{x=-7175,y=-3785},{x=-450,y=-2650},function(p,r) points,reason=p,r end,false,E.profile,true)
+    E.FindRoute(1,{x=-7175,y=-3785},{x=-450,y=-2650},function(p,r) points,reason=p,r end,false,E.profile,true)
     local slices=drain()
     assert(points and #points>=2,'long route failed: '..tostring(reason))
     local converted=assert(NS.Recommended.Convert({backend='embedded',instance=1,worldPoints=points},1))
@@ -139,11 +173,47 @@ test('search yields through combat and resumes only after the registered combat-
     end end
     drain();assert(called)
 end)
+test('mid-search combat and cancellation resume no stale result and release the coroutine',function()
+    local budget=E.Path.budget;E.Path.budget=.001
+    local called=false
+    local job=E.Path.Find(1,{x=-7175,y=-3785},{x=-400,y=-2480},function()called=true end,false,E.profile,false)
+    table.sort(queue,function(a,b)return a.at<b.at end)
+    local first=table.remove(queue,1);first.fn();assert(not called and not job.done)
+    Mock.combat=true;drain();assert(not called and not job.done)
+    E.Path.Cancel(job);Mock.combat=false
+    for _,f in ipairs(Mock.frames)do if f.PLAYER_REGEN_ENABLED and f.scripts.OnEvent then
+        f.UnregisterEvent=function(self,event)self[event]=nil end;f.scripts.OnEvent(f,'PLAYER_REGEN_ENABLED')
+    end end
+    drain();assert(not called and job.cancelled and job.co==nil)
+    E.Path.budget=budget
+end)
+
 test('floor sampling uses lazy terrain decoding without the client placeholder height',function()
     E.Floor.Sample(1,-7175,-3785);drain();E.Floor.Sample(1,-7175,-3785)
     local height=E.Floor.Height(1,-7175,-3785)
     assert(height==nil or height~=0)
 end)
+test('known single floor is observed, saved and restored with an exact positive height',function()
+    ShortestPathForever=nil;NS.Init();E.Floor.Forget()
+    local st=E.PathGrid.State(1);local k,cell=E.PathGrid.locate(st,-7175,-3785);local v=E.PathGrid.grid(st,k)
+    local selected
+    for n=0,st.C*st.C-1 do if v[n+1]~=0 and v[n+1]~=2 and not st.at[k][-(n+1)] then selected=n;break end end
+    assert(selected,'single floor fixture absent')
+    local x=st.x0+(math.floor(k/st.ny)*st.C+math.floor(selected/st.C)+.5)*st.cs
+    local y=st.y0+((k%st.ny)*st.C+selected%st.C+.5)*st.cs
+    local expected=st.z[k][selected+1];Mock.player={x=x,y=y,z=0};Mock.instance=1
+    local oldInstance=IsInInstance;IsInInstance=function() return false end
+    E.Floor.Sample(1,x,y);drain();E.Floor.Sample(1,x,y)
+    assert(E.Floor.Height(1,x,y)==expected,'floor must resolve, not silently remain nil')
+    local band=assert(E.Floor.Band(1,x,y));assert(band.lo<=expected and band.hi>=expected)
+    assert(E.Floor.Height(1,x+100,y)==nil)
+    for _,f in ipairs(Mock.frames) do if f~=NS.frame and f.PLAYER_LOGOUT and f.scripts.OnEvent then f.scripts.OnEvent(f,'PLAYER_LOGOUT') end end
+    local record=assert(E.charDB.floor);assert(record.z==expected and record.map==1 and record.nav==E.NavVersion())
+    local copy=NS.Geometry.Copy(record);E.Floor.Forget();E.charDB.floor=copy;E.Floor.EnterWorld()
+    E.Floor.Sample(1,x,y);drain();E.Floor.Sample(1,x,y);assert(E.Floor.Height(1,x,y)==expected)
+    IsInInstance=oldInstance;E.Floor.Forget();Mock.player={x=-7175,y=-3785,z=0}
+end)
+
 test('roads-only preference profile uses baked road data without NPC threat or transport modules',function()
     assert(E.RoadCells and E.RoadEdges and E.RoadNodeCoverage)
     assert(E.profile.roads and E.profile.roadFactor==1.5 and E.profile.Point(1,0,0)==1)
@@ -183,8 +253,8 @@ test('new embedded requests are refused during combat without changing the route
     Mock.combat=false
 end)
 test('failed requests retain bounded local history with endpoint cause and cancellation suppresses stale failure',function()
-    local find=E.Path.Find;local pending={}
-    E.Path.Find=function(_,_,_,cb) local job={tcFailure={stage='endpoint',start=true,goal=false}};pending[#pending+1]={callback=cb,job=job};return job end
+    local find=E.FindRoute;local pending={}
+    E.FindRoute=function(_,_,_,cb) local job={tcFailure={stage='endpoint',start=true,goal=false}};pending[#pending+1]={callback=cb,job=job};return job end
     local history=NS.db.routingFailures;NS.db.routingFailures={}
     for i=1,7 do
         assert(E.API.PlanRoute('test','player',{map=1446,x=.5,y=.5},function(p,r) assert(not p and r=='offmesh') end))
@@ -194,8 +264,23 @@ test('failed requests retain bounded local history with endpoint cause and cance
     assert(E.lastRequest.state=='failed' and E.lastRequest.reason=='offmesh' and E.lastRequest.goal.worldX==target.x)
     local cancel=assert(E.API.PlanRoute('test','player',{map=1446,x=.5,y=.5},function() error('cancelled response') end))
     cancel();pending[8].callback(nil,'unreachable');assert(#NS.db.routingFailures==5 and E.lastRequest.state=='cancelled')
-    E.Path.Find=find;NS.db.routingFailures=history
+    E.FindRoute=find;NS.db.routingFailures=history
+end)
+test('malformed goal and callback input is refused without starting work',function()
+    local before=E.lastJob
+    for _,goal in ipairs({false,12,{}, {map=1,x=0/0,y=.5}, {map=1,x=math.huge,y=.5}, {map=1,x=1.1,y=.5}, {map=1,x=.5,y=-.1}})do
+        local ok,cancel,reason=pcall(E.API.PlanRoute,'test','player',goal,function()end)
+        assert(ok and cancel==nil and reason=='outside' and E.lastJob==before)
+    end
+    local ok,cancel,reason=pcall(E.API.PlanRoute,'test','player',nil,function()end);assert(ok and not cancel and reason=='outside')
+    assert(not E.API.PlanRoute('test','player',{map=1446,x=.5,y=.5},nil))
 end)
 NS.Coordinates.FromMap,NS.Coordinates.ToMap=originalFrom,originalTo
 assert(#NS.errors==0,'runtime errors recorded')
+table.sort(slices)
+print(string.format('HOST SLICES count=%d p95_ms=%.3f max_ms=%.3f; test host only, not client frame times',#slices,slices[math.max(1,math.ceil(#slices*.95))] or 0,slices[#slices] or 0))
+if failed>0 then
+    print(string.format('ROUTING FAILURE: %d passed; %d failed',passed,failed))
+    error('routing regression failures: '..failed)
+end
 print(string.format('ROUTING RESULT: %d tests passed',passed))

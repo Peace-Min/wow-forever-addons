@@ -1,7 +1,7 @@
 local addonName,NS=...
 _G.TrailCanvas=NS
 local C,G=NS.Coordinates,NS.Geometry
-NS.version="0.1.0-beta.19"
+NS.version="0.1.0-beta.21"
 NS.model=NS.RouteModel.New();NS.segment=1;NS.guiding=false
 local frame=CreateFrame("Frame")
 local elapsed=0
@@ -41,6 +41,7 @@ function NS.SetDestination(point,instance,mapID)
     local player,world=C.Player()
     if not player then NS.Print("캐릭터의 현재 위치를 읽을 수 없습니다.");return false end
     if instance~=world then NS.Print("현재 버전은 같은 대륙 안의 수동 경로를 지원합니다.");return false end
+    NS.QuestieBridge.pending=nil
     NS.Recommended.Cancel()
     local ok,reason=NS.model:SetDestination(player,point,instance,mapID)
     if not ok then NS.Print(reason);return false end
@@ -52,6 +53,7 @@ function NS.Undo() NS.Recommended.Cancel();if NS.model:Undo() then
     NS.RouteChanged("되돌리기") end end
 function NS.Redo() NS.Recommended.Cancel();if NS.model:Redo() then NS.RouteChanged("다시 실행") end end
 function NS.ClearRoute()
+    NS.QuestieBridge.pending=nil
     NS.Recommended.Cancel()
     if NS.model:Clear() then NS.guiding=false;NS.TomTomArrow.Release();NS.RouteChanged("경로 지움") end
 end

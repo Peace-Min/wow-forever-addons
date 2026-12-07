@@ -1,5 +1,9 @@
 # TrailCanvas
 
+2026-12-07 user override: when checked routing cannot produce a route, use the unmodified original SPF API result as fallback. Preserve the original returned geometry and label provenance as original-fallback; never advertise it as clearance-verified. This explicitly supersedes the earlier hard refusal policy for original returned routes. Keep invalid/no-data/cancelled replies distinct; never fabricate a straight line when both engines return no path. Re-run the global audit and independent review under this changed acceptance policy before installation.
+
+2026-12-06 global audit override: beta.20 is an unreleased NO-GO candidate. Keep the failed Stormwind/long-route regressions and honest differential statuses; do not install or advertise a functional pass based on evidence-audit approval. Read wiki/qa-audit/Report.md, Cases.md, evidence/manifest.json and the independently authored Review.md before further routing work. Dry-to-dry clearance must never be bypassed through unconditional water=true. The baseline geometry is not physical ground truth.
+
 2026-12-06 beta.19 override: unknown-height endpoints may be rechecked on the selected refined surface ONLY in the exact same grid cell, through original clearEnd validation. Never override known z or allow unchecked connectors. Keep bounded local failure diagnostics. See wiki/City-Endpoints.md.
 
 2026-12-06 beta.18 override: world map/minimap show only remaining geometry from the nearest projection; this is reversible display clipping, never destructive point deletion or required waypoint progress. Show full route while paused/editing. Accept TomTom corpse=true markers only when dead, wait for ghost/graveyard position, and retain/restore the previous route and guidance after resurrection unless the user chose a new goal. Keep corpse integration independently configurable.

@@ -30,7 +30,7 @@ function T.Callback(frame)
     if not target or not G.Finite(facing) then return end
     local dx,dy=target.x-player.x,target.y-player.y
     local angle=math.atan2 and math.atan2(dy,dx) or math.atan(dy,dx)
-    local title=follow.offRoute and "경로 복귀" or "경로 안내"
+    local title=follow.manualLink and "수동 통과 구간" or follow.offRoute and "경로 복귀" or "경로 안내"
     C.Try(T.api.SetCrazyArrowDirection,T.api,(angle-facing)%(math.pi*2))
     C.Try(T.api.SetCrazyArrowColor,T.api,1,.83,.36,1)
     local distance=follow.offRoute and follow.crossTrack or follow.remainingDistance

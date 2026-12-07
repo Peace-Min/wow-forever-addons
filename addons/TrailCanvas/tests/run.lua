@@ -395,6 +395,78 @@ test('missing walk geometry or transport legs never replace the existing route',
     ok(NS.Recommended.Request());planRequests[#planRequests].callback({legs={{mode='walk'}}});ok(NS.model.revision==before)
     ok(NS.Recommended.Request());planRequests[#planRequests].callback(nil,'unreachable');ok(NS.model.revision==before)
 end)
+test('original fallback provenance survives route application and undo-redo',function()
+    planFixture();Mock.player=point(700,-200);NS.SetDestination(point(300,-800),1,1446)
+    ok(NS.Recommended.Request())
+    planRequests[#planRequests].callback({backend='embedded',instance=1,worldPoints={{map=1,x=700,y=-200},{map=1,x=600,y=-500},{map=1,x=300,y=-800}},method='original-fallback',fallbackReason='searchlimit',clearanceVerified=false,navVersion='test'})
+    ok(NS.model.route.routingMethod=='original-fallback' and NS.model.route.fallbackReason=='searchlimit' and NS.model.route.clearanceVerified==false)
+    ok(NS.Recommended.reason=='원본 경로로 안내합니다.')
+    NS.Undo();ok(not NS.model.route.planner);NS.Redo();ok(NS.model.route.routingMethod=='original-fallback')
+end)
+test('original snapped path stays intact and recalculation retains the requested goal',function()
+    planFixture();Mock.player=point(700,-200);NS.SetDestination(point(300,-800),1,1446)
+    ok(NS.Recommended.Request())
+    planRequests[#planRequests].callback({backend='embedded',instance=1,worldPoints={{map=1,x=650,y=-200},{map=1,x=600,y=-500},{map=1,x=250,y=-790}},requestOrigin=point(700,-200),method='original-fallback',fallbackReason='offmesh',clearanceVerified=false})
+    near(NS.model.route.points[1].x,650);near(NS.model.route.points[3].x,250);near(NS.model.route.requestedGoal.x,300)
+    ok(NS.Recommended.Request());near(planRequests[#planRequests].to.x,.8);NS.Recommended.Cancel()
+    ok(NS.model:BeginDrag(3,point(200,-500)));ok(NS.model:MoveDrag(point(200,-500)));NS.model:FinishDrag(true)
+    ok(NS.model.route.requestedGoal==nil)
+end)
+test('repeated Questie and way destinations retain edited snapped routes',function()
+    local savedTomTom=TomTom;TomTom=eventTomTom();NS.QuestieBridge.Register()
+    local saved={route=G.Copy(NS.model.route),undo=G.Copy(NS.model.undo),redo=G.Copy(NS.model.redo),revision=NS.model.revision,guiding=NS.guiding}
+    local questie,way=NS.db.settings.questie,NS.db.settings.way
+    NS.db.settings.questie=true;NS.db.settings.way=true;NS.Recommended.Cancel()
+    for _,origin in ipairs({'Questie','TomTom/way'})do
+        local goal,instance=NS.Coordinates.FromMap(1446,.7,.4)
+        ok(NS.model:Load({schema=1,instance=instance,mapID=1446,manual=true,planner='SPF',routingMethod='original-fallback',requestedGoal=goal,origin=origin,goalLabel='same raw goal',points={point(700,-200),point(680,-450),point(goal.x-20,goal.y)}}))
+        local route=NS.model.route;local revision=NS.model.revision
+        local uid=TomTom:AddWaypoint(1446,.7,.4,{from=origin,title='same raw goal'})
+        NS.QuestieBridge.Update();ok(NS.model.route==route and NS.model.revision==revision and #route.points==3 and route.manual)
+        near(route.points[3].x,goal.x-20);ok(not TomTom:IsValidWaypoint(uid))
+    end
+    NS.model.route=saved.route;NS.model.undo=saved.undo;NS.model.redo=saved.redo;NS.model.revision=saved.revision;NS.guiding=saved.guiding
+    NS.db.settings.questie=questie;NS.db.settings.way=way;NS.RouteChanged(nil)
+    TomTom=savedTomTom;NS.QuestieBridge.Register()
+end)
+
+test('embedded conversion retains height, jump and depth even at identical XY',function()
+    local raw={{map=1,x=0,y=0,z=2,depth=1},{map=1,x=0,y=0,z=5,jump=1,depth=3},{map=1,x=100,y=0,z=6}}
+    local points=assert(NS.Recommended.Convert({backend='embedded',instance=1,worldPoints=raw},1))
+    ok(#points==3 and points[1].z==2 and points[2].z==5 and points[2].jump==1 and points[2].depth==3)
+end)
+test('original XY order preserves distinct sub-centimeter points and depth cuts',function()
+    local raw={{map=1,x=0,y=0,z=1},{map=1,x=.005,y=0,z=1,depthCut=.2},{map=1,x=.005,y=0,z=1,depthCut=.7},{map=1,x=1,y=0,z=1}}
+    local points=assert(NS.Recommended.Convert({backend='embedded',instance=1,worldPoints=raw},1))
+    ok(#points==4 and points[2].x==.005 and points[2].depthCut==.2 and points[3].depthCut==.7)
+end)
+test('editing original jump routes invalidates current cost and preserves undo provenance',function()
+    local model=M.New();local route={schema=1,instance=1,planner='SPF',routingMethod='original-fallback',routingCost=50,clearanceVerified=false,requestedGoal=point(310,0),points={point(0,0),{x=100,y=0,z=3,jump=1,depth=2},point(200,0),point(300,0)}}
+    ok(model:Load(route));ok(model:BeginDrag(2,point(100,10)));ok(model:MoveDrag(point(100,10)));model:FinishDrag(true)
+    ok(not model.route.points[2].jump and model.route.routingMethod=='manual-edit' and model.route.routingCost==nil and model.route.sourceRoutingCost==50)
+    ok(model:Undo());ok(model.route.points[2].jump==1 and model.route.routingMethod=='original-fallback' and model.route.routingCost==50)
+    ok(model:Redo());ok(model.route.manual and model.route.sourceRoutingMethod=='original-fallback')
+    ok(model:Undo());ok(model:BeginDrag(nil,point(50,0),1));model:FinishDrag(true);ok(#model.route.points==5 and model.route.points[3].jump==1 and model.route.routingCost==nil)
+    ok(model:RemovePoint(3));ok(#model.route.points==4 and model.route.routingMethod=='manual-edit')
+    ok(model:BeginDrag(#model.route.points,point(320,0)));ok(model:MoveDrag(point(320,0)));model:FinishDrag(true);ok(model.route.requestedGoal==nil)
+end)
+test('native jump gaps stop lookahead and are never projected as walking segments',function()
+    local points={point(0,0),{x=100,y=0,jump=1},point(200,0),point(300,0)}
+    local f=G.Follow(points,point(99,0),1,10,22,35)
+    near(f.point.x,100);ok(f.manualLink and f.remainingDistance==nil and not f.arrived)
+    f=G.Follow(points,point(150,0),1,10,22,35)
+    ok(f.crossTrack>=49 and f.point.x~=150)
+    f=G.Follow(points,point(220,0),3,10,22,35)
+    near(f.point.x,242);ok(not f.manualLink and f.remainingDistance~=nil)
+    f=G.Follow({{x=0,y=0,jump=1},point(200,0)},point(0,0),1,10,22,35)
+    ok(f.manualLink and f.point.x==0 and f.remainingDistance==nil)
+end)
+test('consecutive jumps and a terminal marker never create a walking chord',function()
+    local points={{x=0,y=0,jump=1},{x=100,y=0,jump=1},{x=200,y=0},{x=300,y=0,jump=1}}
+    local f=G.Follow(points,point(100,0),2,10,22,35);near(f.point.x,100);ok(f.manualLink and not f.arrived)
+    f=G.Follow(points,point(220,0),3,10,22,35);near(f.point.x,242);ok(not f.manualLink and f.remainingDistance==80)
+end)
+
 test('failed route does not retry each frame and duplicate notices are limited to ten seconds',function()
     local auto,clock=NS.db.settings.autoRoute,Mock.now
     planFixture();NS.ClearRoute();NS.db.settings.autoRoute=true
@@ -636,10 +708,9 @@ test('TomTom command goals queue roads with title and map metadata and repeated 
     NS.QuestieBridge.Update();ok(NS.Recommended.queued and NS.model.route.goalLabel=='펠플릭 대화')
     NS.Recommended.Update();ok(#planRequests==1 and planRequests[1].to.map==2482);near(planRequests[1].to.x,.493)
     local answer=walkingAnswer();planRequests[1].callback(answer);ok(NS.model.route.origin=='TomTom/way' and NS.model.route.goalLabel=='펠플릭 대화')
-    -- Match the returned end point so a repeated identical selection preserves the edited line.
+    -- Repeat the user's command even when the provider snapped its returned endpoint.
     NS.model:BeginDrag(2,point(600,-400));NS.model:MoveDrag(point(610,-410));NS.model:FinishDrag(true)
-    local goal=NS.model.route.points[#NS.model.route.points];local x,y=NS.Coordinates.ToMap(goal,1,2482)
-    TomTom:AddWaypoint(2482,x,y,{from='TomTom/way',title='펠플릭 대화'});NS.QuestieBridge.Update();NS.Recommended.Update()
+    TomTom:AddWaypoint(2482,.493,.773,{from='TomTom/way',title='펠플릭 대화'});NS.QuestieBridge.Update();NS.Recommended.Update()
     ok(#planRequests==1 and NS.model.route.manual and not TomTom:IsValidWaypoint(uid))
     NS.ClearRoute();TomTom=originalTomTom;NS.QuestieBridge.Register();SlashCmdList.TRAILCANVAS('routing manual')
 end)
@@ -839,6 +910,65 @@ test('failed map goal distinguishes endpoint refusal, missing terrain and real e
     NS.ClearRoute();NS.db.settings.autoRoute=false
 end)
 
+test('corpse markers survive missing ghost position and map conversion, then import exactly once',function()
+    NS.ClearRoute();TomTom=eventTomTom();NS.QuestieBridge.Register();NS.db.settings.corpse=true;NS.db.settings.autoRoute=false
+    Mock.dead=true;Mock.ghost=true;Mock.player=point(400,-200)
+    local uid=TomTom:AddWaypoint(1446,.2,.3,{corpse=true,title='loading corpse'})
+    local player,convert=NS.Coordinates.Player,NS.Coordinates.FromMap
+    NS.Coordinates.Player=function() return nil end;NS.QuestieBridge.Update();ok(NS.QuestieBridge.pending and TomTom:IsValidWaypoint(uid))
+    NS.Coordinates.Player=player;NS.Coordinates.FromMap=function() return nil end
+    NS.QuestieBridge.Update();ok(NS.QuestieBridge.pending and not NS.model.route)
+    NS.Coordinates.FromMap=convert;local accepted=NS.QuestieBridge.accepted
+    NS.QuestieBridge.Update();NS.QuestieBridge.Update();ok(NS.QuestieBridge.accepted==accepted+1 and not NS.QuestieBridge.pending)
+    ok(NS.model.route.origin=='TomTom/corpse' and not TomTom:IsValidWaypoint(uid))
+    Mock.dead=false;Mock.ghost=false;NS.QuestieBridge.Update();NS.ClearRoute()
+end)
+
+test('waiting corpse import is invalidated by removal, revival, settings, a new user goal and explicit deletion',function()
+    local function pending(title)
+        Mock.dead=true;Mock.ghost=false;NS.db.settings.corpse=true
+        local uid=TomTom:AddWaypoint(1446,.2,.3,{corpse=true,title=title});NS.QuestieBridge.Update();ok(NS.QuestieBridge.pending);return uid
+    end
+    local uid=pending('removed');TomTom:RemoveWaypoint(uid);ok(not NS.QuestieBridge.pending)
+    pending('revived');Mock.dead=false;NS.QuestieBridge.Update();ok(not NS.QuestieBridge.pending)
+    pending('disabled');NS.db.settings.corpse=false;NS.QuestieBridge.Update();ok(not NS.QuestieBridge.pending)
+    pending('new goal');NS.SetDestination(point(250,-650),1,1446);ok(not NS.QuestieBridge.pending)
+    Mock.ghost=true;NS.QuestieBridge.Update();near(NS.model.route.points[2].x,250)
+    pending('deleted');NS.ClearRoute();Mock.ghost=true;NS.QuestieBridge.Update();ok(not NS.model.route and not NS.QuestieBridge.pending)
+    Mock.dead=false;Mock.ghost=false;NS.db.settings.corpse=true;TomTom=originalTomTom;NS.QuestieBridge.Register();Mock.player=point(700,-200)
+end)
+
+test('8192 point capacity accepts complete geometry and rejects 8193 without truncation',function()
+    local points,world={},{}
+    for i=1,8192 do points[i]=point(i,-i);world[i]={map=1,x=i,y=-i} end
+    local route={schema=1,instance=1,mapID=1446,points=points,manual=true}
+    ok(M.Valid(route));local converted=assert(NS.Recommended.Convert({backend='embedded',instance=1,worldPoints=world},1));ok(#converted==8192)
+    world[8193]={map=1,x=8193,y=-8193};ok(not NS.Recommended.Convert({backend='embedded',instance=1,worldPoints=world},1))
+    points[8193]=point(8193,-8193);ok(not M.Valid(route));points[8193]=nil
+    NS.ClearRoute();assert(NS.model:Load(route));NS.guiding=false;NS.RouteChanged(nil);NS.WorldMap.Draw()
+    ok(#NS.WorldMap.projected==8192 and NS.WorldMap.nodes[8192].shown)
+    NS.ClearRoute();NS.WorldMap.Draw();for _,l in ipairs(NS.WorldMap.lines) do ok(not l.shown) end
+end)
+
+test('world and minimap neither draw nor select native jump gaps',function()
+    NS.Recommended.Cancel();Mock.player=point(700,-200);Mock.instance=1
+    ok(NS.model:Load({schema=1,instance=1,mapID=1446,manual=true,points={{x=700,y=-200,jump=1},point(700,-190),point(700,-180)}}))
+    NS.guiding=false;NS.follow=nil;NS.WorldMap.Draw()
+    local shown=0;for _,line in ipairs(NS.WorldMap.lines)do if line:IsShown()then shown=shown+1 end end;ok(shown==1)
+    local a,b=NS.WorldMap.projected[1],NS.WorldMap.projected[2];ok(a and b)
+    local segment=NS.WorldMap.Nearest(G.Lerp(a,b,.5));ok(segment==2)
+    NS.db.settings.minimap=true;NS.Minimap.Draw(Mock.player,1,nil)
+    shown=0;for _,line in ipairs(NS.Minimap.lines)do if line:IsShown()then shown=shown+1 end end;ok(shown==1)
+    local f=G.Follow(NS.model.route.points,Mock.player,1,10,22,35);ok(NS.ETA.Text(f)=='예상 시간: 확인 중')
+    NS.ClearRoute()
+end)
+test('saved original route retains provenance, requested goal and native point metadata',function()
+    ok(NS.model:Load({schema=1,instance=1,mapID=1446,manual=false,planner='SPF',routingMethod='original-fallback',routingCost=123.5,fallbackReason='searchlimit',clearanceVerified=false,requestedGoal=point(300,-800),points={{x=700,y=-200,z=4,jump=1,depth=2},{x=650,y=-200,z=8}}}))
+    NS.Persist();NS.model.route=nil;NS.Init()
+    local route=NS.model.route;ok(route and route.routingMethod=='original-fallback' and route.routingCost==123.5 and route.clearanceVerified==false)
+    ok(route.requestedGoal.x==300 and route.points[1].jump==1 and route.points[1].z==4 and route.points[1].depth==2)
+    NS.ClearRoute()
+end)
 print(string.format('RESULT: %d tests passed; geometry fuzz cases: 1500; runtime errors: %d',passed,#NS.errors))
 
 

@@ -62,7 +62,7 @@ function B.Import(event)
     if not point or not player then return reject("현재 위치 또는 목적지 좌표 확인 불가") end
     if instance~=world then return reject("같은 대륙의 목적지만 지원") end
     local route=NS.model.route
-    local same=route and route.origin==origin and route.goalLabel==event.title and route.instance==instance and G.Distance(route.points[#route.points],point)<1
+    local same=route and route.origin==origin and route.goalLabel==event.title and route.instance==instance and G.Distance(route.requestedGoal or route.points[#route.points],point)<1
     if same then
         -- Repeated selection must not erase the user's hand-edited bends.
         route.mapID=event.mapID
@@ -113,6 +113,7 @@ function B.Update()
         if C.Try(UnitIsGhost,"player")~=true or C.Try(InCombatLockdown) or NS.model.transaction or NS.WorldMap.drag then return end
         local p,world=C.Player()
         local goal,instance=C.FromMap(B.pending.mapID,B.pending.x,B.pending.y)
+        if not p or not goal then B.reason="유령 위치·시체 좌표 로딩 대기";return end
         -- Ghost state can precede the graveyard position update by a frame.
         if p and goal and world==instance and G.Distance(p,goal)<1 then return end
     end
